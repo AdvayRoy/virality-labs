@@ -1,0 +1,270 @@
+<!doctype html><meta charset="utf-8"><title>Virality Labs · Product film</title>
+<style>
+@font-face{font-family:Inter;src:url(fonts/inter.woff2);font-weight:100 900}
+@font-face{font-family:Mono;src:url(fonts/mono.woff2);font-weight:100 900}
+body{margin:0;background:#07070a}canvas{display:block;max-width:100%;max-height:100vh}
+</style>
+<canvas></canvas>
+<script src="cortex.js"></script>
+<script>
+'use strict'
+const vertical=location.search==='?vertical',poster=location.search==='?poster'
+const C=document.querySelector('canvas'),W=C.width=vertical?1080:1920,H=C.height=vertical?1920:1080
+const c=C.getContext('2d',{alpha:false,willReadFrequently:true}),o='#d0fc38',p='#e2a1fa',w='#fbfaff',b='#030304',sub='#bdbcc6'
+const clamp=x=>Math.min(1,Math.max(0,x)),ez=x=>1-(1-clamp(x))**4,glide=x=>.5-.5*Math.cos(clamp(x)*Math.PI)
+const num=x=>x.toLocaleString('en-US'),pad=i=>String(i).padStart(2,'0')
+const json=name=>fetch('capture/'+name+'.json').then(r=>r.json())
+const cache=new Map()
+async function still(name){
+ if(!cache.has(name)){
+  const img=await createImageBitmap(await (await fetch('capture/'+name+'.jpg')).blob())
+  cache.set(name,img)
+  if(cache.size>5){const first=cache.keys().next().value;cache.get(first).close();cache.delete(first)}
+ }
+ const current=cache.get(name)
+ cache.delete(name);cache.set(name,current)
+ return current
+}
+function fill(color,x=0,y=0,width=W,height=H){c.fillStyle=color;c.fillRect(x,y,width,height)}
+function alpha(op,fn){c.save();c.globalAlpha*=clamp(op);fn();c.restore()}
+function ramp(x,y,X,Y,a,m,z){const g=c.createLinearGradient(x,y,X,Y);g.addColorStop(0,a);g.addColorStop(.52,m);g.addColorStop(1,z);return g}
+function light(x,y,r,hue){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,hue);g.addColorStop(1,'transparent');fill(g)}
+function bg(t){fill(b);light(.78*W,H*(.33+.19*Math.sin(t)),1150,'#21172b');light(.16*W,H*1.12,890,'#100e18')}
+function txt(s,x,y,size,color=w,weight=590,max=W,align='left',mono=false){
+ c.save();c.textAlign=align;c.textBaseline='alphabetic'
+ c.font=weight+' '+size+'px '+(mono?'Mono':'Inter');c.letterSpacing=(mono?.085:-.061)*size+'px'
+ c.fillStyle=color;c.fillText(s,x,y,max);c.restore()
+}
+function cap(s,x,y,color=sub,size=24,align='left'){txt(s,x,y,size,color,500,W,align,true)}
+function line(s,x,y,size,color,t,delay=0,max=W,align='left'){
+ const q=ez((t-delay)/.49)
+ c.save();c.beginPath();c.rect(0,y-size,W,size*1.27);c.clip()
+ txt(s,x,y+(1-q)*size*1.3,size,color,580,max,align);c.restore()
+}
+function card(im,x,y,width,angle=0,depth=0,radius=25){
+ const ht=im.height*width/im.width
+ c.save();c.translate(x,y);c.rotate(angle);c.transform(1,0,depth,1,0,0)
+ c.beginPath();c.roundRect(-width/2,-ht/2,width,ht,radius);c.clip()
+ c.drawImage(im,-width/2,-ht/2,width,ht)
+ if(radius){c.strokeStyle='#ffffff35';c.lineWidth=2;c.stroke()}
+ c.restore()
+}
+function brand(x,y,size=48){mark(x+size*.5,y-size*.33,size);txt('Virality Labs',x+size*1.38,y,size*.88,w,630)}
+function mark(x,y,width,theta=0,col=o){
+ const faces=[[[0,2],[10,2],[24,34],[14,34]],[[14,2],[24,2],[29,13],[24,24]],[[37,2],[48,2],[34,34],[24,34]]]
+ const cs=Math.cos(theta),ss=Math.sin(theta)
+ let polygons=[]
+ for(let f of faces){
+  function face(points,fill){
+   let d=0,path=points.map(([u,v,r])=>{
+    let a=u-24,b=v-18,z=-a*ss+r*cs;d+=z
+    const scale=width/48/(1-z/105)
+    return [x+(a*cs+r*ss)*scale,y+(b+Math.sin(theta)*z*.15)*scale]
+   });polygons.push([d/4,path,fill])
+  }
+  for(let j=0;j<4;j++){
+   let a=f[j],b=f[(j+1)%4];face([[...a,0],[...b,0],[...b,-4],[...a,-4]],['#f1ffba','#92ad19','#435108','#c4dd30'][j])
+  }
+  face(f.map(q=>[...q,-4]),'#8fb116');face(f.map(q=>[...q,0]),col)
+ }
+ for(const [d,path,fill] of polygons.sort((a,b)=>a[0]-b[0])){
+  c.fillStyle=fill;c.beginPath();for(let p of path)c.lineTo(...p);c.closePath();c.fill()
+ }
+}
+function leader(label,t,color=o,x=112,y=221){
+ const k=ez(t/.35);fill(color,x,y-11,58*k,3)
+ alpha(k,()=>cap(label,x+82,y,color,22))
+}
+const cortex=document.createElement('canvas')
+cortex.width=1300;cortex.height=1160
+let turn,trial,library,edit
+function brain(t,x,y,size){
+ turn(-.56+t*.45,.36+.24*Math.sin(t*.96))
+ c.drawImage(cortex,x-size/2,y-size*.446,size,size*.892)
+}
+function title(s,y,size,col,t,delay=0){line(s,960,y,size,col,t,delay,1710,'center')}
+function middle(label,first,second,u,col=o){
+ cap(label,960,252,col,26,'center')
+ title(first,535,205,w,u+.045)
+ title(second,745,205,col,u,.085)
+}
+function slate(u,posterMode=false){
+ fill('#030303')
+ const k=posterMode?1:ez(u/1.3)
+ light(1430,495,800,'#1b1027')
+ brain(posterMode?.5:(u-1.3)*1.8-4*(1-k),1450-74*k,546,1100+1260*(1-k))
+ fill(ramp(0,0,1110,0,'#020202','#020202ed','#02020200'))
+ brand(110,153,69)
+ line('Test your',98,501,174,w,u,.04,915)
+ line('opening.',98,678,178,o,u,.135,904)
+ alpha(ez((u-.28)/.65),()=>{txt('Before you post.',112,798,74,w,480);cap('ORIANE    ×    NEURASCOPE    ×    DEVIN',114,946,p,23)})
+}
+function shell(u){
+ fill('#040405');light(1450,550,1110,'#281b38')
+ light(183,934,580,'#110f1b')
+}
+function label(s,x,y,col=o){fill(col,x,y-10,46,3);cap(s,x+69,y,col,24)}
+function copy(u,tag,a,z,detail,col=o){
+ label(tag,108,249,col)
+ line(a,96,486,147,w,u+.04,0,880)
+ line(z,96,640,147,col,u,.09,875)
+ alpha(ez((u-.19)/.4),()=>detail.forEach((s,j)=>txt(s,109,763+j*58,45,'#d4d3d9',445,804)))
+}
+function screen(im,u,len,width=1795){
+ const a=1-ez(u/.73),k=glide(u/len)
+ card(im,960+178*a,540+61*a,width*(1+.21*a+.043*k),a*.042-.007+.01*k,-a*.046,28)
+}
+function panel(im,u,x,y,size){
+ const k=1-ez((u+.035)/.69)
+ card(im,x+k*205,y+k*72,(1+.12*k+.013*u)*size,.014*(1-u*.34)+.035*k,-.03*k,23)
+}
+function pill(s,x,y,col){
+ c.save();c.font='530 25px Mono';let width=c.measureText(s).width+65
+ c.beginPath();c.roundRect(x-width/2,y-30,width,60,40);c.fillStyle=col;c.fill()
+ txt(s,x,y+9,25,b,560,width-36,'center',true);c.restore()
+}
+function decision(u,reverse){
+ const q=edit.results.cases.find(z=>z.id===(reverse?'reverse_opening':'baseline')).target
+ const col=reverse?p:o
+ label('FAST SCROLLERS   /   SIMULATED WATCH RATE',109,133,col)
+ line(reverse?'Reverse the opening preference.':'Does the edit help?',99,321,121,w,u+.05,0,1740)
+ line((q.delta_pp>0?'+':'−')+Math.abs(q.delta_pp).toFixed(2)+' pp',92,689,277,col,u,.06,1120)
+ const bars=q.pairs.map(([seed,a,z])=>100*(z-a))
+ let max=Math.max(...bars.map(Math.abs),.01)
+ fill('#55515b',1240,571,556,2)
+ bars.forEach((v,i)=>{const h=v/max*169*ez((u-i*.019)/.39);fill(col,1240+i*22.4,570-h,14,h)})
+ cap('25 HELD-OUT PAIRS',1519,832,sub,23,'center')
+ txt(reverse?'The original now leads.':'The edited opening leads in all 25 pairs.',107,839,52,w,495,1085)
+ txt('Original '+(q.original*100).toFixed(2)+'%     /     Devin '+(q.revised*100).toFixed(2)+'%',110,921,38,sub,455)
+}
+async function film(t){
+ shell(t)
+ if(t<1.5){
+  const second=t>=.75,u=t%.75
+  if(second)fill(o)
+  title(second?'is a bet.':'Every video',654,second?361:288,second?b:w,u+.095)
+  return
+ }
+ if(t<3){
+  const u=t-1.5
+  mark(960,318,147+(1-ez(u/.72))*550,(1-ez(u/.85))*4.5)
+  title('What if you could',603,150,w,u+.05)
+  title('test it first?',791,186,p,u,.09)
+  return
+ }
+ if(t<6){slate(t-3);return}
+ if(t<8){
+  const u=t-6
+  screen(await still('home'),u,2,1830)
+  return
+ }
+ if(t<10.5){
+  const u=t-8
+  panel(await still('library'),u,1560,540,1160)
+  fill(ramp(770,0,1060,0,'#040405','#040405f9','#04040500'))
+  label('ORIANE   /   REAL POST DATA',111,236,p)
+  line(num(library.points),91,573,292,w,u+.04,0,831)
+  line('data points.',103,717,129,p,u,.08,837)
+  txt('Across '+num(library.posts)+' indexed posts.',111,837,51,w,500,818)
+  return
+ }
+ if(t<12.5){
+  const u=t-10.5,k=ez(u/.56)
+  card(await still('reference'),974+571*k,547,1730+350*k,-.015+.005*u)
+  fill(ramp(0,0,1125,0,'#040405','#040405fb','#04040500'))
+  copy(u,'ORIANE   /   @GEENAHUNT','One video.','28 matches.',['The comparison uses earlier posts','of similar length in skincare.'],p)
+  return
+ }
+ if(t<14){
+  const u=t-12.5,k=ez((u+.018)/.54)
+  fill(o)
+  txt(num(trial.population),960,620+(1-k)*124,470+(1-k)*700,b,640,1690,'center')
+  alpha(k,()=>txt('simulated viewers',960,840,119,b,570,1750,'center'))
+  return
+ }
+ if(t<19.5){
+  const u=t-14,i=Math.min(23,Math.floor(u*4.9)),k=glide(u/4.7)
+  const shot=await still('tick-'+pad(i+1))
+  fill('#060708')
+  card(shot,962,520+82*(1-k),3640-1710*k,-.064*(1-k),.027*(1-k),0)
+  fill(ramp(0,837,0,1080,'#00000000','#000000dd','#000000'))
+  cap('SIMULATION    /    STEP '+pad(i+1)+' OF 24',90,1011,w,26)
+  cap(num(trial.steps[i].reached)+' REACHED',1830,1011,o,26,'right')
+  return
+ }
+ if(t<24.5){
+  const share=t>=22.5,u=t-(share?22.5:19.5),key=share?'share':'skip',v=trial[key]
+  let shot=await still(key+'-map')
+  alpha(.38,()=>card(shot,960,550,2350+u*37,.01))
+  fill(ramp(0,0,1520,0,'#040405','#040405ec','#04040500'))
+  panel(await still(key+'-detail'),u,1430,540,share?565:644)
+  copy(u,'SIMULATED VIEWER   /   #'+v.id,share?'Trace':'Explain',share?'a share.':'a skip.',[v.segment+'   ·   Step '+v.tick,'Watch probability   '+(100*v.p_watch).toFixed(1)+'%'],share?o:p)
+  return
+ }
+ if(t<26){
+  fill(p);title('Now change',513,208,b,t-24.44);title('the cut.',754,249,b,t-24.5,.08);return
+ }
+ if(t<29.5){
+  const u=t-26
+  const im=await still('scrub-'+pad(Math.min(31,Math.floor(u*10))))
+  const k=glide((u-1.86)/1.4),q=1-ez(u/.85)
+  card(im,960-571*k,540+345*k+127*q,1810+829*q+1570*k,.021*q,-.02*q,24)
+  return
+ }
+ if(t<32.5){
+  const u=t-29.5,im=await still('propose')
+  const crop=await createImageBitmap(im,660,24,1080,1302)
+  panel(crop,u,1424,542,790);crop.close()
+  copy(u,'DEVIN CLOUD   /   APPROVAL','Choose an','audience.',['Test two-second openings.','Approve the one Devin will edit.'],p)
+  return
+ }
+ if(t<36.5){
+  const u=t-32.5,j=Math.min(119,Math.floor(u*30))
+  const [a,z]=await Promise.all([still('left-'+pad(j)),still('right-'+pad(j))])
+  label('DEVIN CLOUD   /   RETURNED MP4',93,240)
+  line('Devin recuts',86,457,120,w,u+.05,0,747)
+  line('the film.',86,591,132,o,u,.07,749)
+  txt('0.83–2.83s moves to the front.',94,724,40,w,480,718)
+  txt('Same footage. Different order.',94,790,40,sub,445,718)
+  for(const [im,x,txt,col] of [[a,1095,'ORIGINAL',w],[z,1573,'DEVIN EDIT',o]]){
+   card(im,x,555,438,0,0,28);pill(txt,x,97,col)
+  }
+  return
+ }
+ if(t<40.5){const rev=t>=38.5;decision(t-(rev?38.5:36.5),rev);return}
+ if(t<44.5){
+  const u=t-40.5,k=glide((u-1.3)/.89)
+  const im=await still('science')
+  card(im,960-98*k,544+5*k,1880+460*k,.008*(1-k))
+  if(k){
+   fill(ramp(0,0,1100,0,'#020202','#020202fc','#02020200'))
+   alpha(k,()=>{
+    label('PUBLISHED fMRI DATA   /   32 VIDEOS',105,245,p)
+    txt('What predicted',99,437,112,w,630,923)
+    txt('watch time?',99,560,122,p,630,920)
+    txt('Lab viewing behaviour beat fMRI.',107,713,47,w,490,882)
+    txt('Watch fraction RMSE   9.73 vs 12.02 pp',107,795,38,sub,460,879)
+    cap('TONG ET AL.   /   PNAS   /   REANALYSIS',108,931,sub,21)
+   })
+  }
+  return
+ }
+ if(t<47){
+  fill(o)
+  title('Test both cuts',504,205,b,t-44.45)
+  title('with real people.',727,206,b,t-44.5,.075)
+  cap('SIMULATION IS A HYPOTHESIS',960,892,b,27,'center')
+  return
+ }
+ const u=t-47,k=ez(u/.9)
+ fill('#000')
+ mark(960,321,155+355*(1-k),5*(1-k))
+ title('Virality Labs',636,197,w,u,.19)
+ alpha(ez((u-.46)/.5),()=>txt('Test your opening before you post.',960,779,60,p,510,1590,'center'))
+}
+;(async()=>{
+ const [d,a,e,mesh]=await Promise.all([json('trial'),json('library'),json('edit'),fetch('cortex.bin').then(r=>r.arrayBuffer()),document.fonts.load('610 170px Inter'),document.fonts.load('500 24px Mono')])
+ trial=d;library=a;edit=e;turn=renderer(cortex,mesh)
+ window.draw=async t=>{c.imageSmoothingQuality='medium';if(poster)slate(1.6,true);else await film(t);return C}
+})()
+</script>

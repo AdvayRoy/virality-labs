@@ -1,0 +1,330 @@
+{
+  "record": {
+    "scope": "duration",
+    "lower": 34,
+    "upper": 40,
+    "periods": [
+      "2026-08",
+      "2026-10"
+    ],
+    "creator": "geenahunt",
+    "topic": "Skincare",
+    "url": "https://www.tiktok.com/@geenahunt/video/7717859603509169422",
+    "embed_url": "https://www.tiktok.com/player/v1/7717859603509169422",
+    "published_at": "2026-12-11T01:57:11.000Z",
+    "retrieved_at": "2026-12-12T10:46:59.504658+00:00",
+    "duration": 37.0,
+    "word_count": 157,
+    "text_basis": "Whitespace tokens in the returned transcript and distinct screen-text lines, counted before shortening. The same words can occur in both.",
+    "inputs": [
+      "Duration",
+      "Historical interactions per view by creator",
+      "Text density"
+    ],
+    "neutral": [
+      "Opening",
+      "Pace",
+      "Brightness",
+      "Audio"
+    ],
+    "reference_count": 28,
+    "creator_count": 28,
+    "prior_rate": 0.02924777580587164,
+    "selection": "Earlier TikTok posts matching the skincare search, each with at least 100 views. Within three seconds of the rounded duration. The source post and its creator handle are excluded.",
+    "limitation": "Only metadata informs this synthetic audience. The studio did not analyze the footage. The target's public results are withheld. Earlier publication dates do not guarantee that historical counts were available at posting time. This is not a forecast."
+  },
+  "seed": 42,
+  "population": 10000,
+  "result": {
+    "reached": 7068,
+    "exposures": 8336,
+    "watches": 4774,
+    "skips": 3562,
+    "shares": 24,
+    "social": 151,
+    "ticks": 24,
+    "population_hash": "0ba46396106d09dcd7001a71921f0e9174b7a103e0789fa7af0fa8db58e9223a"
+  },
+  "steps": [
+    {
+      "reached": 369,
+      "exposures": 369,
+      "watches": 216,
+      "skips": 153,
+      "likes": 6,
+      "saves": 3,
+      "comments": 1,
+      "shares": 0,
+      "social": 0
+    },
+    {
+      "reached": 800,
+      "exposures": 803,
+      "watches": 480,
+      "skips": 323,
+      "likes": 10,
+      "saves": 5,
+      "comments": 2,
+      "shares": 1,
+      "social": 0
+    },
+    {
+      "reached": 1256,
+      "exposures": 1264,
+      "watches": 735,
+      "skips": 529,
+      "likes": 13,
+      "saves": 6,
+      "comments": 2,
+      "shares": 1,
+      "social": 7
+    },
+    {
+      "reached": 1684,
+      "exposures": 1706,
+      "watches": 987,
+      "skips": 719,
+      "likes": 23,
+      "saves": 7,
+      "comments": 3,
+      "shares": 2,
+      "social": 7
+    },
+    {
+      "reached": 2123,
+      "exposures": 2163,
+      "watches": 1244,
+      "skips": 919,
+      "likes": 27,
+      "saves": 10,
+      "comments": 4,
+      "shares": 4,
+      "social": 12
+    },
+    {
+      "reached": 2607,
+      "exposures": 2674,
+      "watches": 1547,
+      "skips": 1127,
+      "likes": 35,
+      "saves": 14,
+      "comments": 4,
+      "shares": 5,
+      "social": 27
+    },
+    {
+      "reached": 3005,
+      "exposures": 3110,
+      "watches": 1814,
+      "skips": 1296,
+      "likes": 41,
+      "saves": 17,
+      "comments": 5,
+      "shares": 8,
+      "social": 35
+    },
+    {
+      "reached": 3396,
+      "exposures": 3553,
+      "watches": 2084,
+      "skips": 1469,
+      "likes": 49,
+      "saves": 19,
+      "comments": 6,
+      "shares": 9,
+      "social": 54
+    },
+    {
+      "reached": 3747,
+      "exposures": 3940,
+      "watches": 2314,
+      "skips": 1626,
+      "likes": 58,
+      "saves": 20,
+      "comments": 7,
+      "shares": 10,
+      "social": 59
+    },
+    {
+      "reached": 4094,
+      "exposures": 4341,
+      "watches": 2552,
+      "skips": 1789,
+      "likes": 63,
+      "saves": 21,
+      "comments": 8,
+      "shares": 11,
+      "social": 64
+    },
+    {
+      "reached": 4405,
+      "exposures": 4710,
+      "watches": 2767,
+      "skips": 1943,
+      "likes": 66,
+      "saves": 22,
+      "comments": 8,
+      "shares": 12,
+      "social": 70
+    },
+    {
+      "reached": 4715,
+      "exposures": 5075,
+      "watches": 2958,
+      "skips": 2117,
+      "likes": 68,
+      "saves": 22,
+      "comments": 8,
+      "shares": 13,
+      "social": 77
+    },
+    {
+      "reached": 4990,
+      "exposures": 5418,
+      "watches": 3149,
+      "skips": 2269,
+      "likes": 71,
+      "saves": 22,
+      "comments": 8,
+      "shares": 14,
+      "social": 83
+    },
+    {
+      "reached": 5284,
+      "exposures": 5776,
+      "watches": 3357,
+      "skips": 2419,
+      "likes": 72,
+      "saves": 23,
+      "comments": 8,
+      "shares": 16,
+      "social": 90
+    },
+    {
+      "reached": 5533,
+      "exposures": 6097,
+      "watches": 3541,
+      "skips": 2556,
+      "likes": 76,
+      "saves": 24,
+      "comments": 8,
+      "shares": 17,
+      "social": 106
+    },
+    {
+      "reached": 5763,
+      "exposures": 6410,
+      "watches": 3725,
+      "skips": 2685,
+      "likes": 79,
+      "saves": 26,
+      "comments": 9,
+      "shares": 18,
+      "social": 114
+    },
+    {
+      "reached": 5968,
+      "exposures": 6698,
+      "watches": 3888,
+      "skips": 2810,
+      "likes": 82,
+      "saves": 28,
+      "comments": 9,
+      "shares": 18,
+      "social": 121
+    },
+    {
+      "reached": 6177,
+      "exposures": 6985,
+      "watches": 4041,
+      "skips": 2944,
+      "likes": 90,
+      "saves": 28,
+      "comments": 10,
+      "shares": 20,
+      "social": 121
+    },
+    {
+      "reached": 6353,
+      "exposures": 7241,
+      "watches": 4175,
+      "skips": 3066,
+      "likes": 92,
+      "saves": 30,
+      "comments": 13,
+      "shares": 20,
+      "social": 134
+    },
+    {
+      "reached": 6502,
+      "exposures": 7456,
+      "watches": 4292,
+      "skips": 3164,
+      "likes": 95,
+      "saves": 30,
+      "comments": 13,
+      "shares": 22,
+      "social": 134
+    },
+    {
+      "reached": 6649,
+      "exposures": 7684,
+      "watches": 4423,
+      "skips": 3261,
+      "likes": 101,
+      "saves": 30,
+      "comments": 13,
+      "shares": 22,
+      "social": 146
+    },
+    {
+      "reached": 6805,
+      "exposures": 7925,
+      "watches": 4548,
+      "skips": 3377,
+      "likes": 102,
+      "saves": 30,
+      "comments": 14,
+      "shares": 23,
+      "social": 146
+    },
+    {
+      "reached": 6930,
+      "exposures": 8131,
+      "watches": 4654,
+      "skips": 3477,
+      "likes": 105,
+      "saves": 31,
+      "comments": 14,
+      "shares": 23,
+      "social": 151
+    },
+    {
+      "reached": 7068,
+      "exposures": 8336,
+      "watches": 4774,
+      "skips": 3562,
+      "likes": 108,
+      "saves": 34,
+      "comments": 14,
+      "shares": 24,
+      "social": 151
+    }
+  ],
+  "skip": {
+    "id": 234,
+    "tick": 1,
+    "segment": "Fast scrollers",
+    "p_watch": 0.4518532485688705,
+    "attention_draw": 0.8100196132364493,
+    "source": -1
+  },
+  "share": {
+    "id": 4358,
+    "tick": 20,
+    "segment": "Sound seekers",
+    "p_watch": 0.30546636553149215,
+    "attention_draw": 0.04860361071782482,
+    "source": -1
+  }
+}

@@ -1,8 +1,12 @@
 # Virality Labs
 
-[Open the interactive demo](https://virality-labs.advayroys.chatgpt.site) · [Watch the showcase](https://raw.githubusercontent.com/AdvayRoy/virality-labs/main/Showcase.mp4) · [Explore the science](https://virality-labs.advayroys.chatgpt.site/science.html#regions)
+[Open the interactive demo](https://virality-labs.advayroys.chatgpt.site) · [Watch the launch film](https://raw.githubusercontent.com/AdvayRoy/virality-labs/main/Virality-Labs-Launch.mp4) · [Explore the science](https://virality-labs.advayroys.chatgpt.site/science.html#regions)
 
 Which opening should an editor test first? Virality Labs finds comparable posts through Oriane, simulates audience decisions, and gives Devin an approved edit plan. It measures the returned MP4 and tests both versions with the same simulated viewers. An agency can then send its client a blind review and collect timecoded feedback.
+
+[![Watch the 50-second product film](Launch-Poster.jpg)](https://raw.githubusercontent.com/AdvayRoy/virality-labs/main/Virality-Labs-Launch.mp4)
+
+[Film source and rendering instructions](launch/) · [Earlier showcase](Showcase.mp4)
 
 ## Try it
 
