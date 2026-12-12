@@ -4,7 +4,7 @@
 
 Which opening should an editor test first? Virality Labs finds comparable posts through Oriane, simulates audience decisions, and gives Devin an approved edit plan. It measures the returned MP4 and tests both versions with the same simulated viewers. An agency can then send its client a blind review and collect timecoded feedback.
 
-[![Watch the 50-second product film](Launch-Poster.jpg)](https://raw.githubusercontent.com/AdvayRoy/virality-labs/main/Virality-Labs-Launch.mp4)
+[![Watch the 58-second product film](Launch-Poster.jpg)](https://raw.githubusercontent.com/AdvayRoy/virality-labs/main/Virality-Labs-Launch.mp4)
 
 [Small 720p download](https://raw.githubusercontent.com/AdvayRoy/virality-labs/main/Virality-Labs-Share.mp4) · [Film source and rendering instructions](launch/) · [Earlier showcase](Showcase.mp4)
 

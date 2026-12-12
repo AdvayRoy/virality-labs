@@ -35,7 +35,7 @@ def track(path:Path,duration:int,social=False):
             put(s-.44+idx*.064,shape*band*(.039 if s in {1,2,24,27} else .068),pan)
         note(s,28,.86,.25,4)
         note(s,67,.115,.075,38,.25,2,380)
-    cues=([0.5,1.75,3,6,8,10.5,12.5,14,19.5,22.5,24.5,26,29.5,32.5,36.5,38.5,40.5,44.5,46.25] if not social
+    cues=([0.5,1.75,3,6,8,10.5,12.5,14,19.5,22.5,24.5,26,29.5,32.5,36.5,38.5,40.5,45.5,51.5,54.25] if not social
           else [1,2.5,5,8,10.5,12])
     for cue in cues:move(cue)
     # Slowly beating dyads under sparse plucks and a syncopated bass.
@@ -69,7 +69,7 @@ def track(path:Path,duration:int,social=False):
         air(s+.25,.13,.07,7200,pan=(-1)**j*.53)
         if force==1 and j%4==3:air(s+.375,.07,.065,8700,pan=.48)
     # The disappearing pulse makes room for the title and decision.
-    ending=12 if social else 46.25
+    ending=12 if social else 54.25
     for k,n in enumerate([33,45,52,59,64]):
         note(ending+.025*k,n,4,.15/(1+.17*k),1.12,(k-2)*.2,.25)
     if not social:
@@ -86,15 +86,15 @@ def track(path:Path,duration:int,social=False):
         for j in range(24):
             at=14+j/4.9
             note(at,[69,76,81,83,88,83][j%6],.185,.026+.018*(j%4==0),17,-.6+1.2*j/24,1.65,540)
-        for at in [20.37,23.39,32.92,33.96,36.5,38.5]:
+        for at in [20.37,23.39,32.92,33.96,36.5,38.5,46.47,46.59,46.71]:
             air(at,.074,.19,2150,pan=.2)
             note(at,76,.128,.106,26,-.22,1.4,600)
-        for start,end in [(1.38,1.72),(12.94,13.98),(24.3,24.58),(40.22,40.5),(44.08,44.5),(45.85,46.28)]:
+        for start,end in [(1.38,1.72),(12.94,13.98),(24.3,24.58),(40.22,40.5),(45.08,45.5),(51.08,51.5),(53.85,54.28)]:
             a,b=round(SR*start),round(SR*end)
             mix[a:b]*=(1-.91*np.sin(np.linspace(0,np.pi,b-a))**.55)[:,None]
         for j,n in enumerate([69,76,83,88]):
-            note(46.32+j*.126,n,2.8,.125-j*.014,2.1,-.36+j*.24,.68,64)
-            note(46.57+j*.126,n,2.2,.045,2.2,.26-j*.18,.34,64)
+            note(54.32+j*.126,n,2.8,.125-j*.014,2.1,-.36+j*.24,.68,64)
+            note(54.57+j*.126,n,2.2,.045,2.2,.26-j*.18,.34,64)
     mix=np.tanh(mix*1.26)*.90
     mix[:1200]*=np.linspace(0,1,1200)[:,None]
     mix[-SR:]*=np.linspace(1,0,SR)[:,None]

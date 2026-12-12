@@ -77,7 +77,7 @@ function leader(label,t,color=o,x=112,y=221){
 }
 const cortex=document.createElement('canvas')
 cortex.width=1300;cortex.height=1160
-let turn,trial,library,edit,qr
+let turn,trial,library,edit,qr,study
 function brain(t,x,y,size){
  turn(-.56+t*.45,.36+.22*Math.sin(t*.96))
  c.drawImage(cortex,x-size/2,y-size*.446,size,size*.892)
@@ -168,13 +168,14 @@ function splice(u){
  cap(k<.5?'A    /    ORIGINAL':'B    /    DEVIN EDIT',x,938,k<.5?w:o,23)
 }
 function finish(t){
- const u=t-44.5,k=glide((u-1.32)/.58)
+ const u=t-51.5,k=glide((u-2.22)/.6)
  fill('#000')
  light(420,410,993,'#191327')
  if(k<1){
   alpha(1-k,()=>{
-   title('Which cut wins?',502,177,w,u+.08)
-   title('Ask real viewers.',705,184,o,u,.09)
+   title('Simulate the opening.',459,148,w,u+.08)
+   title('Test it with people.',642,155,o,u,.075)
+   alpha(ez((u-.16)/.38),()=>txt('The study informed our approach. The simulator still needs validation.',960,809,43,sub,455,1590,'center'))
   })
  }
  if(k>0){
@@ -338,30 +339,55 @@ async function film(t){
   return
  }
  if(t<40.5){const rev=t>=38.5;decision(t-(rev?38.5:36.5),rev);return}
- if(t<44.5){
+ if(t<45.5){
   const u=t-40.5
-  label('TONG ET AL.   /   32 VIDEOS   /   REANALYSIS',104,166,p)
-  line('What predicted',94,386,113,w,u+.03,0,952)
-  line('watch time?',94,514,127,p,u,.09,922)
-  const values=[[9.73,'Lab viewing',o],[12.02,'Onset fMRI',p]]
-  values.forEach(([v,name,col],j)=>{
-   const y=665+j*111
-   txt(name,106,y,42,w,500)
-   txt(v.toFixed(2)+' pp',928,y,41,col,540,242,'right')
-   slab(107,y+24,815,13,6,'#312d37');slab(107,y+24,814*(v/13)*ez((u-.27-j*.15)/.76),13,6,col)
+  label('THE SCIENCE OF ATTENTION',103,137,p)
+  line('Why test the',94,340,128,w,u+.03,0,949)
+  line('opening?',94,476,140,o,u,.085,911)
+  alpha(ez((u-.22)/.5),()=>{
+   const detail=['Brain activity at video onset helped','predict how long people watched','on YouTube.']
+   detail.forEach((part,i)=>txt(part,105,610+i*71,57,w,480,977))
   })
-  txt('Watch fraction error (RMSE) · Lower is better',108,927,35,sub,470,872)
-  brain(1.65*u-1,1468,523,856+430*(1-ez(u/.91)))
+  brain(1.18*u-1.15,1467,473,835+364*(1-ez(u/.92)))
+  cap('ANATOMICAL MODEL',1467,815,sub,20,'center')
+  fill('#39363e',106,874,1708,2)
+  txt('Tong et al.  ·  PNAS  ·  2020',104,968,48,p,590,750)
+  cap('DOI   '+study.doi,1814,964,sub,29,'right')
+  return
+ }
+ if(t<51.5){
+  const u=t-45.5
+  label('OUR REANALYSIS   /   32 YOUTUBE VIDEOS',103,121,o)
+  line('Lab viewing predicted watch time',95,300,107,w,u+.06,0,1745)
+  line('better than fMRI alone.',95,421,111,p,u,.095,1725)
+  alpha(ez((u-.16)/.42),()=>{
+   txt('Prediction error for the fraction watched',105,544,44,w,535,1040)
+   cap('LOWER IS BETTER',1810,541,o,25,'right')
+  })
+  const rows=[['behavior','Lab viewing',o],['brain','Opening fMRI',p],['combined','Both + ratings',w]]
+  rows.forEach(([id,name,col],j)=>{
+   const v=study.models[id].rmse_pp,y=638+j*103
+   const g=ez((u-.32-j*.115)/.73)
+   alpha(ez((u-.2-j*.08)/.31),()=>{
+    txt(name,105,y,44,w,510,374)
+    slab(536,y-29,976,26,12,'#28272e')
+    slab(536,y-29,976*(v/13)*g,26,12,col)
+    txt(v.toFixed(2)+' pp',1812,y+2,52,col,590,250,'right')
+   })
+  })
+  fill('#39363e',106,912,1708,2)
+  txt('Each prediction used the other 31 videos.',105,990,36,sub,465,939)
+  txt('RMSE in percentage points',1810,990,36,sub,465,732,'right')
   return
  }
  finish(t)
 }
 ;(async()=>{
  const [d,a,e,mesh]=await Promise.all([json('trial'),json('library'),json('edit'),fetch('cortex.bin').then(r=>r.arrayBuffer()),document.fonts.load('610 170px Inter'),document.fonts.load('500 24px Mono')])
- qr=await json('qr');trial=d;library=a;edit=e;turn=renderer(cortex,mesh)
+ study=await json('study');qr=await json('qr');trial=d;library=a;edit=e;turn=renderer(cortex,mesh)
  window.draw=async t=>{c.imageSmoothingQuality='medium';if(poster)slate(1.6,true);else {
    await film(t)
-   for(const [cue,col] of [[3,p],[8,p],[14,o],[26,p],[32.5,o],[40.5,p]]){
+   for(const [cue,col] of [[3,p],[8,p],[14,o],[26,p],[32.5,o],[40.5,p],[45.5,o]]){
     const q=(t-cue+.145)/.29
     if(q>=0&&q<=1){
      const a=glide(q*1.7),z=glide((q-.41)*1.7)
