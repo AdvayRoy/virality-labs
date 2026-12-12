@@ -1,0 +1,32 @@
+.signal-field{position:absolute;inset:0;pointer-events:none}
+.sig-lane{position:absolute;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;font:11px var(--mono);letter-spacing:0;--sc:#63e6a0;color:var(--sc);padding:clamp(16px,2vw,38px) 0}
+.sig-0{left:0}.sig-1{right:0;--sc:#ffd749}
+.sig-name,.sig-caption{margin:0 8%;display:flex;align-items:center;gap:9px;font:10px var(--mono);text-transform:uppercase;letter-spacing:.07em}
+.sig-name{font-weight:500;margin-bottom:12px}.sig-name:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.sig-lane .sig-name small,.sig-caption{font:10px var(--mono);color:#acacac}
+.sig-caption{margin-top:12px;letter-spacing:0;text-transform:none}
+.sig-track{flex:1;position:relative;min-height:0;display:flex;align-items:stretch;margin:0 6%}
+.sig-track svg,.sig-track .sig-seek{position:absolute;width:22%;height:100%;top:0;right:0;border:none}
+.sig-track .sig-seek{pointer-events:auto;cursor:crosshair}
+.sig-track svg *{vector-effect:non-scaling-stroke;stroke-width:1px}
+.sig-track>i{position:absolute;right:0;transform:translate(50%,-50%);width:6px;height:6px;background:var(--sc);box-shadow:0 0 12px var(--sc);border-radius:50%}
+.sig-list{display:flex;flex-direction:column;width:78%;justify-content:center;min-height:0}
+.sig-list>button,.cr .sig-list>button{pointer-events:auto;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:6px;align-items:start;text-align:left;color:#aaa;font:12px/1.38 Inter;letter-spacing:-.005em;padding:3px 9px;border-radius:8px}
+.sig-list>button:hover,.sig-list>button[data-active=true],.cr .sig-list>button[data-active=true]{background:#ffffff0a;color:white}
+.sig-list>button span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;max-width:100%}
+.sig-list>button small,.cr .sig-list>button small{font:10px var(--mono);text-transform:none;color:var(--sc)}
+.sig-1 .sig-track svg,.sig-1 .sig-track .sig-seek{right:auto;left:0;transform:scaleX(-1)}
+.sig-1 .sig-track>i{left:0;right:auto;transform:translate(-50%,-50%)}
+.sig-1 .sig-list{margin-left:auto}.sig-1 .sig-caption,.sig-1 .sig-name{padding-left:18%}
+.sig-value{display:grid;gap:8px;padding:0 10px}
+.sig-value b{font:540 clamp(17px,1.6vw,32px) Inter;letter-spacing:-.05em;color:#fff}
+.sig-value small{color:#aaa;font:10px var(--mono)}
+.sig-value button{pointer-events:auto;font:11px Inter;margin-top:10px}
+.cr-stage>video,.cr-stage>iframe,.stage:has(.signal-field) video{position:relative;z-index:1;box-shadow:0 0 42px #0007}
+.stage .quality,.stage .source-tag,.cr-stage>span{z-index:2}
+.cr-stage .sig-lane,.stage .sig-lane{padding-top:49px}
+.cr-head .cr-field-toggle{display:flex;gap:6px;margin-left:auto;align-items:center;font-size:11px;background:none}
+.cr-head .cr-field-toggle[aria-pressed=true]{color:#63e6a0;border:none}
+.cr-field-toggle+small{margin-left:4px;border-left:1px solid #fff2;padding-left:12px}
+@media(max-width:1150px){.cr-field-toggle span{display:none}}
+@media(max-height:745px){.sig-list button span{-webkit-line-clamp:1}.sig-name,.sig-caption{font-size:9px}}

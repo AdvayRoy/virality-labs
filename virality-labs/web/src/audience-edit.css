@@ -1,0 +1,37 @@
+.aud-edit{padding-top:17px}
+dialog.wide:has(.aud-edit){width:min(700px,96vw);background:#141414}
+.aud-edit .aud-picks,.aud-pair{display:grid;grid-template-columns:1.1fr 1fr;gap:12px}
+.aud-picks label{display:grid;gap:8px;color:#bbb;font-size:12px;min-width:0}
+.aud-picks select{appearance:auto;border:1px solid #fff2;border-radius:9px;padding:10px 8px;background:#222;color:white;min-width:0;width:100%;font-size:13px}
+.aud-pair{margin-top:17px;grid-template-columns:34% minmax(0,1fr);gap:22px;align-items:center}
+.aud-number{display:flex;gap:12px;align-items:center;font-size:clamp(24px,2.2vw,36px);font-weight:550;letter-spacing:-.05em;margin:7px 0}
+.aud-number svg,.aud-ranking svg:last-child,.aud-receipt a{color:#68eba7}
+.aud-reel{display:grid;gap:8px;text-align:center}
+.aud-reel video{width:100%;height:260px;background:#050505;object-fit:contain;border-radius:12px}
+.aud-edit small,.aud-brief small{font:10px/1.4 var(--mono);color:#bfbfbf;letter-spacing:0;text-transform:none}
+.aud-edit p,.aud-brief p{font-size:13px;line-height:1.48;margin:5px 0 10px;color:#d0d0d0}
+.aud-ranking{display:grid;gap:2px;margin:10px 0}
+.aud-ranking button{text-align:left;display:grid;grid-template-columns:14px 1fr .8fr 1.1fr 15px;font:11px var(--mono);padding:8px 7px;border-radius:6px;border:1px solid #fff1}
+.aud-ranking button:hover,.aud-ranking button[aria-pressed=true]{background:#68eba712;border-color:#68eba761}
+.aud-brief{margin:15px 0 10px;background:#1d1d1d;padding:15px;border:1px solid #ffffff13;border-radius:13px}
+.aud-brief b{font-size:14px}.aud-brief summary,.aud-brief a{font-size:12px;color:#66eaa4;cursor:pointer}
+.aud-brief a{display:flex;margin-top:11px}
+.aud-commit,.aud-wait{display:flex;align-items:center;justify-content:space-between;gap:11px;margin-top:12px;flex-wrap:wrap}
+.aud-wait{justify-content:center;min-height:140px;color:#ddd}
+.aud-edit .aud-notice{font-size:12px;color:#bababa}
+.aud-receipt{margin:0 0 20px}
+.cr .cr-devin{border-radius:10px;background:#65eba2;color:#06140d;border:1px solid #b6ffd6;font-weight:620;font-size:13px;width:100%;padding:12px;justify-content:center}
+.cr .cr-devin:hover:enabled{color:#000;background:#8affc1}
+.cr .cr-agent-info{color:#bfbfbf;margin:8px 0 17px;font-size:11px;line-height:1.45;overflow-wrap:anywhere}
+.cr-agent-info a{display:flex;color:#6af1a7;margin-top:5px}
+@media(max-width:595px){.aud-pair,.aud-edit .aud-picks{grid-template-columns:1fr}.aud-reel video{height:190px}.aud-commit button{width:100%}.aud-ranking button{font-size:10px;gap:4px}}
+dialog.wide:has(.aud-edit) .dialog-inner{height:auto;max-height:90dvh;padding-top:20px}
+dialog.wide:has(.aud-edit) .dialog-inner>.line{flex:none;padding:0 24px 14px;border-bottom:1px solid #ffffff12}
+.aud-edit{padding:18px 24px 0;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.aud-edit .aud-commit{padding:14px 0 18px;background:#141414;border-top:1px solid #ffffff17}
+.aud-edit .aud-ranking button{line-height:1.3}
+.aud-edit .aud-brief{margin:12px 0;padding:12px 15px}
+.aud-edit .aud-pair{margin-top:12px}
+.aud-edit .aud-wait{padding-bottom:18px}
+.aud-edit .aud-brief a{gap:6px;align-items:center}
+@media(max-width:595px){.aud-edit{padding:14px 15px 0}.aud-pair,.aud-edit .aud-picks{grid-template-columns:minmax(0,1fr)}.aud-pair{gap:12px}.aud-ranking button{grid-template-columns:12px 1fr 1fr 1.25fr 12px;padding:8px 3px}.aud-edit .aud-number{font-size:22px;gap:6px}.aud-reel video{min-width:0}.aud-pair>div{min-width:0}}

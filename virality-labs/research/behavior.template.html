@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 36'%3E%3Cpath fill='%23d0fc38' d='M0 2h10l14 32H14Z M14 2h10l5 11-5 11Z M37 2h11L34 34H24Z'/%3E%3C/svg%3E"><title>What predicts attention? · Virality Labs</title>
+<style>
+@font-face{font-family:Inter;src:url(data:font/woff2;base64,INTER_FONT);font-weight:100 900}
+@font-face{font-family:IBM;src:url(data:font/woff2;base64,MONO_FONT)}
+:root{color-scheme:dark;--bg:#000;--tile:#101012;--border:#2a2d31;--border2:#42464e;--text:#f5f4f2;--secondary:#bcbfc6;--dim:#999da5;--accent:#d0fc38;--cool:#dbadff;--mono:IBM,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:66px}
+body{font:15px/1.55 Inter,sans-serif;background:var(--bg);color:var(--text);margin:0;letter-spacing:-.018em;-webkit-font-smoothing:antialiased}
+header,nav,header a,.row,.cap,.controls,.tabs,.links,.metrics,.legend{display:flex;align-items:center}
+header{justify-content:space-between;padding:0 4.5vw;height:68px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg);z-index:3}
+header a{text-decoration:none;gap:10px;color:var(--text);font-size:14px;letter-spacing:-.025em}
+.brand{font-size:16px;letter-spacing:-.06em;font-weight:730}
+.brand svg{width:32px}
+nav{gap:24px}
+nav a{font-size:13px;color:var(--secondary)}
+nav a:hover,a:hover{color:var(--accent)}
+.row{gap:14px;justify-content:space-between}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--border2)}
+main{max-width:1240px;padding:0 56px;margin:auto}
+.sheet{padding:78px 0 74px;position:relative}
+.sheet+.sheet{border-top:1px solid var(--border)}
+.cap,.folio,.kicker,.num,small,.tag,.meta,.legend{font:11px/1.52 var(--mono);letter-spacing:.04em;color:var(--dim)}
+.cap,.kicker,.tag,.folio{text-transform:uppercase;letter-spacing:.11em}
+.cap{color:var(--accent);gap:11px}
+.cap:before{content:'';width:8px;height:8px;transform:rotate(45deg);background:currentColor}
+.folio{display:none}
+h1,h2,h3,h4{font-weight:510;line-height:1.05;letter-spacing:-.058em;margin:0}
+h1{font-size:clamp(52px,6.2vw,94px);margin:28px 0}
+h2{font-size:clamp(38px,4.6vw,72px);margin:23px 0 28px;max-width:880px}
+h3{font-size:23px;letter-spacing:-.04em;line-height:1.2;margin:0 0 12px}
+h4{font-size:16px;letter-spacing:-.023em;line-height:1.35}
+p{color:var(--secondary);max-width:800px;margin:10px 0 18px}
+strong{color:var(--text);font-weight:590}
+.lede{font-size:19px;line-height:1.52;letter-spacing:-.028em;max-width:710px}
+em{font-style:normal;color:var(--accent)}
+.hero,.duo,.tri{display:grid;gap:58px;align-items:start}
+.hero{grid-template-columns:1fr 1.07fr;align-items:center;margin-bottom:56px}
+.hero .lede{max-width:435px}
+.duo{grid-template-columns:1fr 1fr;margin-top:34px}
+.tri{grid-template-columns:repeat(3,1fr);gap:32px;margin-top:38px}
+.tri>article,.ruled{border-top:1px solid var(--border);padding-top:23px}
+.kicker{margin-bottom:12px}
+.tag{color:var(--accent);margin-bottom:13px}
+.plotbox,.stressbox{background:var(--tile);border:1px solid var(--border);padding:24px;border-radius:14px}
+.plotbox h3{font-size:18px;margin:0}
+.controls,.tabs{background:var(--bg);padding:3px;border:1px solid var(--border);border-radius:8px}
+.controls{margin-top:20px}.tabs button{white-space:nowrap}
+button{border:0;cursor:pointer;color:var(--secondary);background:transparent;font:500 12px/1.4 Inter,sans-serif;letter-spacing:-.015em;padding:9px 8px;border-radius:5px;flex:1}
+button:hover{color:white}
+button[aria-pressed=true]{background:var(--border);color:var(--text)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#plot{width:100%;display:block;overflow:visible;margin:10px 0 4px}
+#plot text{fill:var(--dim);font:11px var(--mono);letter-spacing:0}
+#plot circle{fill:var(--accent);stroke:var(--tile);stroke-width:1;cursor:crosshair;transition:cy .38s,cx .38s,r .15s}
+#plot circle:hover,#plot circle:focus{r:7;outline:none;fill:var(--text)}
+.legend{justify-content:space-between;margin-top:2px;font-size:10px}
+#readout{min-height:19px}
+.metrics{border-top:1px solid var(--border);margin-top:15px;padding-top:14px;gap:24px}
+.metrics strong,.num{font:500 25px/1.25 Inter,sans-serif;letter-spacing:-.05em;display:block;font-variant-numeric:tabular-nums;color:var(--text)}
+.metrics small{font-size:10px;letter-spacing:0}
+.links{gap:18px;margin:26px 0 22px;flex-wrap:wrap}
+.links a,.cta{display:inline-flex;align-items:center;font-size:13px;font-weight:550;gap:10px;text-decoration:none}
+.cta{color:#190e09;background:var(--accent);padding:12px 17px;border-radius:7px;text-decoration:none}
+.cta:hover{color:black;background:#e2a1fa}
+table{border-collapse:collapse;width:100%;font-size:13px;letter-spacing:-.012em}
+td,th{text-align:right;padding:12px 4px;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
+th{color:var(--dim);font-weight:480;font-size:12px}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td:first-child{color:var(--secondary)}
+td:last-child,th:last-child{padding-right:0}
+.fine,.ref,.note{font-size:13px;line-height:1.55;color:var(--dim);overflow-wrap:anywhere}
+.fine a,.ref a,.note a{color:var(--secondary)}
+.ref{padding-top:22px;margin-top:36px;border-top:1px solid var(--border)}
+.ref a{margin-right:14px;display:inline-block;padding:3px 0}
+.statement{font-size:20px;letter-spacing:-.035em;line-height:1.4;max-width:480px;color:var(--text)}
+.gini{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;position:relative;margin:36px 0 18px}
+.gini>div{height:148px;position:relative;display:flex;align-items:end;justify-content:center}
+.gini i{background:#686e78;display:block;width:100%;border-radius:3px 3px 0 0}
+.gini b{font:11px var(--mono);position:absolute;transform:translateY(-6px)}
+.gini:after{content:'';position:absolute;inset:0 0 auto;top:var(--base);border-bottom:2px dashed var(--accent)}
+.arm{margin-top:12px;font:12px var(--mono);color:var(--secondary);letter-spacing:0}
+.arm em{margin-right:16px}
+.figure{margin:18px 0 0}
+.figure .row{margin:10px 0}
+.zero{position:relative;background:linear-gradient(90deg,var(--border) 0 49.65%,var(--dim) 49.65% 50.35%,var(--border) 50.35% 100%);height:15px;border-radius:2px}
+.zero i{position:absolute;top:0;height:100%;border-radius:2px}
+.cond{margin-top:22px}
+.cond strong{font:13px var(--mono);letter-spacing:0}
+.cond .row{font-size:13px}
+.stressbox .note{margin-bottom:0}
+.quote{border-left:2px solid var(--accent);padding-left:19px;color:var(--text);font-size:17px}
+.methods{display:grid;grid-template-columns:31% 1fr;gap:32px;padding:22px 0;border-top:1px solid var(--border)}
+.methods p{margin:0}
+.foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding:24px 0 32px}
+.print{display:none}
+@media screen and (max-width:960px){
+  main{padding:0 5vw}.hero{grid-template-columns:1fr;gap:26px}.hero .lede{max-width:680px}.hero h1 br{display:none}.duo,.tri{gap:28px}.sheet{padding:52px 0}.plotbox{width:100%;max-width:610px}.plotbox,.stressbox{padding:18px}
+  nav a:not(:last-child){display:none}.tri{grid-template-columns:1fr}.tri article p{margin-bottom:0}
+}
+@media screen and (max-width:690px){
+  .duo,.methods{grid-template-columns:1fr;gap:15px}.hero{display:block;margin-bottom:32px}header{height:60px}.brand{font-size:14px;gap:6px}.brand svg{width:25px}.row{gap:7px}.hero .lede,.lede{font-size:16px}h1{font-size:clamp(42px,12vw,65px);margin:20px 0}h2{font-size:36px}.plotbox{margin-top:30px}.plotbox .row{align-items:start;flex-direction:column}.plotbox h3{font-size:17px}.tabs{width:100%;margin-top:6px}.controls{margin-top:8px}button{font-size:11px;padding:8px 3px}
+  .metrics{gap:12px}.metrics strong{font-size:20px}.metrics small{font-size:9px}.legend{font-size:9px;letter-spacing:0}.ref a{padding:6px 0}.gini{gap:4px}.gini b{font-size:10px}.duo>*,.hero>*{min-width:0}.links{gap:14px}.links a{font-size:12px}.num{font-size:23px}table{font-size:12px}th{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@page{size:A4;margin:0}
+@media print{
+  :root{color-scheme:light;--bg:white;--tile:#f6f6f7;--text:#101214;--secondary:#34373e;--border:#dbdde1;--border2:#a4a6a8;--dim:#555861;--accent:#375c25;--cool:#3c5d8f}
+  header,.links,.controls,.tabs,.foot,.web,#readout{display:none!important}.print{display:block}
+  html,body{margin:0;background:white;font-size:12px;line-height:1.49;print-color-adjust:exact}main{padding:0;max-width:none}
+  .sheet{width:210mm;min-height:296mm;padding:14mm 16mm;break-after:page;border:0!important}.sheet:last-child{break-after:auto}
+  .folio{display:flex;justify-content:space-between;position:absolute;bottom:12mm;left:16mm;right:16mm;padding-top:8px;border-top:1px solid var(--border)}
+  h1{font-size:42px;margin:20px 0}h2{font-size:40px;margin:18px 0}h3{font-size:18px}h4{font-size:14px}
+  .hero{grid-template-columns:1fr 1fr;gap:24px;margin-bottom:30px}.lede{font-size:15px}.statement,.quote{font-size:15px}
+  .duo{gap:24px;margin-top:25px}.tri{gap:20px;margin-top:26px}.metrics{gap:14px}
+  .metrics strong,.num{font-size:17px}.metrics small,.tag,.legend{font-size:9px;letter-spacing:0}.plotbox,.stressbox{padding:15px}
+  .plotbox h3{font-size:15px}#plot{margin:5px 0}td,th{padding:8px 3px;font-size:11px}
+  .fine,.note,.ref{font-size:11px}.ref{margin-top:20px;padding-top:14px}
+  .ref a{padding:1px 0}.gini{gap:5px}.gini>div{height:100px}.gini b{font-size:9px}
+  .cond{margin-top:18px}.cond .row,.cond strong,.arm{font-size:11px}.methods{padding:16px 0}.ruled{padding-top:18px}
+}
+@media print{
+ #behavior .gini{margin:18px 0 8px}
+ #behavior .gini>div{height:88px}
+ #behavior .duo,#behavior .tri{margin-top:16px}
+ #behavior .ruled,#behavior .tri>article{padding-top:14px}
+ #behavior .ref,#field .ref{margin-top:10px;padding-top:10px}
+ #field .methods{padding:13px 0}
+ #stress .links,#stress .ref a{display:none}
+ .folio{bottom:11mm}
+}
+@media print{
+ .studio-application{display:none}
+ #stress .ref{margin-top:8px;padding-top:8px}
+ #stress .duo{margin-top:14px}
+ #stress .ruled{padding-top:12px}
+ #stress .cond{margin-top:14px}
+ #stress .kicker{font-size:10px}
+ .sheet{padding-top:12mm}
+}
+@media screen{
+ header{background:#000e;backdrop-filter:blur(25px)}
+ .brand svg{filter:grayscale(1) brightness(2)}
+ .plotbox,.stressbox,.studio-application{background:#101011!important;border:1px solid #ffffff20;border-radius:17px}
+ .cta{border-radius:44px;font-weight:620}
+ .sheet{padding:64px 0}
+ #attention{padding-top:45px}
+ .cap:before{border-radius:5px}
+ .cap{letter-spacing:.13em}
+ #regions{padding:50px 0 40px;border-bottom:1px solid #ffffff27}
+ #regions h1{font-size:clamp(42px,5vw,82px);line-height:1;letter-spacing:-.066em;margin:20px 0 18px}
+ .roi-panel{background:#0c0c0e;border:1px solid #ffffff24;border-radius:20px;min-width:0;padding:21px}
+ .roi-panel .kicker{color:#ddb4fe;display:flex;justify-content:space-between}
+ .roi-toggle{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0}
+ .roi-toggle button{display:flex;text-align:left;align-items:center;gap:9px;padding:12px 9px;background:#171719;border:1px solid #ffffff1a;border-radius:9px}
+ .roi-toggle button b{font:12px var(--mono);color:#aaa}
+ .roi-toggle button[aria-pressed=true]{background:#231a28;border-color:#e2a1fa6b}
+ .roi-toggle button[aria-pressed=true] b{color:#e2a1fa}
+ .roi-toggle button[aria-pressed=true]:before{background:#e2a1fa}
+ .roi-toggle button:before{content:'';width:7px;height:7px;border-radius:50%;border:1px solid #ffffff40;flex:none}
+ #regions .duo{margin-top:0;gap:40px;align-items:center;grid-template-columns: .95fr 1.05fr}
+ #regions .duo>*{min-width:0}
+ .roi-art{position:relative;background-image:radial-gradient(#ffffff1c .6px,transparent .9px);background-size:18px 18px}
+ .roi-art cortex-view,.roi-art canvas{display:block;width:100%;height:100%}
+ .roi-art cortex-view{height:clamp(212px,20vw,297px);cursor:grab;touch-action:pan-y}
+ .roi-art small{display:block;font-size:10px;text-align:center;padding:7px 0;letter-spacing:0}
+ .roi-panel .metrics{justify-content:space-between}
+ .roi-panel .metrics strong{font-size:clamp(17px,2vw,30px)}
+ #resids{height:109px;position:relative;display:flex;gap:3px;background:linear-gradient(transparent 49.4%,#ffffff45 49.4% 50.6%,transparent 50.6%);margin:12px 0 5px}
+ #resids button{position:relative;padding:0;min-width:0;border-radius:0}
+ #resids button:hover,#resids button:focus{background:#ffffff1a}
+ #resids i{position:absolute;left:0;right:0;background:#d0fc38;border-radius:1px}
+ #resids .neg{background:#dca7ff}
+ #res-id{display:block;font:11px var(--mono);color:#c8c8cd;margin-bottom:14px}
+ #signif,.roi-panel p{font-size:12px;color:#b8b8bd;line-height:1.48}
+ #regions .lede{font-size:17px}
+ #regions details{border-top:1px solid #ffffff1c;padding-top:13px;font-size:13px}
+ #regions summary{cursor:pointer;color:#d0fc38}
+ #regions .ref{font-size:12px;line-height:1.55}
+}
+@media print{#regions,nav a[href="#regions"]{display:none}}
+@media screen and (max-width:900px){#regions .duo{grid-template-columns:1fr;gap:20px}#regions{padding-top:25px}.roi-panel{padding:15px}.roi-toggle button{flex-direction:column;align-items:flex-start;gap:3px}.roi-toggle button:before{display:none}.roi-panel .metrics{gap:7px}.metrics small{font-size:9px}.roi-art small{font-size:9px}}
+</style>
+<script defer src="/cortex.js"></script>
+<header><a href="/" class="brand">LOGO_HERE VIRALITY LABS</a><nav>
+<a href="#regions">fMRI lab</a><a href="#attention">Validation</a><a href="#behavior">Behavior</a><a href="#stress">Model checks</a><a href="#field">Field test</a><a href="/">Back to studio ↗</a></nav></header>
+<main>
+<section id="regions">
+<div class="duo">
+<div><div class="cap">Neuroscience lab &nbsp; / &nbsp; 01</div>
+<h1>Inside the<br>attention model<em>.</em></h1>
+<p class="lede">Can brain activity during the opening seconds tell us how long people will watch? Explore real fMRI measurements from a study of 32 YouTube videos.</p>
+<div class="roi-art"><cortex-view></cortex-view><small>FreeSurfer fsaverage5 · Drag to rotate · <a href="/cortex-license.txt">Anatomical reference ↗</a></small></div>
+</div>
+<div class="roi-panel">
+<div class="kicker">Onset fMRI <span>32 videos · 4 regions</span></div>
+<div class="tabs" id="neuro-out"><button aria-pressed="true">Watch duration</button><button>Daily views</button></div>
+<p>Toggle regions to exclude their signals and compare held-out prediction error. Lower is better.</p>
+<div class="roi-toggle" id="region-inputs"><button><b>NAcc</b>Nucleus accumbens</button><button><b>AIns</b>Anterior insula</button><button><b>MPFC</b>Medial prefrontal cortex</button><button><b>PCC</b>Posterior cingulate cortex</button></div>
+<div class="metrics" aria-live="polite"><div><small>Model RMSE</small><strong id="region-score"></strong></div><div><small>Mean baseline</small><strong id="base-score"></strong></div><div><small>Change in error</small><strong id="diff-score"></strong></div></div>
+<div id="resids" aria-label="Signed error for each held-out video"></div>
+<span id="res-id"></span><p id="signif"></p>
+<details><summary>Model specification and statistical controls</summary>
+<p>We fitted ordinary least squares with an intercept to each subset of the four onset signals. Each prediction holds out one whole video. Every fold was verified by a direct refit. Errors show predicted minus observed. Duration uses percentage points of the video watched. Daily views use natural logs.</p>
+<p>For the four-region model only, 9,999 permutations shuffle the outcome across videos. We count random assignments with equal or lower RMSE, add one to the count and divide by 10,000. Bonferroni adjustment covers the two outcomes. This exploratory test assumes exchangeable videos. Subset comparisons are descriptive. The panel is small and was selected for variation.</p>
+<a href="/research/behavior.json" download>Download all 16 model specifications and errors ↓</a></details>
+</div></div>
+<div class="ref"><strong>What goes into Edit?</strong> Your video supplies motion, contrast and sound. Oriane supplies comparable post metrics. NEURASCOPE models viewing decisions and prior exposure. The fMRI signals here come from <a href="https://pubmed.ncbi.nlm.nih.gov/32152105/">Tong et al. (PNAS, 2020) ↗</a> and <a href="https://osf.io/6c4xd/">the authors’ aggregate tables ↗</a>. The cortex shows anatomy only. We do not infer neural activity from your video. <a href="/#film">Try an opening in Edit ↗</a></div>
+</section>
+<section class="sheet" id="attention">
+ <div class="hero">
+  <div><div class="cap">Research 01 / Neuroscience</div>
+    <h1>What predicts <br>attention<em>?</em></h1>
+    <p class="lede">For 32 YouTube videos, how long people watched in a lab was a better guide to watch duration online than brain activity alone.</p>
+    <p>For daily views, fMRI performed better. How often a video is viewed and how long people stay are different questions.</p>
+    <div class="links"><a class="cta" href="/research/behavior.pdf" download>Download paper ↓</a><a href="/research/behavior.json" download>Get the data ↓</a></div>
+    <p class="fine">A reanalysis of <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7104008/">Tong et al., PNAS (2020)</a>. Virality Labs measures video features. It collects no brain signals and makes no clinical assessment.</p>
+  </div>
+  <div class="plotbox">
+    <div class="row"><h3>Held-out videos</h3><div class="tabs" id="target"><button data-key="duration">Watch duration</button><button data-key="frequency">Daily views</button></div></div>
+    <div class="controls" id="predictor"><button data-key="mean">Mean</button><button data-key="behavior">Behavior</button><button data-key="ratings">Ratings</button><button data-key="brain">fMRI</button><button data-key="combined">All inputs</button></div>
+    <small class="print">LAB WATCH FRACTION · 32 VIDEOS</small>
+    <svg id="plot" viewBox="0 0 410 265" role="group" aria-label="Predicted versus observed values. Each dot represents one held-out video."></svg>
+    <div class="legend"><span id="readout">Select a point for one video</span><span>╱ Exact prediction</span></div>
+    <div class="metrics" aria-live="polite"><div><small>Held-out RMSE</small><strong id="rmse"></strong></div><div><small>Fit · adj. R²</small><strong id="r2"></strong></div><div><small>Closer than mean</small><strong id="beats"></strong></div></div>
+  </div>
+ </div>
+ <div class="duo ruled">
+  <div><div class="kicker">01.1 &nbsp; Prediction error</div><h3>Which signal helps?</h3>
+    <table><thead><tr><th>Model inputs</th><th>Duration</th><th>Daily views</th></tr></thead><tbody id="models"></tbody></table>
+    <p class="note">Lower root mean squared error (RMSE) is better. Duration uses percentage points of the video watched. Daily views use natural log units. Compare rows within a column.</p>
+  </div>
+  <div><div class="kicker">01.2 &nbsp; Robustness</div><h3>Does the result depend on one video?</h3>
+    <p>We removed one video at a time and repeated cross-validation. Adding ratings and fMRI to behavior reduced duration error in only <strong>9 of 32</strong> reduced panels. For daily views, fMRI alone beat the mean in all 32.</p>
+    <p>The panels overlap. This measures sensitivity to individual videos. It cannot establish the effect of editing any opening.</p>
+    <p class="quote">In the studio, measure whether a viewer skips. Keep that outcome separate from reach and sharing.</p>
+  </div>
+ </div>
+ <div class="ref"><strong>Source and reproduction</strong> &nbsp; <a href="https://web.stanford.edu/~genevsky/files/Tong_PNAS_2020.pdf">Tong et al. · Table 1 ↗</a><a href="https://osf.io/6c4xd/">Public data and code ↗</a><a href="https://osf.io/download/7es8u/">Selection methods ↗</a>
+ <br>All eight adjusted R² values and eight cross-validated errors match Table 1 at the published precision. Training means, pointwise comparisons and the deletion analysis are our additions. See §04 for methods.</div>
+ <div class="folio"><span>Virality Labs &nbsp; / &nbsp; Behavioral evidence</span><span>12 Dec 2026 &nbsp; 01 / 04</span></div>
+</section>
+<section class="sheet" id="behavior">
+ <div class="cap">Research 02 / Social psychology</div>
+ <h2>Popularity can concentrate attention<em>.</em></h2>
+ <p class="lede">In MusicLab, 14,341 people chose among 48 unfamiliar songs. Seeing prior downloads concentrated demand on fewer songs. Average listening moved in opposite directions across the two experiments.</p>
+ <div class="duo" id="markets"></div>
+ <p class="note">Each bar estimates the Gini coefficient for one independent social market near 2,500 listens. Higher values mean more unequal download shares. The dashed line marks the published independent reference. The social figures above each chart are published final means.</p>
+ <div class="tri">
+   <article><div class="tag">02.1 / Check</div><h3>Read all 16 markets</h3>
+     <p>We digitized the observed curves in Figure S4. Their means were 0.35 and 0.50. Every market exceeded its independent reference even after shifting our readings two pixels against the effect.</p></article>
+   <article><div class="tag">02.2 / Boundary</div><h3>Separate reach from depth</h3>
+     <p>Mean listens per person rose 2.8% on the grid and fell 9.8% on the ranked list. These descriptive contrasts use the original arm totals. The two interfaces ran in separate experiments.</p></article>
+   <article><div class="tag">02.3 / In the studio</div><h3>Switch peers off</h3>
+     <p>Choose <strong>No peers</strong> in Compare. Only delivery through shares is disabled. The model can still generate shares. A music experiment supplies no social coefficient for a video feed.</p></article>
+ </div>
+ <div class="duo ruled"><div><h3>Why look at cuts?</h3>
+ <p><a href="https://journals.sagepub.com/doi/10.1177/009365093020001001">Lang et al. (1993)</a> measured orienting responses around television cuts. <a href="https://pubmed.ncbi.nlm.nih.gov/25072833/">Dmochowski et al. (2014)</a> related neural response reliability across viewers to population preferences. Neither makes motion a direct measure of attention.</p></div>
+ <div><h3>Why avoid an arousal score?</h3>
+ <p><a href="https://pubmed.ncbi.nlm.nih.gov/21690315/">Berger (2011)</a> linked incidental physiological arousal with information sharing. <a href="https://pubmed.ncbi.nlm.nih.gov/39110783/">Prowten et al. (2024)</a> found no such effect in two replications with 111 and 160 participants using an updated sharing measure. We make no dopamine or emotion claim.</p></div></div>
+ <div class="ref"><strong>MusicLab</strong> &nbsp; <a href="https://www.princeton.edu/~mjs3/salganik_dodds_watts06_full.pdf">Salganik, Dodds &amp; Watts (2006) ↗</a><a href="https://www.princeton.edu/~mjs3/salganik_dodds_watts06_som.pdf#page=6">Participant counts · Table S2 ↗</a>
+ <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0033785#pone-0033785-t001">Krumme et al. (2012) · Table 1 ↗</a><a href="https://doi.org/10.1371/journal.pone.0033785.s004">Observed trajectories · Figure S4 ↗</a></div>
+ <div class="folio"><span>Virality Labs &nbsp; / &nbsp; Behavioral evidence</span><span>12 Dec 2026 &nbsp; 02 / 04</span></div>
+</section>
+<aside class="studio-application" style="background:#171717;border-radius:24px;padding:clamp(20px,4vw,52px);margin:30px 0">
+<div class="cap" style="color:#67e9a2">Application · Our 14-second launch film</div>
+<h2>Does the first cut matter?</h2>
+<p class="lede">We asked Devin to move 0.83–2.83 seconds to the front. For simulated fast scrollers, the answer depends on what we assume about attention.</p>
+<div class="duo">
+<div><h3>What we changed</h3>
+<p>We compared five openings. With the same reference group of 16 Oriane posts, we varied the first two seconds of motion, contrast and sound. Five seeds selected the edit. Devin returned a full MP4, which we decoded and measured again.</p>
+<p>We held back 25 more seeds. With 10,000 synthetic viewers in each run, watch rate for fast scrollers rose from 39.37% to 39.80%. New seeds test the stability of a rule. They cannot establish a human response.</p></div>
+<div><h3>Change in simulated watch rate</h3>
+<table><thead><tr><th>Response to opening</th><th>B minus A</th></tr></thead><tbody><tr><td>Default</td><td>+0.43 pp</td></tr><tr><td>Ignore opening activity</td><td>+0.04 pp</td></tr><tr><td>Disable peer delivery</td><td>+0.37 pp</td></tr><tr><td>Reverse preference</td><td>−0.33 pp</td></tr></tbody></table>
+<p>Start with an unbiased question. Would more people let B play for three seconds? Compare the two openings without showing the model scores first.</p>
+<a class="cta" href="/#devin">Inspect the launch film ↗</a></div></div></aside>
+<section class="sheet" id="stress">
+ <div class="cap">Research 03 / Simulator audit</div>
+ <h2>Can the winner flip<em>?</em></h2>
+ <p class="lede">In an earlier control experiment, Devin Cloud cut 1.67 seconds from a 12-second ad. B leads every default trial. Reverse the audience’s assumed preference for opening activity and A wins instead.</p>
+ <div class="duo">
+  <div class="stressbox"><div class="kicker">Control ad &nbsp; / &nbsp; 30 paired seeds per row</div><h3>Change in engagement rate</h3>
+   <div class="figure" id="sensitivity"></div>
+   <p class="note">Simulated percentage points per exposure, B minus A. Each row uses the same reference set, 10,000 agents per run and seeds 42–71. Positive values favor B.</p>
+  </div>
+  <div>
+   <h3>The first two seconds</h3>
+   <p>We summarize motion, weighted contrast and audio energy with weights 0.55, 0.25 and 0.20. This activity signal enters creative preference and watch probability. Its weights are engineering choices.</p>
+   <p>Removing both response paths reduces B’s lead by about 72%. Reversing them is a deliberately extreme sign check. Neither alternative estimates the prevalence of an audience type.</p>
+   <p class="quote">The next decision is to test the opening with real viewers. A consistent result across seeds only tells us how this model behaves.</p>
+   <div class="links"><a href="/#devin" class="cta">Try the launch film ↗</a><a href="/research/cloud-comparison.json">Trial data ↓</a></div>
+  </div>
+ </div>
+ <div class="duo ruled">
+   <div><div class="tag">03.1 / Controls</div><h3>A second render, 1,020 simulations</h3>
+     <p>We also tested the separate Devin CLI render in 17 conditions × 30 seeds × 2 cuts. B’s default lead was 0.59 points. Removing opening and pacing responses left 0.08 points. Identical cuts tied on all seeds. Swapping the labels reversed the sign.</p>
+     <p class="note">These are stress tests of a single creative concept. The two encodes and the many random seeds do not create independent campaign observations.</p>
+   </div>
+   <div><div class="tag">03.2 / Reality check</div><h3>Can it forecast real post rates?</h3>
+    <table><thead><tr><th>394 later TikToks</th><th>Mean absolute error</th></tr></thead><tbody id="holdout"></tbody></table>
+    <p class="note">The topic median wins. Compared with that baseline the simulator’s mean error was 0.09 points higher. A 95% paired handle bootstrap interval ran from +0.01 to +0.17 points, conditional on this sample.</p>
+   </div>
+ </div>
+ <div class="ref"><strong>Primary evidence</strong> &nbsp; <a href="/research/report.pdf">Engineering paper ↗</a><a href="/research/live-study.md">Holdout design ↗</a><a href="/research/behavior.json">Models and sensitivity data ↗</a><br>
+ Oriane returned public post metadata. The holdout compares likes, comments and shares per view. The control simulation counts one of those actions or a save per exposure. These rates answer different questions. The holdout omitted footage and therefore cannot test the opening effect.</div>
+ <div class="folio"><span>Virality Labs &nbsp; / &nbsp; Behavioral evidence</span><span>12 Dec 2026 &nbsp; 03 / 04</span></div>
+</section>
+<section class="sheet" id="field">
+ <div class="cap">Research 04 / Methods and application</div>
+ <h2>How to test the recommendation<em>.</em></h2>
+ <p class="lede">Would more eligible viewers let B play for three seconds? Fix one outcome, one audience and one stopping rule before collecting results.</p>
+ <div class="methods"><h3>01 &nbsp; Test the opening</h3>
+  <p>In Compare, choose <strong>Test with viewers</strong>. Each consenting adult sees one randomly selected, unlabeled, muted cut. Ask once per person. Each version needs four seconds of footage. Early skip means pressing Skip before three seconds of playback. Stop at four seconds. Count interruptions separately and omit withdrawals. Only local aggregate counts persist. The test measures letting playback continue. It cannot establish attention or comprehension.</p>
+ </div>
+ <div class="methods"><h3>02 &nbsp; Plan the field test</h3>
+  <p>Use <strong>Plan A/B test</strong> for independent viewers, balanced random assignment and a single final analysis. Set the baseline from previous real observations. Specify the smallest useful improvement. At 10% versus 12%, the normal approximation requires 3,841 per arm at 80% power and two-sided 5% significance against zero. Run concurrently with identical targeting and follow-up. Adaptive feed distribution and repeat views can invalidate this design.</p>
+ </div>
+ <div class="methods"><h3>03 &nbsp; Decide in advance</h3>
+  <p>Report both rates and the B minus A difference with a 95% Newcombe interval from Wilson scores. A lower bound above the practical threshold supports a useful gain. An upper bound below zero favors A. Leave unresolved cases open. Power against zero does not guarantee clearing the practical threshold. No new volunteers have been studied here. The pilot and the field test have separate designs.</p>
+ </div>
+ <div class="methods"><h3>04 &nbsp; Reproduce §01</h3>
+  <p>The unit is a video. Use the 32 rows of the motion-exclusion aggregate CSV. Fit ordinary least squares with an intercept. Withhold one whole video, standardize from the remaining 31 and predict the missing outcome. Repeat for every row. We use laboratory watch fraction or thumbnail choice, two self-reported arousal ratings, four onset fMRI regions, and all seven predictors together. Adjusted R² measures in-sample fit. The other errors use held-out predictions.</p>
+ </div>
+ <div class="methods"><h3>05 &nbsp; Know the limits</h3>
+  <p>Tong et al. measured the nucleus accumbens, anterior insula, medial prefrontal and posterior cingulate cortices over the first four seconds with a six-second hemodynamic lag. Viewing was mandatory for the first 4–8 seconds. The videos were selected for variation. These laboratory data cannot calibrate a three-second feed test. Our Oriane audit trained on 371 earlier posts and held out 394 later posts from 377 handles in two topics, with 5,000 handle-level bootstrap draws.</p>
+ </div>
+ <div class="ref"><strong>Methods</strong> &nbsp; <a href="https://pubmed.ncbi.nlm.nih.gov/9595617/">Newcombe (1998) ↗</a>
+ <a href="https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.samplesize_proportions_2indep_onetail.html">Two-proportion planning ↗</a>
+ <br>Targeted evidence review and secondary analysis, December 2026. These studies address related tasks with different endpoints. No pooled effect was estimated. Reproduction files are in research/neuro, research/human and research/stress in the source package.</div>
+ <div class="folio"><span>Virality Labs &nbsp; / &nbsp; Behavioral evidence</span><span>12 Dec 2026 &nbsp; 04 / 04</span></div>
+</section>
+<div class="foot"><a href="/" class="cta">Back to studio ↗</a><a href="#attention">Back to top ↑</a></div>
+</main>
+<script type="application/json" id="data">DATA_HERE</script>
+<script>
+const el=id=>document.getElementById(id),data=JSON.parse(el('data').textContent),study=data.neuro.primary
+function regionLab(){
+ const r=data.regions,buttons=Array.from(el('region-inputs').children),outputs=Array.from(el('neuro-out').children)
+ let mask=15,which=0
+ function update(){
+  const duration=which===0,k=duration?'duration':'frequency',panel=r.outcomes[k],row=panel.models[mask],base=panel.models[0].rmse,diff=row.rmse-base
+  const format=v=>number(v,duration),sign=v=>(v>0?'+':'')+format(v)
+  buttons.forEach((b,i)=>{b.setAttribute('aria-pressed',String(!!(mask & (1<<i))));b.onclick=()=>{mask^=1<<i;update()}})
+  outputs.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===which));b.onclick=()=>{which=i;update()}})
+  el('region-score').textContent=format(row.rmse)
+  el('base-score').textContent=format(base)
+  el('diff-score').textContent=sign(diff)
+  el('diff-score').style.color=diff>0?'#e2a1fa':'#d0fc38'
+  const limit=Math.max(...panel.models.flatMap(m=>m.errors.map(Math.abs)))
+  el('resids').replaceChildren()
+  row.errors.forEach((v,i)=>{
+   const b=document.createElement('button'),tip='Video '+(i+1)+' / 32 · Error '+sign(v)
+   b.setAttribute('aria-label',tip)
+   b.innerHTML='<i class="'+(v<0?'neg':'')+'" style="height:'+Math.max(1,Math.abs(v)*49/limit)+'%;'+(v<0?'top':'bottom')+':50%"></i>'
+   b.onfocus=b.onclick=b.onpointerenter=()=>el('res-id').textContent=tip
+   el('resids').appendChild(b)
+  })
+  el('res-id').textContent='Prediction error · '+(duration?'percentage points':'log views per day')+' · 32 folds'
+  el('signif').textContent=mask===15?'Four-region model · Adjusted permutation p = '+panel.adjusted_p.toFixed(4)+'. '+(diff<0?'Lower error than the mean on this panel.':'The mean predicted more accurately on this panel.'):'Exploratory subset · '+buttons.filter((_,i)=>mask&(1<<i)).length+' of 4 regions. No significance test for this selection.'
+ }
+ update()
+}
+let outcome='duration',model='behavior'
+const names={mean:'Training mean',behavior:'Behavior',ratings:'Arousal ratings',brain:'Onset fMRI',combined:'All inputs'}
+const number=(val,duration)=>duration?(val*100).toFixed(2)+' pp':val.toFixed(3)
+function render(){
+  const duration=outcome==='duration',d=study[outcome],m=d.models[model]
+  for (const [target,selected] of [['target',outcome],['predictor',model]])for (const b of el(target).children){
+    b.setAttribute('aria-pressed',b.dataset.key===selected?'true':'false')
+    b.onclick=()=>{if(target==='target')outcome=b.dataset.key;else model=b.dataset.key;render()}
+  }
+  el('rmse').textContent=number(m.rmse,duration)
+  el('r2').textContent=m.adj_r2.toFixed(3)
+  el('beats').textContent=model==='mean'?'Baseline':m.closer_than_mean+' / 32'
+  const limit=duration?1:5,tick=x=>duration?Math.round(100*x)+'%':String(x),point=x=>duration?(100*x).toFixed(1)+'%':x.toFixed(2)
+  const X=x=>43+350*x/limit,Y=y=>218-200*y/limit
+  const unit=duration?'watch fraction':'log views per day'
+  let axes='<path d="M43 218L393 18" stroke="var(--dim)" stroke-dasharray="4 4" fill="none"/>'
+  for(let j=0;j<=5;j++){
+    const val=j*limit/5, x=X(val),y=Y(val)
+    axes+='<path d="M43 '+y+'H393M'+x+' 18V218" stroke="var(--border)" fill="none"/><text x="33" y="'+(y+4)+'" text-anchor="end">'+tick(val)+'</text><text x="'+x+'" y="235" text-anchor="middle">'+tick(val)+'</text>'
+  }
+  axes+='<text x="43" y="10">Predicted</text><text x="219" y="258" text-anchor="middle">Observed '+unit+'</text>'
+  if(!el('plot').firstChild)el('plot').innerHTML='<g></g>'+'<circle r="4.8" tabindex="0"/>'.repeat(d.observed.length)
+  el('plot').firstChild.innerHTML=axes
+  const reset=()=>el('readout').textContent='One point per video · 32 total'
+  reset()
+  el('plot').querySelectorAll('circle').forEach((c,i)=>{
+    const x=d.observed[i],y=m.predictions[i],label=point(x)+' actual · '+point(y)+' predicted'
+    c.setAttribute('cx',X(x));c.setAttribute('cy',Y(y));c.setAttribute('aria-label',label)
+    c.onfocus=c.onpointerenter=()=>{el('readout').textContent=label}
+    c.onblur=c.onpointerleave=reset
+  })
+}
+render()
+regionLab()
+el('models').innerHTML=Object.entries(names).map(([key,title])=>'<tr><td>'+title+'</td><td>'+number(study.duration.models[key].rmse,true)+'</td><td>'+number(study.frequency.models[key].rmse,false)+'</td></tr>').join('')
+for(const e of data.music.experiments){
+  const d=document.createElement('article')
+  d.innerHTML='<div class="kicker">Experiment '+e.id+' / '+e.participants.toLocaleString('en-US')+' participants</div><h3>'+e.label+'</h3><div class="arm"><em>Independent '+e.independent_gini.toFixed(2)+'</em> Social '+e.social_gini.toFixed(2)+'</div><div class="gini" style="--base:'+(100-100*e.independent_gini/.65)+'%">'+e.endpoint_gini.map(x=>'<div><i style="height:'+100*x/.65+'%"></i><b style="bottom:'+100*x/.65+'%">'+x.toFixed(2)+'</b></div>').join('')+'</div><small>Listens / person &nbsp; '+e.independent_listens_per_person.toFixed(2)+' → '+e.social_listens_per_person.toFixed(2)+'</small>'
+  el('markets').appendChild(d)
+}
+el('sensitivity').innerHTML=data.cloud.cases.map(c=>{
+  const x=c.delta_pp*75
+  return '<div class="cond"><div class="row">'+c.label+'<strong>'+(x>0?'+':'')+c.delta_pp.toFixed(2)+' pp</strong></div><div class="zero"><i style="background:var('+(x>0?'--accent':'--cool')+');left:'+Math.min(50,50+x)+'%;width:'+Math.abs(x)+'%"></i></div></div>'
+}).join('')
+el('holdout').innerHTML=Object.entries({topic_median:'Topic median',prior:'Reference estimate',simulation:'Simulator'}).map(([k,t])=>'<tr><td>'+t+'</td><td>'+data.holdout.mae_pp[k].toFixed(2)+' pp</td></tr>').join('')
+</script>
+</html>

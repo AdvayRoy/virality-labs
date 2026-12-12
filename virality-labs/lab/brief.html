@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; media-src data:; img-src data:; script-src 'sha256-{{signature}}'">
+<title>{{project}} · Creative review · Virality Labs</title>
+<style>
+:root{color-scheme:dark;--accent:#d0fc38;--ink:#f5f4f2;--muted:#afb1b8;--line:#313337;--paper:#17191d;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}body{margin:auto;max-width:1260px;padding:0 clamp(16px,4vw,56px);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#0a0b0d;letter-spacing:-.012em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+header,footer,.line,.brand,.split,.rates,.row{display:flex;align-items:center;gap:12px}header,footer,.split{justify-content:space-between}
+header,footer{padding:20px 0;border-bottom:1px solid var(--line)}footer{border:0;border-top:1px solid var(--line);margin-top:24px}
+.brand{font-size:17px;letter-spacing:-.06em;font-weight:750;gap:9px;white-space:nowrap}.brand svg{width:30px}
+small,.eyebrow,.stamp,footer,.minor{color:var(--muted);font:12px/1.45 var(--mono);letter-spacing:0}
+.eyebrow,footer{text-transform:uppercase;letter-spacing:.085em;font-size:11px}.eyebrow{display:flex;align-items:center;gap:9px}.eyebrow:before{content:"";width:7px;height:7px;transform:rotate(45deg);background:var(--accent)}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:560;line-height:1.08;letter-spacing:-.054em}h1{font-size:clamp(39px,5.2vw,75px);margin:12px 0}h2{font-size:clamp(28px,3vw,39px);margin:10px 0}h3{font-size:20px;letter-spacing:-.03em}p{color:#c4c6cb;max-width:70ch}
+.hero,.desk,.context{display:grid;grid-template-columns:1.32fr 1fr;gap:clamp(24px,4.5vw,72px)}
+.hero{padding:clamp(25px,4vw,54px) 0 27px;align-items:center}.hero p{font-size:15px}.rates{margin-top:6px;font-size:clamp(34px,3.7vw,55px);line-height:1.12;letter-spacing:-.058em;font-weight:560;gap:14px}.rates small{font-size:11px;display:block}.rates strong{font-weight:inherit;color:var(--accent)}.rates i{font-style:normal;color:#898e96;font-size:.65em}.rates .minor{align-self:end;padding-bottom:6px;color:var(--accent)}
+.desk{border-top:1px solid var(--line);padding:24px 0;align-items:start}.clips{display:grid;grid-template-columns:1fr 1fr;gap:12px}.clip,.choices,.desk>*,.context>*,.hero>*{min-width:0}
+.clip .split{gap:4px}.clip strong{font-size:15px;letter-spacing:-.025em}
+video{display:block;width:100%;aspect-ratio:9/16;max-height:56vh;background:#151619;object-fit:contain;border-radius:5px;margin:11px 0}
+button,input,textarea{font:inherit;letter-spacing:inherit;color:inherit}button,.pick span,input,textarea,.download{border:1px solid var(--line);border-radius:6px;background:var(--paper);min-height:44px;padding:9px 12px}
+button,.pick span,.download{font-size:14px;font-weight:560;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;touch-action:manipulation}
+button:hover,.pick:hover span{background:#23262b}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible,.pick input:focus-visible+span{outline:2px solid var(--accent);outline-offset:3px}
+.mark,.download,input,textarea{width:100%}.mark{font-size:13px;padding:8px 6px;gap:7px}.mark time{font:12px var(--mono);color:var(--accent)}.download{background:var(--accent);color:#190e09;margin:15px 0 8px;border:0;font-size:15px;min-height:48px}.download:hover{background:#d0fc38}
+.changes{margin-top:20px}.changes p,.refs p{margin-top:7px;font-size:14px}
+fieldset{border:none;padding:0;margin:18px 0 14px;min-width:0}legend,.name{font-size:14px;font-weight:550;margin:0 0 8px;padding:0}.options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pick{position:relative;cursor:pointer}.pick input{opacity:0;position:absolute;width:1px;min-height:0;height:1px;margin:0;padding:0}.pick span{justify-content:flex-start;min-height:48px}.pick span:before{content:"";border:1px solid #888b92;border-radius:100%;width:12px;height:12px;flex-shrink:0}.pick input:checked+span{color:var(--accent);background:#241812;border-color:var(--accent)}.pick input:checked+span:before{border-color:var(--accent);box-shadow:inset 0 0 0 3px #241812;background:var(--accent)}
+input,textarea{font-size:16px;background:#0f1012;line-height:1.35}textarea{display:block;min-height:76px;resize:vertical}.name{display:block}.name input{margin-top:7px}
+#notes>div{margin:12px 0}.stamp{color:var(--accent);border:0;background:transparent;padding:0 3px}.remove{background:none;border:0;color:var(--muted);font-weight:400}
+#status{color:var(--accent);margin-top:6px;font-size:14px}.quiet{font-size:13px;color:var(--muted)}[hidden]{display:none!important}
+.proof,.context,details{border-top:1px solid var(--line);margin-top:24px;padding-top:20px}.proof h3{font-size:16px}.bars{height:72px;display:flex;align-items:center;gap:3px;background:linear-gradient(transparent 49%,#63666c 49% 51%,transparent 51%)}.bars i{flex:1}
+.context{grid-template-columns:1fr 1fr;gap:24px}.context>h2,.context>div,.context>p{grid-column:1/-1}.context h2{margin:-12px 0}.context>.refs:only-of-type{grid-column:1/-1}
+.example{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:10px;font-size:13px;text-decoration:none;color:inherit;padding:14px 0;border-bottom:1px solid var(--line)}
+.example strong{font-weight:580}.example small{display:block;margin-top:4px}.example span:nth-child(2){text-align:right;color:#c4c6cb}.example span:last-child,.example:hover{color:var(--accent)}
+summary{cursor:pointer;min-height:44px;color:var(--ink)}details p{font-size:14px;margin-bottom:10px}noscript{color:var(--accent)}
+@media(max-width:860px){.hero,.desk,.context{grid-template-columns:1fr;gap:20px}.hero{padding-bottom:18px}.rates{font-size:43px}.desk{padding-top:16px}.context h2{margin:-7px 0}.proof{margin-top:18px}video{max-height:54vh}.clip .split{flex-wrap:wrap}.changes{margin-top:16px}}
+@media(max-width:490px){header,footer{font-size:10px}.brand{font-size:14px}.brand svg{width:24px}header small{text-align:right;font-size:10px}.hero h1{font-size:39px}.hero p{font-size:14px}.rates{gap:10px;font-size:38px}.rates .minor{font-size:11px}.clip .split{display:block}.clip small{display:block}.clips{gap:8px}.mark{font-size:12px}.mark time{font-size:11px}.pick span{font-size:13px;padding:10px}.example{grid-template-columns:1fr 1fr auto}footer{align-items:start}.example small{font-size:10px}}
+@media(max-width:360px){.mark{flex-direction:column;gap:3px}.rates{font-size:32px}.pick span{font-size:12px;gap:6px}}
+@media print{body{color:#111;background:white}.mark,.download,.remove{display:none}p,small,footer,.quiet,.eyebrow{color:#444}.desk{grid-template-columns:1fr 1fr}video{max-height:260px}}
+.first-impression{padding:30px 0;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.first-impression h1{font-size:clamp(31px,3.8vw,58px)}
+.first-impression p{font-size:14px;max-width:700px}
+.first-impression button{min-width:190px}
+.masked .hero,.masked .changes,.masked .proof,.masked .context,.masked .version,.masked .checks{display:none}
+.checks{border-top:1px solid var(--line);padding-top:24px}
+.checks h2{margin:10px 0}
+.checks p{font-size:14px;max-width:730px}
+.scenarios{display:grid;grid-template-columns:repeat(4,1fr);margin:20px 0;gap:10px}
+.scenarios div{background:#191b1f;padding:15px;border-radius:8px}
+.scenarios strong{display:block;font-size:23px;letter-spacing:-.04em;font-weight:540;margin-top:9px}
+@media(max-width:780px){.first-impression{display:block}.first-impression button{margin-top:17px}.scenarios{grid-template-columns:1fr 1fr}.scenarios div{padding:10px}.scenarios strong{font-size:17px}}
+</style>
+</head>
+<body class="masked">
+<header><span class="brand"><svg viewBox="0 0 48 36" aria-hidden="true"><path fill="#d0fc38" d="M0 2h10l14 32H14Z M14 2h10l5 11-5 11Z M37 2h11L34 34H24Z"/></svg>VIRALITY LABS</span><small>Creative review &nbsp; / &nbsp; Private copy</small></header>
+<main>
+<section class="first-impression" id="first">
+<div><div class="eyebrow">Independent review</div><h1>Which cut would you test?</h1>
+<p>Watch both versions and make your own choice first. Reveal the simulator’s recommendation when you’re ready.</p></div>
+<button type="button" id="reveal">Reveal model results &nbsp; ↓</button>
+</section>
+<section class="hero">
+<div><div class="eyebrow">Test recommendation</div><h1 id="headline">{{title}}.</h1><p>{{detail}}</p></div>
+<div><div class="eyebrow">Mean simulated {{metric}}</div>
+<div class="rates"><span><small>A · Original</small>{{original}}</span><i aria-hidden="true">→</i><strong><small>B · Edited</small>{{revised}}</strong><span class="minor">{{delta}}</span></div></div>
+</section>
+<section class="desk">
+<div>
+<div class="clips">
+<div class="clip"><div class="split"><strong>Cut A<span class="version"> · Original</span></strong><small>{{duration_a}} s</small></div>
+<video {{poster_a}} id="a" aria-label="Cut A" data-hash="{{hash_a}}" data-length="{{duration_a}}" controls muted playsinline preload="metadata" src="data:video/mp4;base64,{{video_a}}"></video>
+<button type="button" class="mark" data-cut="a" aria-label="Add a note to cut A">＋ Add note <time>00:00.00</time></button></div>
+<div class="clip"><div class="split"><strong>Cut B<span class="version"> · Edited</span></strong><small>{{duration_b}} s</small></div>
+<video {{poster_b}} id="b" aria-label="Cut B" data-hash="{{hash_b}}" data-length="{{duration_b}}" controls muted playsinline preload="metadata" src="data:video/mp4;base64,{{video_b}}"></video>
+<button type="button" class="mark" data-cut="b" aria-label="Add a note to cut B">＋ Add note <time>00:00.00</time></button></div>
+</div>
+<div class="changes"><h3>What changed</h3><p id="changes">{{changes}}</p></div>
+</div>
+<div class="choices"><div class="eyebrow">Client decision</div>
+<h2 id="project">{{project}}</h2>
+<p class="quiet">Review both cuts. Select Add note to pause and comment at that moment.</p>
+<noscript>Open this HTML file in a browser with JavaScript enabled to save your decision.</noscript>
+<fieldset><legend>What should the team test?</legend><div class="options">
+<label class="pick"><input type="radio" name="choice" value="Test cut A"><span>Test cut A</span></label>
+<label class="pick"><input type="radio" name="choice" value="Test cut B"><span>Test cut B</span></label>
+<label class="pick"><input type="radio" name="choice" value="Test both cuts"><span>Test both cuts</span></label>
+<label class="pick"><input type="radio" name="choice" value="Request changes"><span>Request changes</span></label>
+</div></fieldset>
+<div id="notes"></div>
+<label class="name">Reviewer <small>Optional</small><input type="text" id="reviewer" maxlength="90" autocomplete="off"></label>
+<button type="button" class="download" id="save">Save decision &amp; notes &nbsp; ↓</button>
+<p class="quiet">Return the text file to your editor. They can open it with Import feedback in the original studio. Nothing is sent automatically. Unsaved notes disappear when you close this page.</p>
+<div id="status" role="status"></div>
+<details id="copy" hidden><summary>View or copy decision</summary><textarea id="record" rows="8" aria-label="Decision text" readonly></textarea></details>
+<div class="proof"><div class="split"><h3>Paired simulations</h3><small>{{seeds}} seeds</small></div>
+<p class="quiet">{{population}} synthetic viewers per cut in each trial. Orange favors B. Gray favors A.</p>
+<div class="bars" role="img" aria-label="One bar per seed. Orange above zero favors cut B. Gray below zero favors cut A.">{{bars}}</div>
+<small>Middle 90% of seed differences · {{interval}}</small>
+</div></div>
+</section>
+{{scenarios}}
+{{observed}}
+<details><summary>Decision rule and limits</summary>
+<p>Each pair uses the same network, viewers, evidence and random draws. A single-cut recommendation requires a lead in at least 80% of trials and a mean advantage of at least 0.10 percentage points in that direction, with comparable extraction. This screening rule has no calibrated error guarantee.</p>
+<p>Denominators include repeat impressions. A watch means accepting an impression. Engagement includes likes, saves, comments and shares. Behavior and distribution rules are assumptions. The spread across seeds describes simulation noise only. No real-world uplift has been measured.</p>
+<p>For a live test, randomize the two cuts across independent viewers with matched delivery budgets. Define the outcome before launch and compare seven-day {{target}} per 1,000 impressions.</p>
+</details>
+</main>
+<footer><span>NEURASCOPE</span><span>Contains both videos · Review privately</span></footer>
+<div id="facts" hidden data-trial="{{trial}}" data-seeds="{{seeds}}" data-seedlist="{{seedlist}}" data-population="{{population}}" data-metric="{{metric}}" data-left="{{original}}" data-right="{{revised}}" data-delta="{{delta}}" data-interval="{{interval}}"></div>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id);
+const videos=[byId("a"),byId("b")], notes=byId("notes");
+const text=id=>byId(id).textContent.trim();
+let initialChoice="",revealed=false;
+function choice(){return document.querySelector('input[name="choice"]:checked')?.value||""}
+byId("reveal").addEventListener("click",()=>{
+  initialChoice=choice();
+  revealed=true;
+  document.body.classList.remove("masked");
+  byId("first").hidden=true;
+  byId("headline").setAttribute("tabindex","-1");
+  byId("headline").focus();
+});
+const stamp=t=>{
+  const cs=Math.round(t*100), pad=n=>String(n).padStart(2,"0");
+  return pad(Math.floor(cs/6000))+":"+pad(Math.floor(cs/100)%60)+"."+pad(cs%100);
+};
+const control=(label,kind,action)=>{
+  const el=document.createElement("button");
+  el.type="button";
+  el.className=kind;
+  el.textContent=label;
+  el.addEventListener("click",action);
+  return el;
+};
+const status=message=>{byId("status").textContent=message};
+const dirty=()=>{status("");byId("copy").hidden=true;byId("record").value=""};
+document.addEventListener("input",dirty);
+document.querySelectorAll(".mark").forEach(button=>{
+  const video=byId(button.dataset.cut), letter=video.id.toUpperCase();
+  const renderTime=()=>{button.querySelector("time").textContent=stamp(video.currentTime)};
+  video.addEventListener("timeupdate",renderTime);
+  video.addEventListener("seeked",renderTime);
+  video.addEventListener("play",()=>videos.forEach(v=>{if(v!==video)v.pause()}));
+  button.addEventListener("click",()=>{
+    videos.forEach(v=>v.pause());
+    const time=video.currentTime, label="Cut "+letter+" · "+stamp(time);
+    const row=document.createElement("div"),header=document.createElement("div");
+    const note=document.createElement("textarea");
+    const jump=control("↩  "+label,"stamp",()=>{
+      videos.forEach(v=>v.pause());
+      video.currentTime=time;video.focus();
+    });
+    const remove=control("Remove","remove",()=>{
+      row.remove();dirty();button.focus();
+    });
+    row.dataset.cut=letter;row.dataset.time=String(time);
+    header.className="split";
+    jump.setAttribute("aria-label","Seek to "+label);
+    remove.setAttribute("aria-label","Remove note for "+label);
+    note.setAttribute("aria-label","Feedback for "+label);
+    note.maxLength=2400;note.rows=2;
+    header.append(jump,remove);row.append(header,note);notes.append(row);dirty();
+    note.focus();
+  });
+});
+let blobUrl;
+byId("save").addEventListener("click",()=>{
+  const selected=document.querySelector('input[name="choice"]:checked');
+  if(!selected){status("Choose a test or request changes first.");document.querySelector("input[name=choice]").focus();return}
+  const list=Array.from(notes.children);
+  for(const row of list){
+    const note=row.querySelector("textarea");
+    if(!note.value.trim()){status("Finish the note or remove it before saving.");note.focus();return}
+  }
+  const meta=byId("facts").dataset;
+  const cleaned=s=>s.replace(/[\u0000-\u0009\u000b-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g," ").trim();
+  const lines=["VIRALITY LABS  /  CREATIVE REVIEW",text("project"),"",
+    "Decision      "+selected.value,"Reviewer      "+(cleaned(byId("reviewer").value)||"Unspecified"),
+    "Before reveal "+(revealed?(initialChoice||"No selection"):selected.value),"Model shown   "+(revealed?"Yes":"No"),
+    "Saved (UTC)   "+new Date().toISOString(),"Review ID     "+meta.trial,"","Change in cut B",text("changes")];
+  for(const v of videos){
+    const letter=v.id.toUpperCase();
+    lines.push("","CUT "+letter+"  /  "+(letter==="A"?"ORIGINAL":"EDITED")+"  /  "+v.dataset.length+" seconds",
+      "SHA-256  "+v.dataset.hash);
+    const entries=list.filter(row=>row.dataset.cut===letter).sort((x,y)=>Number(x.dataset.time)-Number(y.dataset.time));
+    if(!entries.length)lines.push("No notes.");
+    for(const row of entries){
+      const note=cleaned(row.querySelector("textarea").value);
+      lines.push("["+stamp(Number(row.dataset.time))+"]  "+note.replaceAll("\n","\n             "));
+    }
+  }
+  lines.push("","SIMULATED EVIDENCE",text("headline"),
+    "Mean "+meta.metric+" per impression   A "+meta.left+"    B "+meta.right+"    B minus A "+meta.delta,
+    meta.seeds+" matched seeds × "+meta.population+" synthetic viewers per cut",
+    "Seeds  "+meta.seedlist,"Middle 90% of differences  "+meta.interval,
+    "Behavior and distribution are model assumptions. No real-world uplift has been measured.",
+    "This file records a testing decision. It authorizes no publication or spending.","");
+  const record=lines.join("\n");
+  byId("record").value=record;byId("copy").hidden=false;
+  if(blobUrl)URL.revokeObjectURL(blobUrl);
+  blobUrl=URL.createObjectURL(new Blob([record],{type:"text/plain;charset=utf-8"}));
+  const link=document.createElement("a");
+  const name=text("project").replace(/\.[^.]+$/,"").replace(/[^A-Za-z0-9_-]+/g,"-").slice(0,70)||"Creative";
+  link.href=blobUrl;link.download=name+"-decision.txt";
+  document.body.append(link);link.click();link.remove();
+  status("Text file prepared. If the download did not start, copy your decision below.");
+});
+</script>
+</body>
+</html>

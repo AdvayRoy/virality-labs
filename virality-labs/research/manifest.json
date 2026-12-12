@@ -1,0 +1,162 @@
+{
+  "dataset": "Oriane published video references",
+  "version": "1.0",
+  "acquisition": "Published examples on five Oriane report pages. These are not authenticated search results.",
+  "sources": [
+    {
+      "topic": "Energy drinks",
+      "url": "https://www.oriane.xyz/reports/energy-drink-video-intelligence",
+      "embedded_report": "https://oriane-reports.s3.us-east-1.amazonaws.com/RedBull/energy-drink-video-intelligence.html",
+      "period": "2026-05 to 2026-08",
+      "selection": "Featured videos and high-engagement small accounts",
+      "retrieved_at": "2026-12-12T08:48:57.282212+00:00",
+      "sha256": "af9c501e57941cebe3e0a48553cb7d8319c790fc5bb3062cc144909d1cee8c0a",
+      "candidate_rows": 20
+    },
+    {
+      "topic": "Beauty",
+      "url": "https://www.oriane.xyz/reports/beauty-in-movement",
+      "embedded_report": "https://oriane-reports.s3.us-east-1.amazonaws.com/YSL/ysl-beauty-competitors-report_2.html",
+      "period": "2026-03-01 to 2026-05-22",
+      "selection": "Featured brand and creator posts in 11 brand groups",
+      "retrieved_at": "2026-12-12T08:49:09.278085+00:00",
+      "sha256": "8fd9d01887082290e7e4f52cb73a06df41e4f71b29c2cc01b104133f2542244d",
+      "candidate_rows": 66
+    },
+    {
+      "topic": "Tech careers",
+      "url": "https://www.oriane.xyz/reports/tech-hiring-signals",
+      "embedded_report": "https://oriane-reports.s3.us-east-1.amazonaws.com/oriane/tech-market-positions-beyond-the-code.html",
+      "period": "Prior three months, calendar boundaries unspecified",
+      "selection": "Five skill categories with selected clips",
+      "retrieved_at": "2026-12-12T08:49:07.920893+00:00",
+      "sha256": "4ca47476372a59ad2ca53b9c20f564cd6bd5994da46807008ef83ab115e88b3a",
+      "candidate_rows": 30
+    },
+    {
+      "topic": "Dubai",
+      "url": "https://www.oriane.xyz/reports/whats-being-said-about-dubai",
+      "embedded_report": "https://oriane-reports.s3.us-east-1.amazonaws.com/Dubai/dubai-brand-perception.html",
+      "period": "2026-05-03 to 2026-07-24",
+      "selection": "Top videos by view count",
+      "retrieved_at": "2026-12-12T08:48:56.018750+00:00",
+      "sha256": "ab6cdff412051d2793b09d10ddd5b75f8b04091f9687b4e62a1c34156a57c09a",
+      "candidate_rows": 15
+    },
+    {
+      "topic": "Fragrance",
+      "url": "https://www.oriane.xyz/reports/the-world-is-talking-about-carolina-herrera",
+      "embedded_report": "https://oriane-reports.s3.us-east-1.amazonaws.com/PUIG/carolina_herrera_intelligence_report_2.html",
+      "period": "2026-02-14 to 2026-05-01",
+      "selection": "Top 12 clips and additional brand video examples",
+      "retrieved_at": "2026-12-12T08:49:39.239843+00:00",
+      "sha256": "57ffa95daac03fef3e4f088b8659a694f21ca4826f87436774095b269a989437",
+      "candidate_rows": 20
+    }
+  ],
+  "candidate_rows": 151,
+  "key": "platform plus platform video identifier",
+  "distinct_ids_before_exclusions": 139,
+  "excess_duplicates": 12,
+  "excluded_conflicting_ids": [
+    {
+      "id": "tiktok_7653554888940555534",
+      "views": [
+        2900000,
+        5800000
+      ]
+    },
+    {
+      "id": "instagram_DXw3SzHoucR",
+      "views": [
+        16978511,
+        49332210
+      ]
+    }
+  ],
+  "repeated_text_groups": 0,
+  "rows": 137,
+  "creators": 104,
+  "repeat_handles": 16,
+  "creator_identity": "Case-folded handle only. Identity across handles or platforms is unverified.",
+  "platforms": {
+    "instagram": 66,
+    "tiktok": 71
+  },
+  "topics": {
+    "Energy drinks": 18,
+    "Beauty": 63,
+    "Tech careers": 22,
+    "Dubai": 15,
+    "Fragrance": 19
+  },
+  "missing": {
+    "id": 0,
+    "platform": 0,
+    "creator": 0,
+    "url": 0,
+    "source": 0,
+    "topic": 0,
+    "thumbnail": 82,
+    "language": 125,
+    "caption": 0,
+    "caption_kind": 0,
+    "keywords": 0,
+    "verified": 115,
+    "views": 0,
+    "likes": 103,
+    "comments": 103,
+    "shares": 137,
+    "followers": 78,
+    "duration": 137,
+    "published_at": 74,
+    "rounded_counts": 0,
+    "engagement_basis": 19,
+    "engagement_rate": 19,
+    "text_kind": 7,
+    "text_words": 7,
+    "hashtags_count": 7,
+    "text_question": 7,
+    "text_hash": 7
+  },
+  "rounded_count_rows": 37,
+  "known_post_dates": [
+    "2026-03-01",
+    "2026-05-11"
+  ],
+  "views": {
+    "min": 33418,
+    "median": 4108910,
+    "max": 389552411
+  },
+  "outcome_scope": "Cumulative counts at report time, variable horizons. ER expressed as a fraction. Denominators may differ by report.",
+  "limitations": [
+    "Strong editorial selection. Featured and high-performing examples cannot estimate population base rates.",
+    "No watch histories, complete cross-post identity, raw footage or fixed-horizon outcomes.",
+    "Dates are sparse. Text statistics describe report excerpts. Caption fields are reference labels.",
+    "K/M values were expanded, retaining a rounded flag. No engagement count imputation.",
+    "Source posts may change or disappear. Handle inserted into incomplete TikTok links from the same record.",
+    "Dubai describes ER as interactions divided by views in its overview. The video table lacks a separate definition and is conservatively tagged unspecified."
+  ],
+  "files": {
+    "data/oriane.json": "505e0d6a234c875fedd965a424b63a38a6ca5ec0e25391709a85c0b7809d046f",
+    "data/oriane_duration.json": "9eb26dd176912c6c9f5c9ea7476db5698339ca9795ff54fcb9249cb80188c9d3"
+  },
+  "thumbnail_study": {
+    "file": "data/oriane_appearance.json",
+    "sha256": "954ccf4a89e83548936d01aedabf9bf7252151e0c9da93afb3098b3b867b0b77",
+    "retrieved_at": "2026-12-12T08:59:10.755592+00:00",
+    "method": "64x64 box sample, RGB and Rec.709 luma marginal histograms, eight bins each",
+    "linked": 55,
+    "measured": 33,
+    "http_errors": {
+      "instagram_DZGXDGWSX8N": 403
+    },
+    "not_requested": 21,
+    "coverage": {
+      "Energy drinks": 18,
+      "Dubai": 15
+    },
+    "limitations": "Static thumbnails only. Access errors stop collection for the affected source."
+  }
+}

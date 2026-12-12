@@ -1,0 +1,359 @@
+{
+  "audit": {
+    "rows": 137,
+    "creators": 104,
+    "labeled": 118,
+    "labeled_creators": 90,
+    "dates": 63,
+    "unique_urls": 137,
+    "distinct_ids": 137,
+    "excess_duplicates": 12,
+    "conflicts_excluded": 2,
+    "exact_text_repeats": 0,
+    "exact_thumbnail_repeats": 0,
+    "text_rows": 130,
+    "thumbnail_rows": 33,
+    "group_count": 104,
+    "definitions": {
+      "interactions_per_view": 18,
+      "reported_unspecified": 100
+    },
+    "panel_sha256": "505e0d6a234c875fedd965a424b63a38a6ca5ec0e25391709a85c0b7809d046f",
+    "thumbnail_sha256": "954ccf4a89e83548936d01aedabf9bf7252151e0c9da93afb3098b3b867b0b77"
+  },
+  "primary": "Energy drinks",
+  "creator": {
+    "Beauty": {
+      "n": 63,
+      "creators": 38,
+      "groups": 38,
+      "empirical_n": 63,
+      "training_range": [
+        60,
+        62
+      ],
+      "mae_pp": {
+        "report_median": 3.3936507936507936,
+        "platform_median": 3.3055555555555554,
+        "prior": 3.7755952380952382,
+        "simulation": 3.919385152011977
+      },
+      "prior_vs_platform": {
+        "delta_pp": 0.4700396825396823,
+        "ci95_pp": [
+          -0.038705240046838604,
+          1.0084430443548378
+        ]
+      },
+      "delta_pp": 0.14378991391673893,
+      "ci95_pp": [
+        0.0500824022100214,
+        0.23280632096380027
+      ]
+    },
+    "Dubai": {
+      "n": 15,
+      "creators": 12,
+      "groups": 12,
+      "empirical_n": 14,
+      "training_range": [
+        11,
+        14
+      ],
+      "mae_pp": {
+        "report_median": 4.204333333333333,
+        "platform_median": 4.872333333333333,
+        "prior": 3.8416666666666672,
+        "simulation": 3.827410711836956
+      },
+      "prior_vs_platform": {
+        "delta_pp": -1.0306666666666666,
+        "ci95_pp": [
+          -1.5308333333333335,
+          -0.3281093750000002
+        ]
+      },
+      "delta_pp": -0.014255954829710723,
+      "ci95_pp": [
+        -0.175454613378496,
+        0.22751654763981807
+      ]
+    },
+    "Energy drinks": {
+      "n": 18,
+      "creators": 18,
+      "groups": 18,
+      "empirical_n": 13,
+      "training_range": [
+        17,
+        17
+      ],
+      "mae_pp": {
+        "report_median": 7.061111111111112,
+        "platform_median": 5.575,
+        "prior": 6.379166666666666,
+        "simulation": 6.086046112909105
+      },
+      "prior_vs_platform": {
+        "delta_pp": 0.8041666666666664,
+        "ci95_pp": [
+          -0.6821180555555562,
+          2.2348263888888877
+        ]
+      },
+      "delta_pp": -0.2931205537575614,
+      "ci95_pp": [
+        -0.5995397806074814,
+        0.044349170750089525
+      ]
+    },
+    "Tech careers": {
+      "n": 22,
+      "creators": 22,
+      "groups": 22,
+      "empirical_n": 22,
+      "training_range": [
+        21,
+        21
+      ],
+      "mae_pp": {
+        "report_median": 2.7227272727272727,
+        "platform_median": 2.059090909090909,
+        "prior": 2.3068181818181817,
+        "simulation": 2.478236289296251
+      },
+      "prior_vs_platform": {
+        "delta_pp": 0.24772727272727277,
+        "ci95_pp": [
+          -0.09323863636363633,
+          0.5864204545454538
+        ]
+      },
+      "delta_pp": 0.1714181074780692,
+      "ci95_pp": [
+        -0.016061005114314235,
+        0.3463019097500501
+      ]
+    }
+  },
+  "ablations": {
+    "Beauty": {
+      "text": {
+        "n": 63,
+        "creators": 38,
+        "control_pp": 3.829053265706785,
+        "augmented_pp": 3.8629714988096153,
+        "delta_pp": 0.033918233102830056,
+        "ci95_pp": [
+          -0.20659006462046148,
+          0.27429562603526964
+        ]
+      },
+      "visual": {
+        "n": 0
+      },
+      "text_visual": {
+        "n": 0
+      }
+    },
+    "Dubai": {
+      "text": {
+        "n": 15,
+        "creators": 12,
+        "control_pp": 3.8504734931734927,
+        "augmented_pp": 2.9176557452136,
+        "delta_pp": -0.9328177479598931,
+        "ci95_pp": [
+          -1.7760086249876392,
+          0.337183114923372
+        ]
+      },
+      "visual": {
+        "n": 15,
+        "creators": 12,
+        "control_pp": 3.8504734931734927,
+        "augmented_pp": 3.3882134146403264,
+        "delta_pp": -0.4622600785331667,
+        "ci95_pp": [
+          -1.1716525598816379,
+          0.4340188038704584
+        ]
+      },
+      "text_visual": {
+        "n": 15,
+        "creators": 12,
+        "control_pp": 3.8504734931734927,
+        "augmented_pp": 2.895714510167387,
+        "delta_pp": -0.9547589830061064,
+        "ci95_pp": [
+          -1.9343833935641201,
+          0.487356399475282
+        ]
+      }
+    },
+    "Energy drinks": {
+      "text": {
+        "n": 11,
+        "creators": 11,
+        "control_pp": 4.097272727272728,
+        "augmented_pp": 3.4087501093373316,
+        "delta_pp": -0.6885226179353959,
+        "ci95_pp": [
+          -1.5311679885723213,
+          0.244778668558149
+        ]
+      },
+      "visual": {
+        "n": 18,
+        "creators": 18,
+        "control_pp": 6.058643992576453,
+        "augmented_pp": 5.457545102915251,
+        "delta_pp": -0.6010988896612025,
+        "ci95_pp": [
+          -1.8621794253669333,
+          0.7339769303384208
+        ]
+      },
+      "text_visual": {
+        "n": 11,
+        "creators": 11,
+        "control_pp": 4.097272727272728,
+        "augmented_pp": 4.046853623089953,
+        "delta_pp": -0.050419104182775065,
+        "ci95_pp": [
+          -1.1456910899381267,
+          1.1131646966365305
+        ]
+      }
+    },
+    "Tech careers": {
+      "text": {
+        "n": 22,
+        "creators": 22,
+        "control_pp": 1.92605400464638,
+        "augmented_pp": 2.2015014109090956,
+        "delta_pp": 0.2754474062627155,
+        "ci95_pp": [
+          0.02970407466683004,
+          0.6025355590778698
+        ]
+      },
+      "visual": {
+        "n": 0
+      },
+      "text_visual": {
+        "n": 0
+      }
+    }
+  },
+  "config": {
+    "agents": 10000,
+    "seeds": [
+      19,
+      117,
+      2026
+    ],
+    "bootstrap_draws": 5000,
+    "bootstrap_seed": 15177,
+    "dates_split": "2026-04-01",
+    "ridge_penalty": 10.0,
+    "reference_limit": 16,
+    "python": "3.14.7",
+    "numpy": "2.5.5",
+    "code_sha256": {
+      "evaluate.py": "d011dc559d3ebad455c81f16bcbf69c7c97e63ef69d518ac46522eb9db62710d",
+      "model.py": "f558c03dad4f0f0da39ef1fde9ac0982d0edf355fa843100fadf28b669afd013",
+      "simulation.py": "477281a80f779290fad808a04df21d538a815cdbccb2d3b4fae06a5c0e6a81c7",
+      "oasis_recsys.py": "6b2ad7748a2a3267f2c60e63521f6ddba11372dd0b6892eeb2fabf868d1fc6db"
+    }
+  },
+  "chronology": {
+    "n": 29,
+    "creators": 23,
+    "groups": 23,
+    "empirical_n": 29,
+    "training_range": [
+      19,
+      19
+    ],
+    "mae_pp": {
+      "report_median": 3.7148275862068973,
+      "platform_median": 3.6551724137931036,
+      "prior": 4.4448891625615765,
+      "simulation": 4.6253821974349005
+    },
+    "prior_vs_platform": {
+      "delta_pp": 0.7897167487684725,
+      "ci95_pp": [
+        0.015637499999999846,
+        1.464459207589285
+      ]
+    },
+    "delta_pp": 0.1804930348733241,
+    "ci95_pp": [
+      0.05082748456463557,
+      0.28413079781056894
+    ]
+  },
+  "sensitivity": {
+    "n": 13,
+    "creators": 13,
+    "groups": 13,
+    "empirical_n": 13,
+    "training_range": [
+      12,
+      12
+    ],
+    "mae_pp": {
+      "report_median": 6.603846153846154,
+      "platform_median": 6.603846153846154,
+      "prior": 7.609615384615385,
+      "simulation": 7.084331298887968
+    },
+    "prior_vs_platform": {
+      "delta_pp": 1.0057692307692305,
+      "ci95_pp": [
+        -0.8519711538461551,
+        2.746153846153847
+      ]
+    },
+    "delta_pp": -0.5252840857274166,
+    "ci95_pp": [
+      -0.8498026771960288,
+      -0.1448636965558746
+    ]
+  },
+  "experiments": [
+    {
+      "id": "E01",
+      "title": "Dataset integrity",
+      "detail": "137 links from 104 handles. Only 118 have engagement rates. Editorial selection favors standout posts.",
+      "status": "Measured"
+    },
+    {
+      "id": "E02",
+      "title": "Simple baselines",
+      "detail": "On 18 beverage posts, mean absolute error was 6.38 percentage points for the contextual prior and 5.58 for the platform median.",
+      "status": "Measured"
+    },
+    {
+      "id": "E03",
+      "title": "Unseen creators",
+      "detail": "After excluding overlapping handles, 19 March beauty posts informed a test on 29 later posts. Prior error was 4.44 points.",
+      "status": "Measured"
+    },
+    {
+      "id": "E04",
+      "title": "Creative signals",
+      "detail": "Text statistics changed ridge error by +0.03 points on 63 beauty posts. Beverage thumbnail statistics changed error by -0.60 points on 18 posts. These are exploratory proxies.",
+      "status": "Exploratory"
+    },
+    {
+      "id": "E05",
+      "title": "Simulation validity",
+      "detail": "Simulation changed beverage error by -0.29 points against the prior. The paired bootstrap interval spans -0.60 to +0.04. No validated lift.",
+      "status": "Exploratory"
+    }
+  ],
+  "predictions_sha256": "b0b84d32913b4c01f5beff8cf9fd2fef14ee9056bb3ac6b3da165c07b07ce7f7"
+}

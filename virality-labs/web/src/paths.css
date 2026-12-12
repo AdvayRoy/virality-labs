@@ -1,0 +1,45 @@
+.flow-trigger{font-size:13px;line-height:1.5;font-weight:500;color:var(--ink);margin:10px 0 8px;text-align:left}
+.flow-trigger svg:first-child{color:var(--accent)}
+.flow-trigger:hover{color:var(--accent)}
+dialog.flow-modal{width:min(1090px,calc(100% - 28px));max-height:94dvh;overscroll-behavior:contain}
+.flow-inner{padding:clamp(18px,2.5vw,34px)}
+.flow-top,.flow-foot,.flow-loading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.flow-top{padding:18px 0}
+.flow-top h2{font-size:clamp(31px,3vw,44px)}
+.flow-top p{margin:8px 0 0;font-size:15px}
+.flow-modal select{font-size:13px;padding:11px 33px 11px 14px;border-radius:7px;border:1px solid #373a40;background:#191b1f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='m2 4 4 4 4-4' fill='none' stroke='%23ccc'/%3E%3C/svg%3E") no-repeat right 10px center;cursor:pointer;color:var(--ink)}
+.flow-summary{display:grid;grid-template-columns:repeat(4,1fr);padding:17px 0;border:1px solid var(--line);border-width:1px 0;gap:10px;margin-bottom:23px}
+.flow-summary span{font-size:12px;color:var(--secondary)}
+.flow-summary strong{font-size:clamp(22px,2.15vw,35px);letter-spacing:-.05em;display:block;margin-bottom:3px;font-weight:510;font-variant-numeric:tabular-nums}
+.flow-body{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(20px,3.2vw,42px)}
+.flow-viz>svg{display:block;width:100%;max-height:39vh;margin-top:8px}
+.flow-viz path{cursor:pointer;transition:opacity .22s ease}
+.flow-viz text{font:500 16px Inter,sans-serif;fill:var(--ink);letter-spacing:-.04em}
+.flow-viz .flow-count{font:13px var(--mono);fill:var(--dim)}
+.flow-viz .note,.flow-inspector .note{margin-bottom:0}
+.flow-inspector{background:var(--base);padding:19px;border:1px solid var(--line);border-radius:9px;align-self:start}
+.flow-inspector select{width:100%;margin:14px 0 20px}
+.flow-inspector h3{margin:0 0 4px;font-size:20px}
+.flow-events{border-top:1px solid var(--line);margin-top:15px;padding-top:13px}
+.flow-events .eyebrow{font-size:10px}
+.flow-events>div:not(:first-child){display:grid;grid-template-columns:40px auto 90px;gap:8px;margin:10px 0;align-items:center;font-size:13px}
+.flow-events>div span:last-child{text-align:right}
+.flow-events b{font-weight:520;text-transform:capitalize}
+.flow-events small{display:block;font-size:10px}
+.flow-foot{margin-top:18px;border-top:1px solid var(--line);padding-top:15px;color:var(--dim);font-size:12px}
+.flow-loading{justify-content:center;padding:90px 0}
+@media(max-width:850px){
+.flow-body{grid-template-columns:1fr}
+.flow-viz>svg{max-height:none}
+.flow-summary span{font-size:11px}
+.flow-top select{width:100%}
+}
+@media(max-width:440px){
+.flow-inspector{padding:13px}
+.flow-summary{grid-template-columns:repeat(2,1fr)}
+.flow-top p{font-size:13px}.flow-inner>.line .eyebrow{font-size:9px;letter-spacing:.06em}
+.flow-inner>.line .spark{flex-shrink:0}
+.flow-inspector select{font-size:12px}
+.flow-inspector h3{font-size:17px}
+.flow-events>div:not(:first-child){grid-template-columns:30px auto 75px}
+}

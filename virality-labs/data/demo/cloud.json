@@ -1,0 +1,25 @@
+{
+  "session_id": "devin-0a9295daddd54fdb8027b4a98553d217",
+  "session_url": "https://app.devin.ai/sessions/0a9295daddd54fdb8027b4a98553d217",
+  "transport": "Devin API v1",
+  "max_acu_limit": 2,
+  "delivery": "Studio UI. Both output attachments retrieved. Local decode and manifest passed. The MP4 export matches the returned file.",
+  "manifest": {
+    "summary": "Trimmed the opening: output is source 1.667s-12.0s at original speed, full 720x1280 frame, audio preserved; no contrast change applied.",
+    "changes": [
+      "Removed the first 1.67s (motion 0.24 vs 0.35 later, skip rate 44%)"
+    ],
+    "segments": [
+      {
+        "start": 1.667,
+        "end": 12.0
+      }
+    ],
+    "duration": 10.334,
+    "validated": true
+  },
+  "source_sha256": "28e9f56280afb1ee828e849c49d3efada68fd2b12ce10b95e5d1ceda9a5054ea",
+  "output_sha256": "493ae6993585c4581d5822059b209e0ef9049ccf21ed5997db2ec80aac8c34c0",
+  "seed": 42,
+  "population": 10000
+}

@@ -1,0 +1,28 @@
+{
+  "transport": "cli",
+  "session_id": "discovered-waxflower",
+  "manifest": {
+    "summary": "Trimmed the first 1.667s (low-motion opening, 44% skip rate); kept source 1.667-12.0s full-frame at original 720x1280 orientation, preserved audio, applied subtle contrast 1.04. H.264/yuv420p + AAC, faststart, 10.333s.",
+    "changes": [
+      "Removed the first 1.67s (motion 0.24 vs 0.35 later, skip rate 44%)",
+      "Applied subtle contrast adjustment of 1.04",
+      "Encoded H.264 yuv420p + AAC with faststart"
+    ],
+    "segments": [
+      {
+        "start": 1.667,
+        "end": 12.0
+      }
+    ],
+    "duration": 10.333,
+    "validated": true,
+    "provider": "devin",
+    "simulation_id": "5632a4a897d647a48486b3b648d1ceb7",
+    "session_id": "discovered-waxflower"
+  },
+  "sha256": "ea9a6cc4089fc3a3506822109c6fc56aad5ec40aefe155447bde38d24af8846b",
+  "extractors": {
+    "ocr": "failed",
+    "speech": "failed"
+  }
+}

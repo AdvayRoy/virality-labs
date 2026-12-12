@@ -1,0 +1,72 @@
+.network .inspector.au-panel{
+  --au-pad:16px;
+  width:min(350px,calc(100% - 24px));max-height:calc(100% - 20px);
+  padding:0 var(--au-pad) 8px;background:#101115f7;border-color:#3b3e44;border-radius:12px;
+  box-shadow:0 12px 48px #000a;overscroll-behavior:contain;scrollbar-color:#393d45 transparent;
+  scroll-padding-top:66px;font-variant-numeric:tabular-nums
+}
+.network .au-panel.au-left{left:var(--gut);right:auto}
+.au-top,.au-tick,.au-draw>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.au-top{
+  position:sticky;top:0;z-index:1;background:#121318;border-bottom:1px solid #303239;
+  padding:10px var(--au-pad);margin:0 calc(-1 * var(--au-pad)) 10px
+}
+.au-top strong{font-size:16px;letter-spacing:-.045em}
+.au-top small{font-size:10px;color:var(--accent);margin-left:10px;text-transform:uppercase;letter-spacing:.06em}
+.au-panel p{line-height:1.44;text-wrap:pretty;color:var(--secondary)}
+.au-panel .au-top p{margin:3px 0 0;font-size:11px;color:var(--dim)}
+.au-panel .au-top .icon{width:36px;min-height:36px;flex-shrink:0}
+.au-panel .au-summary{font-size:13px;letter-spacing:-.014em;line-height:1.45;margin-bottom:12px;color:var(--ink)}
+.au-panel .au-loading{gap:8px;font-size:12px;color:var(--secondary);margin:8px 0 15px}
+.au-tick{margin:8px 0 10px}
+.au-tick strong{font-size:21px;line-height:1.1;letter-spacing:-.045em;font-weight:510}
+.au-tick label{position:relative;display:flex;align-items:center}
+.au-tick label svg{position:absolute;right:6px;pointer-events:none}
+.au-tick select{
+  cursor:pointer;font:11px var(--mono);padding:5px 22px 5px 9px;color:var(--secondary);
+  width:70px;height:31px;background:#1d2025;border:1px solid #32363b;min-height:31px;border-radius:6px
+}
+.au-tick option{color:var(--ink);background:var(--field)}
+.au-draw{margin:11px 0 15px;font-size:12px}
+.au-draw>div:first-child{font-size:12px;gap:6px;flex-wrap:wrap}
+.au-draw>div>span:nth-child(2){font:11px var(--mono);color:var(--ink)}
+.au-draw small{color:var(--secondary);margin-left:auto}
+.au-track{
+  position:relative;height:5px;background:#30333a;border-radius:3px;
+  display:flex;align-items:center;margin:7px 2px 0
+}
+.au-track i{position:absolute;height:100%;border-radius:3px}
+.au-track b{position:absolute;transform:translateX(-50%);height:12px;width:3px;border-radius:1px;background:#fff;box-shadow:0 0 0 1px #08090b}
+.au-panel details{border:0;border-top:1px solid var(--line);margin:0;padding:0}
+.au-panel summary{font-size:12px;min-height:37px;gap:4px;font-weight:500}
+.au-panel summary small{font-size:10px;margin-left:auto}
+.au-panel summary::after{content:'+';color:var(--dim);margin-left:auto;font-size:16px}
+.au-panel summary:has(small)::after{margin-left:6px}
+.au-panel details[open] summary::after{content:'−'}
+.au-effects,.au-panel dl{font-size:11px;display:grid;align-items:center;gap:5px 12px;margin:4px 0 14px}
+.au-effects{grid-template-columns:1fr auto auto;font-family:var(--mono)}
+.au-effects>div,.au-panel .au-prob{display:contents}
+.au-effects span:not(:first-child),.au-effects small:not(:first-child){text-align:right}
+.au-panel dt{font-size:11px}
+.au-panel .au-prob dt::first-letter{text-transform:uppercase}
+.au-panel .log{padding:0;margin:0;min-height:34px}
+.au-panel .au-log{min-height:32px;gap:16px}
+.au-panel .au-log[aria-pressed=true]{color:var(--accent)}
+.au-panel .au-log:disabled{opacity:1}
+.au-panel .log .link{min-height:32px}
+@media(max-width:800px){
+  .network .inspector.au-panel{
+    --au-pad:12px;left:auto;right:7px;bottom:5px;width:min(325px,calc(100% - 14px));
+    max-height:calc(100% - 10px);scroll-padding-top:58px
+  }
+  .au-panel .au-top{padding-block:7px;margin-bottom:8px}
+  .au-panel .au-summary{font-size:12px;margin-bottom:6px}
+  .au-panel .au-tick{margin:4px 0}
+  .au-panel .au-draw{margin:7px 0 11px}
+  .au-panel .au-tick select{min-height:34px}
+  .au-panel .au-tick strong{font-size:17px}
+  .au-panel .au-top .icon{width:40px;min-height:40px}
+}
+.au-panel .au-tick label span{position:absolute;left:10px;pointer-events:none;font:11px var(--mono)}
+.au-panel .au-tick label select{color:transparent}
+.au-panel p,.au-panel .au-tick strong{overflow-wrap:anywhere}

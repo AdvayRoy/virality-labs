@@ -1,0 +1,544 @@
+[
+  {
+    "status": "saved",
+    "record": {
+      "id": "cnt_66f2738522edaf355187e5ade6fa",
+      "url": "https://www.tiktok.com/@geenahunt/video/7717859603509169422",
+      "creator": "geenahunt",
+      "platform": "tiktok",
+      "caption": "Trying beauty secrets from Old Hollywood Stars (Marilyn Monroe, Audrey Hepburn, Joan Crawford, Elizabeth Taylor)… pt. 2 coming soon 🍿 Love these vintage makeup and skincare tricks! IB: @Erin Parsons ♥️ Her page is incred",
+      "topic": "Skincare",
+      "thumbnail": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7717859603509169422/thumbnail.webp",
+      "source": "https://connect.oriane.xyz/rest/docs",
+      "published_at": "2026-12-11T01:57:11.000Z",
+      "views": 3763,
+      "likes": 547,
+      "comments": 6,
+      "shares": 5,
+      "followers": 1084085,
+      "duration": 37.0,
+      "engagement_rate": 0.14828594206749934,
+      "engagement_basis": "interactions_per_view",
+      "language": "en",
+      "audio_title": "In the Mood",
+      "comment_sentiment": 0.8866064548492432,
+      "popular_comment_count": 3,
+      "reasons": [
+        "Oriane caption match"
+      ],
+      "word_count": 157,
+      "platform_id": "7717859603509169422",
+      "profile_id": "prf_7e1194e907ab100ce20c52cd20c4",
+      "profile_url": "https://www.tiktok.com/@geenahunt",
+      "verified": false,
+      "following": 950,
+      "posts": 1003,
+      "interactions": 558,
+      "views_per_follower": 0.0034711300313167324,
+      "share_rate": 0.0013287270794578793,
+      "interactions_per_follower": 0.0005147197867325902,
+      "hashtags": [
+        "#oldhollywood",
+        "#vintage",
+        "#makeup"
+      ],
+      "mentions": [
+        "erinparsonsmakeup"
+      ],
+      "coauthors": [],
+      "transcript": "Let's try to turn into a vintage movie star using beauty secrets from old Hollywood icons. To de-puff and minimize the appearance of pores, Joan Crawford would splash her face with ice water 25 times. Elizabeth Taylor would carefully massage her moisturizer into her skin to boost circulation. So many of the stars had very filled in and sh",
+      "transcript_chunks": [
+        {
+          "start": 0,
+          "end": 4.74,
+          "text": "Let's try to turn into a vintage movie star using beauty secrets from old Hollywood icons."
+        },
+        {
+          "start": 4.92,
+          "end": 9.88,
+          "text": "To de-puff and minimize the appearance of pores, Joan Crawford would splash her face with ice water"
+        },
+        {
+          "start": 9.88,
+          "end": 15.08,
+          "text": "25 times. Elizabeth Taylor would carefully massage her moisturizer into her skin to boost"
+        },
+        {
+          "start": 15.08,
+          "end": 20.22,
+          "text": "circulation. So many of the stars had very filled in and shaped brows, and for the eyes,"
+        },
+        {
+          "start": 20.32,
+          "end": 25.3,
+          "text": "they loved a classic liner look. After applying mascara, Audrey Hepburn would separate her lashes"
+        },
+        {
+          "start": 25.3,
+          "end": 30.42,
+          "text": "using a pin. I learned this next trick from Erin Parsons who explained how Marilyn Monroe would"
+        },
+        {
+          "start": 30.42,
+          "end": 34.92,
+          "text": "apply cream foundation all over her face and neck, plot away the excess with witch hazel in a tissue,"
+        },
+        {
+          "start": 35.18,
+          "end": 37.22,
+          "text": "and then go in with a lighter shade to highlight."
+        }
+      ],
+      "ocr": [
+        "Old Hollywood",
+        "Beauty Secrets",
+        "Old Hollywood Beauty Secrets",
+        "100",
+        "0-1100",
+        "Skin Prep",
+        "Joan Crawford",
+        "Skin Prep Joan Crawford",
+        "Skincare",
+        "Elizabeth Taylor",
+        "Brows",
+        "Eyeshadow"
+      ],
+      "ocr_frames": [
+        {
+          "time": 0.6,
+          "text": "Old Hollywood Beauty Secrets"
+        },
+        {
+          "time": 3.4,
+          "text": "Old Hollywood Beauty Secrets 100"
+        },
+        {
+          "time": 4.4,
+          "text": "0-1100"
+        },
+        {
+          "time": 5.83,
+          "text": "Skin Prep Joan Crawford"
+        },
+        {
+          "time": 13.8,
+          "text": "Skincare Elizabeth Taylor"
+        },
+        {
+          "time": 17.63,
+          "text": "Brows"
+        },
+        {
+          "time": 21,
+          "text": "Eyeshadow"
+        },
+        {
+          "time": 24.2,
+          "text": "Lashes Audrey Hepburn"
+        }
+      ],
+      "audio_id": "6736016676434757633",
+      "audio_author": "Glenn Miller",
+      "audio_type": "licensed",
+      "transcript_sentiment": 0.01027741003781557,
+      "transcript_sentiment_confidence": 0.9868070483207703,
+      "comment_sentiment_confidence": 0.2499999999999999,
+      "country": "US",
+      "projection": "full",
+      "matched_topic": true
+    },
+    "embed_url": "https://www.tiktok.com/player/v1/7717859603509169422",
+    "baseline": {
+      "topic": "Skincare",
+      "window": "both",
+      "periods": [
+        "2026-08",
+        "2026-10"
+      ],
+      "scope": "duration",
+      "lower": 34,
+      "upper": 40,
+      "n": 28,
+      "creators": 28,
+      "median_views": 1250.5,
+      "quartiles": [
+        0.00938999720667874,
+        0.02046142603612068,
+        0.04609356180934524
+      ],
+      "observed_rate": 0.14828594206749934,
+      "delta_pp": 12.782451603137869,
+      "empirical_rank": {
+        "below": 28,
+        "tied": 0,
+        "above": 0,
+        "percentile": 100.0
+      },
+      "metric": "Likes, comments and shares per view",
+      "limitation": "Historical post medians only. Post age, creators and search filters can differ."
+    },
+    "retrieved_at": "2026-12-12T10:46:59.504658+00:00",
+    "credits_consumed": 0,
+    "cached": true,
+    "partial": true,
+    "rank": 48,
+    "detail": "Random skincare result selected at rank 48 of 50 eligible search positions. Rechecked by platform ID with Oriane. Snapshot counts may differ from the live player."
+  },
+  {
+    "status": "saved",
+    "record": {
+      "id": "cnt_ca3b00a23057cac550c28d1cd796",
+      "url": "https://www.tiktok.com/@luke.bowman/video/7717876179604196621",
+      "creator": "luke.bowman",
+      "platform": "tiktok",
+      "caption": "Let me know I’m feeling rough #fyp #skincare",
+      "topic": "Skincare",
+      "thumbnail": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7717876179604196621/thumbnail.webp",
+      "source": "https://connect.oriane.xyz/rest/docs",
+      "published_at": "2026-12-11T03:01:31.000Z",
+      "views": 6913,
+      "likes": 918,
+      "comments": 55,
+      "shares": 7,
+      "followers": 1369557,
+      "duration": 58.0,
+      "engagement_rate": 0.14176189787357152,
+      "engagement_basis": "interactions_per_view",
+      "language": "en",
+      "audio_title": "original sound",
+      "comment_sentiment": 0.2611492055717702,
+      "popular_comment_count": 15,
+      "reasons": [
+        "Oriane caption match"
+      ],
+      "word_count": 243,
+      "platform_id": "7717876179604196621",
+      "profile_id": "prf_cb59ac0a1f33b3748c0d83632169",
+      "profile_url": "https://www.tiktok.com/@luke.bowman",
+      "verified": false,
+      "following": 1016,
+      "posts": 1156,
+      "interactions": 980,
+      "views_per_follower": 0.005047617587292825,
+      "share_rate": 0.0010125849848112252,
+      "interactions_per_follower": 0.000715559848914649,
+      "hashtags": [
+        "#fyp",
+        "#skincare"
+      ],
+      "mentions": [],
+      "coauthors": [],
+      "transcript": "I look very rough right now, but that's the point of this video. I'm at the Sephora. It's in a Kohl's, but it's a Sephora. Looking for a new skincare routine because I have very puffy, irritated eyes, dry skin. I don't know why I'm out of breath. So let's try and find a new face routine. The first thing I'm going to try is just use the pe",
+      "transcript_chunks": [
+        {
+          "start": 0,
+          "end": 5.94,
+          "text": "I look very rough right now, but that's the point of this video. I'm at the Sephora. It's in a Kohl's, but it's a Sephora."
+        },
+        {
+          "start": 6.44,
+          "end": 13.6,
+          "text": "Looking for a new skincare routine because I have very puffy, irritated eyes, dry skin. I don't know why I'm out of breath."
+        },
+        {
+          "start": 13.86,
+          "end": 15.8,
+          "text": "So let's try and find a new face routine."
+        },
+        {
+          "start": 16.28,
+          "end": 22.22,
+          "text": "The first thing I'm going to try is just use the people like facial cleanser. I heard it's good. It's got some vitamins and s"
+        },
+        {
+          "start": 22.4,
+          "end": 24.4,
+          "text": "So hopefully it can bring me back to life."
+        },
+        {
+          "start": 24.7,
+          "end": 27.84,
+          "text": "Alright, the next thing I'm trying is the use of the people like moisturizer."
+        },
+        {
+          "start": 27.84,
+          "end": 33.6,
+          "text": "I figured if I'm doing the facial cleanser I might as well do the moisturizer as well. I don't know. We're gonna check it out"
+        },
+        {
+          "start": 33.9,
+          "end": 46.6,
+          "text": "Lastly, we're gonna do like some eye drops things. My eyes are messed up bad. My eczema cream's not working. We're gonna try"
+        }
+      ],
+      "ocr": [
+        "Man lost in Sephora haul. I need help please",
+        "Man lost in Sephora haul. I",
+        "need help please",
+        "CRA",
+        "2910",
+        "notes",
+        "Man lost in Sephora haul.",
+        "Man lost in Sephora haul.I need help please"
+      ],
+      "ocr_frames": [
+        {
+          "time": 0.8,
+          "text": "Man lost in Sephora haul. I need help please"
+        },
+        {
+          "time": 5.63,
+          "text": "Man lost in Sephora haul. I need help please CRA"
+        },
+        {
+          "time": 8.6,
+          "text": "Man lost in Sephora haul. I need help please"
+        },
+        {
+          "time": 12.2,
+          "text": "need help please"
+        },
+        {
+          "time": 15.4,
+          "text": "Man lost in Sephora haul. I need help please"
+        },
+        {
+          "time": 16.6,
+          "text": "Man lost in Sephora haul. I need help please 2910"
+        },
+        {
+          "time": 21,
+          "text": "Man lost in Sephora haul. I need help please notes"
+        },
+        {
+          "time": 26.23,
+          "text": "Man lost in Sephora haul. I need help please"
+        }
+      ],
+      "audio_id": "7308381518072990506",
+      "audio_author": "Seventhu",
+      "audio_type": "original",
+      "transcript_sentiment": -0.4699719548225403,
+      "transcript_sentiment_confidence": 0.5768314599990845,
+      "comment_sentiment_confidence": 0.526410919706541,
+      "country": "US",
+      "projection": "full",
+      "matched_topic": true
+    },
+    "embed_url": "https://www.tiktok.com/player/v1/7717876179604196621",
+    "baseline": {
+      "topic": "Skincare",
+      "window": "both",
+      "periods": [
+        "2026-08",
+        "2026-10"
+      ],
+      "scope": "duration",
+      "lower": 55,
+      "upper": 61,
+      "n": 32,
+      "creators": 31,
+      "median_views": 1843.0,
+      "quartiles": [
+        0.01894987859468154,
+        0.038152406360498846,
+        0.047836269046767285
+      ],
+      "observed_rate": 0.14176189787357152,
+      "delta_pp": 10.360949151307267,
+      "empirical_rank": {
+        "below": 32,
+        "tied": 0,
+        "above": 0,
+        "percentile": 100.0
+      },
+      "metric": "Likes, comments and shares per view",
+      "limitation": "Historical post medians only. Post age, creators and search filters can differ."
+    },
+    "retrieved_at": "2026-12-12T10:46:59.504658+00:00",
+    "credits_consumed": 0,
+    "cached": true,
+    "partial": true,
+    "rank": 29,
+    "detail": "Random skincare result selected at rank 29 of 50 eligible search positions. Rechecked by platform ID with Oriane. Snapshot counts may differ from the live player."
+  },
+  {
+    "status": "saved",
+    "record": {
+      "id": "cnt_c4d64a23abd89050dcbd8932424e",
+      "url": "https://www.tiktok.com/@kaillowry/video/7717864905541537037",
+      "creator": "kaillowry",
+      "platform": "tiktok",
+      "caption": "my current skincare favs 🫧 all on my LTK 🫶🏼",
+      "topic": "Skincare",
+      "thumbnail": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7717864905541537037/thumbnail.webp",
+      "source": "https://connect.oriane.xyz/rest/docs",
+      "published_at": "2026-12-11T02:17:48.000Z",
+      "views": 18900,
+      "likes": 1131,
+      "comments": 29,
+      "shares": 10,
+      "followers": 3821757,
+      "duration": 64.0,
+      "engagement_rate": 0.06190476190476191,
+      "engagement_basis": "interactions_per_view",
+      "language": "en",
+      "audio_title": "original sound",
+      "comment_sentiment": 0.9626926930304075,
+      "popular_comment_count": 15,
+      "reasons": [
+        "Oriane caption match"
+      ],
+      "word_count": 298,
+      "platform_id": "7717864905541537037",
+      "profile_id": "prf_08aa3174312aca320a11fd54ca00",
+      "profile_url": "https://www.tiktok.com/@kaillowry",
+      "verified": true,
+      "following": 539,
+      "posts": 378,
+      "interactions": 1170,
+      "views_per_follower": 0.004945369368068143,
+      "share_rate": 0.0005291005291005291,
+      "interactions_per_follower": 0.0003061419132613612,
+      "hashtags": [],
+      "mentions": [],
+      "coauthors": [],
+      "transcript": "get unready with me and i didn't bring any of the stuff to the sink normally i do this in the shower but we don't have that type of time today so what i'm going to use to wash my face um and then i'm going to exfoliate with zeo skincare i double cleanse because the first time i'm trying to get the makeup off and the second time i want to",
+      "transcript_chunks": [
+        {
+          "start": 0,
+          "end": 6.328,
+          "text": "get unready with me and i didn't bring any of the stuff to the sink normally i do this in the shower"
+        },
+        {
+          "start": 6.328,
+          "end": 9.768,
+          "text": "but we don't have that type of time today so what i'm going to use to wash my face"
+        },
+        {
+          "start": 10.568,
+          "end": 15.848,
+          "text": "um and then i'm going to exfoliate with zeo skincare i double cleanse because the first time"
+        },
+        {
+          "start": 15.848,
+          "end": 22.352,
+          "text": "i'm trying to get the makeup off and the second time i want to clean my face the makeup looks too"
+        },
+        {
+          "start": 22.352,
+          "end": 34.744,
+          "text": "good i don't even want to take it off to be honest honestly that was a whole sale right there for the"
+        },
+        {
+          "start": 34.744,
+          "end": 41.744,
+          "text": "the MediCube wash because you just put it on your face and you can wipe it off right away. So call me MediCube if you need me"
+        },
+        {
+          "start": 41.744,
+          "end": 57.368,
+          "text": "Now I have almost no exfoliator. Now I'm gonna pat dry and moisturize. Peter Thomas Roth water drenched moisturizer and Peter"
+        },
+        {
+          "start": 57.368,
+          "end": 63.336,
+          "text": "And there you have it. That is Get Unready With Me."
+        }
+      ],
+      "ocr": [
+        "get",
+        "unready",
+        "with me",
+        "medicube",
+        "real results",
+        "medicube PDRN PINK NIACINAMIDE WHIP CLEANSER",
+        "99%",
+        "PDRN",
+        "Medicube PDRN",
+        "120 g/4.23 oz",
+        "whip cleanser",
+        "medicube*"
+      ],
+      "ocr_frames": [
+        {
+          "time": 0.8,
+          "text": "get unready with me"
+        },
+        {
+          "time": 9.2,
+          "text": "medicube real results medicube PDRN PINK NIACINAMIDE WHIP CLEANSER 99% PDRN Medicube PDRN 120 g/4.23 oz whip cleanser"
+        },
+        {
+          "time": 10.2,
+          "text": "medicube* 99 PDRN Dedicated to real results medicube PDRN PINK NIACINAMIDE WHIP CLEANSER 99% High Purity Salmon PDRN PDRN Medicube PDRN 120"
+        },
+        {
+          "time": 13.6,
+          "text": "ZO exfoliating polish ZO* SKIN HEALTH BY ZEIN OBAGI MD EXFOLIATING POLISH Poli exfoliant"
+        },
+        {
+          "time": 31.43,
+          "text": "CE LY"
+        },
+        {
+          "time": 49.23,
+          "text": "CEL LY"
+        },
+        {
+          "time": 54.4,
+          "text": "PETERTHOMAS PETERTHOMASROTH CLINICAL SKIN CARE WATER DRENCH® HYALURONIC CLOUD CREAM HYDRATING MOISTURIZER 30 drench skin With it, a thin nig"
+        },
+        {
+          "time": 55.8,
+          "text": "PETERTH MASROT LASROTH PETERTHOMASROTH CLINICAL SKIN CARE WATER DRENCH® HYALURONIC CLOUD HYDRA-GEL EYE PATCHES TM 00525 TIMBRES DE GEL HYDRA"
+        }
+      ],
+      "audio_id": "7717864959291575071",
+      "audio_author": "Kail Lowry",
+      "audio_type": "original",
+      "transcript_sentiment": 0.8950948119163513,
+      "transcript_sentiment_confidence": 0.9086784720420837,
+      "comment_sentiment_confidence": 0.5826496777939549,
+      "country": "US",
+      "projection": "full",
+      "matched_topic": true
+    },
+    "embed_url": "https://www.tiktok.com/player/v1/7717864905541537037",
+    "baseline": {
+      "topic": "Skincare",
+      "window": "both",
+      "periods": [
+        "2026-08",
+        "2026-10"
+      ],
+      "scope": "duration",
+      "lower": 61,
+      "upper": 67,
+      "n": 21,
+      "creators": 21,
+      "median_views": 4711.0,
+      "quartiles": [
+        0.02059202059202059,
+        0.037794117647058825,
+        0.09043118936399569
+      ],
+      "observed_rate": 0.06190476190476191,
+      "delta_pp": 2.411064425770308,
+      "empirical_rank": {
+        "below": 14,
+        "tied": 0,
+        "above": 7,
+        "percentile": 66.66666666666667
+      },
+      "metric": "Likes, comments and shares per view",
+      "limitation": "Historical post medians only. Post age, creators and search filters can differ."
+    },
+    "retrieved_at": "2026-12-12T10:46:59.504658+00:00",
+    "credits_consumed": 0,
+    "cached": true,
+    "partial": true,
+    "rank": 43,
+    "detail": "Random skincare result selected at rank 43 of 50 eligible search positions. Rechecked by platform ID with Oriane. Snapshot counts may differ from the live player."
+  }
+]

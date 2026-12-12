@@ -1,0 +1,27 @@
+{
+  "source": "https://www.oriane.xyz/reports/energy-drink-video-intelligence",
+  "bands": [
+    {
+      "band": "<30s",
+      "red_bull": 0.047,
+      "monster": 0.077
+    },
+    {
+      "band": "30–60s",
+      "red_bull": 0.07,
+      "monster": 0.114
+    },
+    {
+      "band": "60–90s",
+      "red_bull": 0.086,
+      "monster": 0.086
+    },
+    {
+      "band": ">90s",
+      "red_bull": 0.089,
+      "monster": 0.089
+    }
+  ],
+  "basis": "interactions_per_view",
+  "scope": "May–August 2026, TikTok + Instagram. Stratum sizes unavailable."
+}

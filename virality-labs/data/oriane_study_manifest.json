@@ -1,0 +1,158 @@
+{
+  "source": "https://connect.oriane.xyz/rest/contents/search",
+  "snapshot": "Cumulative metrics on retrieval day.",
+  "selection": "Caption exact phrases, TikTok video format, most recent posts within each fixed month. No performance or creator filter.",
+  "sort": "publishedAt:desc",
+  "projection": "basic",
+  "limit": 100,
+  "terms": {
+    "Beverages": [
+      "sparkling water",
+      "iced coffee",
+      "soda",
+      "energy drink",
+      "lemonade",
+      "cold brew"
+    ],
+    "Skincare": [
+      "skincare",
+      "skin care",
+      "sunscreen",
+      "moisturizer",
+      "face serum"
+    ]
+  },
+  "windows": [
+    [
+      "2026-08-01",
+      "2026-08-31"
+    ],
+    [
+      "2026-10-01",
+      "2026-10-31"
+    ]
+  ],
+  "pages": [
+    {
+      "topic": "Beverages",
+      "start": "2026-08-01",
+      "end": "2026-08-31",
+      "offset": 0,
+      "paid": 200,
+      "retrieved_at": "2026-12-12T09:09:15.711782+00:00",
+      "partial": true,
+      "total": 3726,
+      "returned": 100
+    },
+    {
+      "topic": "Beverages",
+      "start": "2026-08-01",
+      "end": "2026-08-31",
+      "offset": 100,
+      "paid": 200,
+      "retrieved_at": "2026-12-12T09:09:18.209220+00:00",
+      "partial": true,
+      "total": 3726,
+      "returned": 100
+    },
+    {
+      "topic": "Skincare",
+      "start": "2026-08-01",
+      "end": "2026-08-31",
+      "offset": 0,
+      "paid": 200,
+      "retrieved_at": "2026-12-12T09:09:20.614865+00:00",
+      "partial": true,
+      "total": 30606,
+      "returned": 100
+    },
+    {
+      "topic": "Skincare",
+      "start": "2026-08-01",
+      "end": "2026-08-31",
+      "offset": 100,
+      "paid": 200,
+      "retrieved_at": "2026-12-12T09:09:23.446268+00:00",
+      "partial": true,
+      "total": 30606,
+      "returned": 100
+    },
+    {
+      "topic": "Beverages",
+      "start": "2026-10-01",
+      "end": "2026-10-31",
+      "offset": 0,
+      "paid": 200,
+      "retrieved_at": "2026-12-12T09:09:25.372583+00:00",
+      "partial": true,
+      "total": 6077,
+      "returned": 100
+    },
+    {
+      "topic": "Beverages",
+      "start": "2026-10-01",
+      "end": "2026-10-31",
+      "offset": 100,
+      "paid": 200,
+      "retrieved_at": "2026-12-12T09:09:27.109275+00:00",
+      "partial": true,
+      "total": 6077,
+      "returned": 100
+    },
+    {
+      "topic": "Skincare",
+      "start": "2026-10-01",
+      "end": "2026-10-31",
+      "offset": 0,
+      "paid": 200,
+      "retrieved_at": "2026-12-12T09:09:29.430305+00:00",
+      "partial": true,
+      "total": 58039,
+      "returned": 100
+    },
+    {
+      "topic": "Skincare",
+      "start": "2026-10-01",
+      "end": "2026-10-31",
+      "offset": 100,
+      "paid": 200,
+      "retrieved_at": "2026-12-12T09:09:31.163999+00:00",
+      "partial": true,
+      "total": 58039,
+      "returned": 100
+    }
+  ],
+  "requested_limit": 800,
+  "credits": 1600,
+  "raw": 800,
+  "repeated_ids_excluded": 3,
+  "rows": 794,
+  "creators": 738,
+  "fields_missing": {
+    "id": 0,
+    "creator": 0,
+    "platform": 0,
+    "topic": 0,
+    "window": 0,
+    "published_at": 0,
+    "duration": 0,
+    "views": 0,
+    "likes": 0,
+    "shares": 0,
+    "comments": 0,
+    "interactions": 0,
+    "followers": 0,
+    "engagement_rate": 0,
+    "engagement_basis": 0,
+    "text_words": 0,
+    "text_question": 0,
+    "text_kind": 0,
+    "hashtags_count": 0,
+    "text_hash": 0
+  },
+  "engagement": "interactionsCount / viewsCount when viewsCount > 0. No separate save field in basic projection.",
+  "complete_count_rows": 794,
+  "interaction_sum_agrees": 794,
+  "privacy": "Pseudonymous SHA-256 over normalized handle and platform video ID with separate prefixes. No raw caption, link, media or profile information retained.",
+  "sha256": "39995c2a9b525da0a748e60faf270a2f702f302675963e73499fb4f227065875"
+}

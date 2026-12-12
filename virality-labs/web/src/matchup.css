@@ -1,0 +1,39 @@
+.matchup{color:#f7f6fa;font:14px Inter,Arial,sans-serif;letter-spacing:-.015em;padding:clamp(17px,2.8vw,40px);background:radial-gradient(110% 120% at 21% 64%,#52468140,transparent 68%),#121217;border:1px solid #ffffff20;border-radius:24px;overflow:hidden}
+.mt-top,.mt-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.mt-top>span{font:12px var(--mono);color:#cec6f3}
+.mt-top>div,.mt-tabs{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.mt-top button,.mt-tabs button{border-radius:24px;padding:8px 13px;font:13px Inter;background:#ffffff09;color:#bdbecc}
+.mt-top button[aria-pressed=true],.mt-tabs button[aria-pressed=true]{background:#efeafd;color:#171328;box-shadow:0 0 20px #d6ccff15}
+.mt-grid{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);gap:clamp(20px,3vw,58px);margin-top:24px;align-items:center}
+.mt-posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mt-posts article{min-width:0;margin:0;padding:0;border:none;text-align:left}
+.mt-cover{position:relative;background:#090911;border:1px solid #ffffff24;border-radius:14px;overflow:hidden;isolation:isolate;height:clamp(215px,24vw,360px)}
+.mt-cover>a,.mt-cover>a:after,.mt-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.mt-cover>a{color:white}.mt-cover>a svg{position:absolute;top:12px;right:12px;z-index:1;filter:drop-shadow(0 1px 4px black)}
+.mt-cover>a:after{content:"";background:linear-gradient(0deg,#07060bf2,transparent 55%,#0003)}
+.mt-cover>button{position:absolute;top:10px;left:9px;background:#15151eaa;backdrop-filter:blur(16px);border:1px solid #fff3;padding:7px;border-radius:10px}
+.mt-cover>div{position:absolute;left:13px;bottom:17px;pointer-events:none}
+.mt-cover strong{display:block;font-size:clamp(22px,2.7vw,40px);letter-spacing:-.055em;font-weight:520}
+.mt-cover span,.matchup small{font:11px/1.4 var(--mono);letter-spacing:0;color:#d4d3e2;text-transform:none}
+.mt-posts label{position:relative;display:block;margin:8px 0 4px}
+.mt-posts label svg{position:absolute;right:0;top:9px;pointer-events:none}
+.mt-posts select{width:100%;height:32px;text-overflow:ellipsis;padding-right:21px;cursor:pointer;font-size:14px;color:white}
+.mt-posts article:first-child select{color:#cab6ff}.mt-posts article:last-child select{color:#dcb1f4}
+.mt-test>b{font-size:clamp(23px,2.4vw,39px);letter-spacing:-.048em;font-weight:510;line-height:1.12;overflow-wrap:anywhere}
+.mt-test p,.tour-section .mt-test p{font:13px/1.5 Inter;color:#b7b7c5;margin:12px 0 19px;letter-spacing:0}
+.mt-test label{display:grid;gap:7px;font-weight:520;font-size:12px}
+.mt-test textarea{border:1px solid #ffffff24;border-radius:10px;resize:vertical;background:#05050a77;width:100%;color:#e8e7f0;font:13px/1.45 Inter;padding:12px;min-height:89px}
+.mt-hist{display:flex;gap:4px;height:53px;align-items:end;margin:19px 0 7px}
+.mt-hist button{height:100%;flex:1;display:flex;align-items:end;opacity:1}
+.mt-hist i{display:block;width:100%;background:#555363;border-radius:3px 3px 0 0}
+.mt-hist button:hover i{background:#dfddea}
+.mt-hist .mt-a{background:#b79ff4}.mt-hist .mt-b{background:#d0fc38}
+.mt-bottom{margin:16px 0 0}
+.mt-bottom button{font-weight:530;font-size:13px}
+.mt-tabs{margin:24px 0 17px;gap:9px}
+.mt-tabs button{padding:10px 19px;border:1px solid #fff2;font-size:14px}
+.mt-labels{margin-top:14px;color:#adabb7;font-size:12px;line-height:1.5}
+.ds-pair{margin:12px 0 23px}.ds-pair summary{display:flex;align-items:center;gap:8px;color:#cfbfff;margin-bottom:13px;cursor:pointer}
+.discovery .matchup{padding:20px}.discovery .mt-cover{height:245px}
+@media(max-width:820px){.mt-grid{grid-template-columns:1fr}.mt-cover{height:clamp(190px,56vw,364px)}.mt-test textarea{min-height:110px}.mt-tabs button{padding:8px 12px;font-size:12px}.mt-top button{padding:8px 11px;font-size:12px}}
+@media(max-width:480px){.mt-top>span{font-size:10px}.mt-cover>div{left:7px;bottom:10px}.mt-cover span,.matchup small{font-size:9px}.mt-cover>button{padding:5px}.mt-top button{padding:7px 9px}.mt-cover strong{font-size:20px}.mt-posts{gap:7px}.mt-bottom button{font-size:11px}.discovery .matchup{padding:10px}.mt-tabs{gap:4px}.mt-tabs button{font-size:11px;padding:7px 8px}}

@@ -1,0 +1,938 @@
+{
+  "as_of": "2026-12-12",
+  "provider": "Oriane",
+  "documentation": [
+    "https://www.oriane.xyz/api",
+    "https://connect.oriane.xyz/rest/docs",
+    "https://www.oriane.xyz/mcp"
+  ],
+  "openapi": {
+    "version": "3.0.0",
+    "service_version": "0.0.1",
+    "path_count": 14,
+    "docs_sha256": "2fb025f5c6907ca7484c67efd343bbeaa72e0d4b531dd70c3fb293646cbeaa5e",
+    "offline_contract_checks": {
+      "generated_posts": 13,
+      "passed": 13,
+      "scope": "Generated JSON search and asset bodies plus query parameters from a mock transport, validated against the retrieved OpenAPI shapes. No remote authentication. Binary multipart branch not exercised."
+    }
+  },
+  "access": "Authenticated REST and MCP verified on December 12, 2026. The initial probes without a key are included separately.",
+  "price_scope": "Confirmed with /rest/wallet/pricing and MCP get_wallet_pricing in the authorized workspace. No extra balance used.",
+  "coverage_reported_by_mcp": {
+    "independently_verified": false,
+    "min_profile_followers": 5000,
+    "transcript_min_views": 5000,
+    "visual_min_views": 20000,
+    "approximate_visual_history_days": 90,
+    "approximate_content_history_years": 2,
+    "possible_indexing_lag_days": 7
+  },
+  "schema_inventory": {
+    "content_filters": [
+      "id",
+      "platform",
+      "platformId",
+      "format",
+      "platformType",
+      "profileId",
+      "profilePlatformId",
+      "profileHandle",
+      "caption",
+      "hasCaption",
+      "captionLanguage",
+      "profileBio",
+      "profileEmails",
+      "hasProfileEmails",
+      "viewsCount",
+      "interactionsCount",
+      "commentsGlobalSentimentPolarity",
+      "commentsGlobalSentimentPolarityConfidence",
+      "engagementRatePerViews",
+      "engagementRatePerFollowers",
+      "viewsRatePerFollowers",
+      "profileFollowersCount",
+      "publishedAt",
+      "audioPlatformId",
+      "audioTitle",
+      "audioAuthor",
+      "audioCopyrighted",
+      "onScreenText",
+      "hasOnScreenText",
+      "transcript",
+      "transcriptSentimentPolarity",
+      "transcriptSentimentPolarityConfidence",
+      "hasTranscript",
+      "transcriptLanguage",
+      "coAuthorIds",
+      "coAuthorPlatformIds",
+      "coAuthorHandles",
+      "hasCoAuthors",
+      "mentionIds",
+      "mentionPlatformIds",
+      "mentionHandles",
+      "hasMentions",
+      "hashtags",
+      "hasHashtags",
+      "locationPlatformId",
+      "locationName",
+      "locationAddress",
+      "locationCity",
+      "locationCitySource",
+      "locationCityConfidence",
+      "locationProvince",
+      "locationProvinceSource",
+      "locationProvinceConfidence",
+      "locationCountry",
+      "locationCountryCode",
+      "locationCountrySource",
+      "locationCountryConfidence",
+      "locationCompleteAddress",
+      "locationCoordinates",
+      "locationCoordinatesSource",
+      "locationCoordinatesConfidence",
+      "profileLocationPlatformId",
+      "profileLocationCompleteAddress",
+      "profileLocationCoordinates",
+      "visualSimilarity",
+      "hasMediaFrames"
+    ],
+    "profile_filters": [
+      "id",
+      "platform",
+      "platformId",
+      "handle",
+      "displayName",
+      "bio",
+      "language",
+      "isPrivate",
+      "isVerified",
+      "postsCount",
+      "likesCount",
+      "followersCount",
+      "followingCount",
+      "emails",
+      "locationPlatformId",
+      "locationCompleteAddress",
+      "locationCoordinates",
+      "createdAt",
+      "updatedAt"
+    ],
+    "basic_result": [
+      "id",
+      "matchedQueries",
+      "platform",
+      "profileId",
+      "profileHandle",
+      "profileDisplayName",
+      "format",
+      "platformType",
+      "title",
+      "caption",
+      "thumbnailMediaId",
+      "thumbnailMediaUrl",
+      "publishedAt",
+      "viewsCount",
+      "likesCount",
+      "sharesCount",
+      "commentsCount",
+      "interactionsCount",
+      "profileFollowersCount",
+      "mediaCount",
+      "hashtags",
+      "mentions",
+      "platformId",
+      "profilePlatformId",
+      "profilePictureUrl",
+      "media"
+    ],
+    "default_result": [
+      "id",
+      "matchedQueries",
+      "platform",
+      "profileId",
+      "profileHandle",
+      "profileDisplayName",
+      "format",
+      "platformType",
+      "title",
+      "caption",
+      "thumbnailMediaId",
+      "thumbnailMediaUrl",
+      "publishedAt",
+      "viewsCount",
+      "likesCount",
+      "sharesCount",
+      "commentsCount",
+      "interactionsCount",
+      "profileFollowersCount",
+      "mediaCount",
+      "hashtags",
+      "mentions",
+      "platformId",
+      "profilePlatformId",
+      "profilePictureUrl",
+      "media",
+      "profileEmails",
+      "engagementRatePerViews",
+      "engagementRatePerFollowers",
+      "viewsRatePerFollowers",
+      "profileFollowingCount",
+      "profilePostsCount",
+      "coAuthors",
+      "profileBio",
+      "profileVerified",
+      "locationPlatformId",
+      "locationName",
+      "locationAddress",
+      "locationCity",
+      "locationCitySource",
+      "locationCityConfidence",
+      "locationProvince",
+      "locationProvinceSource",
+      "locationProvinceConfidence",
+      "locationCountry",
+      "locationCountryCode",
+      "locationCountrySource",
+      "locationCountryConfidence",
+      "locationCompleteAddress",
+      "locationCoordinates",
+      "locationCoordinatesSource",
+      "locationCoordinatesConfidence",
+      "profileLocationPlatformId",
+      "profileLocationCompleteAddress",
+      "profileLocationLatitude",
+      "profileLocationLongitude",
+      "audioPlatformId",
+      "audioTitle",
+      "audioAuthor",
+      "audioType",
+      "audioCopyrighted",
+      "commentsGlobalSentimentPolarity",
+      "commentsGlobalSentimentPolarityConfidence"
+    ],
+    "full_result": [
+      "id",
+      "matchedQueries",
+      "platform",
+      "profileId",
+      "profileHandle",
+      "profileDisplayName",
+      "format",
+      "platformType",
+      "title",
+      "caption",
+      "thumbnailMediaId",
+      "thumbnailMediaUrl",
+      "publishedAt",
+      "viewsCount",
+      "likesCount",
+      "sharesCount",
+      "commentsCount",
+      "interactionsCount",
+      "profileFollowersCount",
+      "mediaCount",
+      "hashtags",
+      "mentions",
+      "platformId",
+      "profilePlatformId",
+      "profilePictureUrl",
+      "media",
+      "profileEmails",
+      "engagementRatePerViews",
+      "engagementRatePerFollowers",
+      "viewsRatePerFollowers",
+      "profileFollowingCount",
+      "profilePostsCount",
+      "coAuthors",
+      "profileBio",
+      "profileVerified",
+      "locationPlatformId",
+      "locationName",
+      "locationAddress",
+      "locationCity",
+      "locationCitySource",
+      "locationCityConfidence",
+      "locationProvince",
+      "locationProvinceSource",
+      "locationProvinceConfidence",
+      "locationCountry",
+      "locationCountryCode",
+      "locationCountrySource",
+      "locationCountryConfidence",
+      "locationCompleteAddress",
+      "locationCoordinates",
+      "locationCoordinatesSource",
+      "locationCoordinatesConfidence",
+      "profileLocationPlatformId",
+      "profileLocationCompleteAddress",
+      "profileLocationLatitude",
+      "profileLocationLongitude",
+      "audioPlatformId",
+      "audioTitle",
+      "audioAuthor",
+      "audioType",
+      "audioCopyrighted",
+      "commentsGlobalSentimentPolarity",
+      "commentsGlobalSentimentPolarityConfidence",
+      "captionLanguage",
+      "popularComments",
+      "createdAt",
+      "updatedAt"
+    ],
+    "full_media": [
+      "type",
+      "duration",
+      "caption",
+      "onScreenText",
+      "transcript",
+      "transcriptSentimentPolarity",
+      "transcriptSentimentPolarityConfidence",
+      "tags",
+      "transcriptLanguage",
+      "transcriptChunks",
+      "frames"
+    ],
+    "summary_fields": [
+      "totalViewsCount",
+      "averageViewsCount",
+      "totalLikesCount",
+      "averageLikesCount",
+      "totalInteractionsCount",
+      "averageInteractionsCount",
+      "averageEngagementRatePerViews",
+      "averageEngagementRatePerFollowers",
+      "averageViewsRatePerFollowers"
+    ]
+  },
+  "capabilities": [
+    {
+      "capability": "MCP discovery",
+      "endpoint": "MCP initialize",
+      "fields": "result.serverInfo, result.capabilities",
+      "availability": "authenticated, observed",
+      "observed": {
+        "http": 200
+      },
+      "used_in": "Development only",
+      "credits": "No billing observed",
+      "limitations": "Discovery session only.",
+      "verified": true
+    },
+    {
+      "capability": "MCP catalog",
+      "endpoint": "MCP tools/list",
+      "fields": "result.tools",
+      "availability": "authenticated, observed",
+      "observed": {
+        "http": 200,
+        "tools": [
+          "search_profiles",
+          "get_acquired_profiles",
+          "acquire_profiles",
+          "acquire_profiles_task",
+          "search_contents",
+          "get_acquired_contents",
+          "acquire_contents",
+          "acquire_contents_task",
+          "create_asset",
+          "get_workspace",
+          "get_wallet_pricing",
+          "get_wallet",
+          "get_tasks",
+          "get_task"
+        ]
+      },
+      "used_in": "Development only",
+      "credits": "No billing observed",
+      "limitations": "14 tools were available with a key. No bulk tasks were started.",
+      "verified": true
+    },
+    {
+      "capability": "Workspace identity",
+      "endpoint": "GET /rest/workspace",
+      "fields": "data.id",
+      "availability": "authenticated, observed",
+      "observed": {
+        "http": 200,
+        "valid": true
+      },
+      "used_in": "Scope credit ledger and cache to workspace",
+      "credits": "No published charge",
+      "limitations": "Identity never displayed.",
+      "verified": true
+    },
+    {
+      "capability": "Wallet balance",
+      "endpoint": "GET /rest/wallet",
+      "fields": "data.workspaceId, data.allowanceBalance",
+      "availability": "authenticated, observed",
+      "observed": {
+        "http": 200,
+        "matching_workspace": true,
+        "allowance": 100000,
+        "capacity": 100000
+      },
+      "used_in": "Limit live usage to a fraction of included credits",
+      "credits": "No published charge",
+      "limitations": "Extra credits excluded.",
+      "verified": true
+    },
+    {
+      "capability": "Workspace prices",
+      "endpoint": "GET /rest/wallet/pricing",
+      "fields": "data[].reason, unit, credits",
+      "availability": "authenticated, observed",
+      "observed": {
+        "http": 200,
+        "rates": {
+          "search_contents_basic": 2,
+          "search_contents_default": 24,
+          "search_contents_full": 48,
+          "search_profiles_basic": 2,
+          "search_profiles_default": 24,
+          "search_profiles_full": 48,
+          "create_asset": 2
+        }
+      },
+      "used_in": "Reserve worst case credits before each request",
+      "credits": "No published charge",
+      "limitations": "No chargeable request when the rate is missing.",
+      "verified": true
+    },
+    {
+      "capability": "Creator lookup",
+      "endpoint": "POST /rest/profiles/search",
+      "fields": "filters.platform.includes, filters.handle.exactMatch.values, data.results[].followersCount",
+      "availability": "authenticated, observed",
+      "observed": {
+        "rows": 1,
+        "usable": 1,
+        "credits": 2,
+        "at": "2026-12-12T09:10:30.495008+00:00",
+        "partial": false,
+        "same_handle": true
+      },
+      "used_in": "Optional creator context",
+      "credits": "2 per basic row",
+      "limitations": "Only exact valid handles queried.",
+      "verified": true
+    },
+    {
+      "capability": "Visual text reference",
+      "endpoint": "POST /rest/assets",
+      "fields": "type=text, text, data.id",
+      "availability": "authenticated, observed",
+      "observed": {
+        "type": "text",
+        "credits": 2,
+        "asset_id_returned": true
+      },
+      "used_in": "Anonymous category description sent as a text asset for visual search",
+      "credits": "2 per call",
+      "limitations": "Text query uses category only.",
+      "verified": true
+    },
+    {
+      "capability": "Image reference",
+      "endpoint": "POST /rest/assets",
+      "fields": "type=image, image.type=base64, image.mediaType, image.base64, data.id",
+      "availability": "documented, not exercised",
+      "observed": null,
+      "used_in": "Opening and high-motion frames",
+      "credits": "2 per call",
+      "limitations": "Opt in. No frame uploads in report mode.",
+      "verified": false
+    },
+    {
+      "capability": "Visual similarity",
+      "endpoint": "POST /rest/contents/search",
+      "fields": "filters.visualSimilarity.includes.values[].assetId, minScore, sort=visualSimilarity:desc",
+      "availability": "authenticated, observed",
+      "observed": {
+        "rows": 4,
+        "usable": 4,
+        "credits": 8,
+        "at": "2026-12-12T09:10:39.684226+00:00",
+        "partial": true,
+        "with_counts": 4
+      },
+      "used_in": "Category-level semantic retrieval. User keyframes require a separate opt-in.",
+      "credits": "2 per basic row",
+      "limitations": "Verified with a text asset. No uploaded scenes sent. A prior, separate visual request timed out.",
+      "verified": true
+    },
+    {
+      "capability": "Search context",
+      "endpoint": "POST /rest/contents/search",
+      "fields": "filters.platform, format, captionLanguage, transcriptLanguage, locationCountryCode",
+      "availability": "authenticated, observed",
+      "observed": {
+        "platform": "tiktok",
+        "language": "en",
+        "accepted": true
+      },
+      "used_in": "Platform, language, initial region restrictions",
+      "credits": "2 per basic row",
+      "limitations": "Region filtering is documented but was not exercised with the key. The default Instagram context was tested offline.",
+      "verified": true
+    },
+    {
+      "capability": "Nested lexical retrieval",
+      "endpoint": "POST /rest/contents/search",
+      "fields": "queries[].queries[].filters.caption, transcript, onScreenText, matchedQueries",
+      "availability": "authenticated, observed",
+      "observed": {
+        "accepted": true,
+        "inputs": "food and drink as separate search tokens",
+        "unique_posts": 18
+      },
+      "used_in": "Category and optional extracted words",
+      "credits": "2 per basic row",
+      "limitations": "Category terms only. This does not isolate the contribution of each filter.",
+      "verified": true
+    },
+    {
+      "capability": "Sampling bands",
+      "endpoint": "POST /rest/contents/search",
+      "fields": "filters.viewsCount.min, max, sort=publishedAt:desc",
+      "availability": "authenticated, observed",
+      "observed": {
+        "rows_per_band": [
+          4,
+          4,
+          4
+        ],
+        "bands": [
+          "0-9999",
+          "10000-99999",
+          "100000+"
+        ]
+      },
+      "used_in": "Low, middle and high cumulative view bands",
+      "credits": "2 per basic row",
+      "limitations": "Selected examples cannot estimate population frequencies.",
+      "verified": true
+    },
+    {
+      "capability": "Pagination",
+      "endpoint": "POST /rest/contents/search",
+      "fields": "metadata.pagination.totalCount, aiSearchAnchor, offset, limit",
+      "availability": "authenticated, observed",
+      "observed": {
+        "offsets": [
+          0,
+          100
+        ],
+        "limit": 100,
+        "pages": 8,
+        "total_returned": 800,
+        "status": 206
+      },
+      "used_in": "Fixed-window study and runtime result pagination",
+      "credits": "2 per basic row",
+      "limitations": "Verified offset paging on the study. AI search anchor was tested offline.",
+      "verified": true
+    },
+    {
+      "capability": "Credit reconciliation",
+      "endpoint": "POST /rest/contents/search",
+      "fields": "metadata.creditsConsumed, requestId",
+      "availability": "authenticated, observed",
+      "observed": {
+        "before": 100000,
+        "after": 98294,
+        "demo_and_verification": 106,
+        "study": 1600,
+        "total": 1706,
+        "app_breakdown": {
+          "initial_basic_queries": 36,
+          "category_asset": 2,
+          "first_visual_timeout_reserved": 10,
+          "profile": 2,
+          "full_projection": 48,
+          "separate_visual": 8
+        },
+        "note": "The initial visual call exceeded its deadline. The wallet reduction equals the retained reservation and all confirmed charges. No automatic POST replay."
+      },
+      "used_in": "Private SQLite ledger and request provenance",
+      "credits": "2 per basic row",
+      "limitations": "Uncertain charges stay reserved.",
+      "verified": true
+    },
+    {
+      "capability": "Creator comparison",
+      "endpoint": "POST /rest/contents/search",
+      "fields": "filters.profileHandle.exactMatch.values, profileFollowersCount",
+      "availability": "documented, not exercised",
+      "observed": null,
+      "used_in": "Same creator history",
+      "credits": "2 per basic row",
+      "limitations": "Individual profile lookup verified separately. No account history query executed.",
+      "verified": false
+    },
+    {
+      "capability": "Outcome context",
+      "endpoint": "POST /rest/contents/search",
+      "fields": "viewsCount, likesCount, commentsCount, sharesCount, interactionsCount, engagementRatePerViews",
+      "availability": "authenticated, observed",
+      "observed": {
+        "study_complete_count_rows": 794,
+        "interaction_sum_agrees": 794
+      },
+      "used_in": "Creator-balanced reference prior and evidence panel",
+      "credits": "2 per basic row",
+      "limitations": "Cumulative snapshots, never used as prepublication inputs for the same clip.",
+      "verified": true
+    },
+    {
+      "capability": "Identity and presentation",
+      "endpoint": "POST /rest/contents/search",
+      "fields": "id, platform, platformId, profileHandle, publishedAt, thumbnailMediaUrl",
+      "availability": "authenticated, observed",
+      "observed": {
+        "unique_tiktok_urls": 16,
+        "published_at": 16,
+        "thumbnail_links": 16
+      },
+      "used_in": "Deduplication, canonical link construction and attribution",
+      "credits": "2 per basic row",
+      "limitations": "Verified returned metadata, not individual post playback. Instagram link construction tested offline.",
+      "verified": true
+    },
+    {
+      "capability": "Duration",
+      "endpoint": "POST /rest/contents/search",
+      "fields": "media[].duration",
+      "availability": "authenticated, observed",
+      "observed": {
+        "study_duration_records": 794
+      },
+      "used_in": "Proximity to uploaded duration and candidate edits",
+      "credits": "2 per basic row",
+      "limitations": "Null when unknown.",
+      "verified": true
+    },
+    {
+      "capability": "Summary statistics",
+      "endpoint": "POST /rest/contents/search",
+      "fields": "data.aggregations.averageViewsCount, averageInteractionsCount",
+      "availability": "authenticated, observed",
+      "observed": {
+        "queries": 4,
+        "observed_fields": [
+          "averageViewsCount",
+          "averageInteractionsCount"
+        ]
+      },
+      "used_in": "Search audit",
+      "credits": "2 per basic row",
+      "limitations": "Aggregate coverage may exceed returned rows.",
+      "verified": true
+    },
+    {
+      "capability": "Transcript and OCR detail",
+      "endpoint": "POST /rest/contents/search",
+      "fields": "media[].transcript, media[].onScreenText, captionLanguage",
+      "availability": "authenticated, observed",
+      "observed": {
+        "records": 1,
+        "keyword_set_present": true
+      },
+      "used_in": "Enrich one top reference with bounded keywords",
+      "credits": "48 per full row",
+      "limitations": "Derived keyword set from transcript or on-screen text. No separate modality claim.",
+      "verified": true
+    },
+    {
+      "capability": "Audio and comment context",
+      "endpoint": "POST /rest/contents/search",
+      "fields": "audioTitle, commentsGlobalSentimentPolarity, popularComments",
+      "availability": "authenticated, observed",
+      "observed": {
+        "rows": 1,
+        "usable": 1,
+        "credits": 48,
+        "at": "2026-12-12T09:10:31.288387+00:00",
+        "partial": false,
+        "same_id": true,
+        "known": {
+          "audio_title": 1,
+          "popular_comment_count": 1,
+          "language": 1,
+          "comment_sentiment": 1,
+          "keywords": 1
+        }
+      },
+      "used_in": "Enrichment metadata on one top reference",
+      "credits": "48 per full row",
+      "limitations": "Only aggregate sentiment and the number of returned comments retained.",
+      "verified": true
+    },
+    {
+      "capability": "Additional filter inventory",
+      "endpoint": "POST /rest/contents/search",
+      "fields": "hashtags, mentionHandles, coAuthorHandles, audioPlatformId, transcriptSentimentPolarity, commentsGlobalSentimentPolarity",
+      "availability": "documented, not exercised",
+      "observed": null,
+      "used_in": "Schema inventory only",
+      "credits": "2 per basic row",
+      "limitations": "Not used for response calibration.",
+      "verified": false
+    },
+    {
+      "capability": "Additional acquisition operations",
+      "endpoint": "POST /rest/contents/acquire, POST /rest/profiles/acquire, GET /rest/tasks",
+      "fields": "filters, taskId",
+      "availability": "documented, not used",
+      "observed": null,
+      "used_in": "Discovery only",
+      "credits": "Check wallet pricing",
+      "limitations": "No large asynchronous acquisitions initiated.",
+      "verified": false
+    },
+    {
+      "capability": "Saves and watch logs",
+      "endpoint": "POST /rest/contents/search",
+      "fields": null,
+      "availability": "not in inspected schema",
+      "observed": null,
+      "used_in": "Simulator assumptions only",
+      "credits": "n/a",
+      "limitations": "No individual watch or save outcome field in full response schema.",
+      "verified": false
+    },
+    {
+      "capability": "Published reports",
+      "endpoint": "https://www.oriane.xyz/reports",
+      "fields": "Five source-specific report tables. See manifest and data/oriane_reports.py.",
+      "availability": "public",
+      "observed": {
+        "rows": 137,
+        "handles": 104,
+        "reports": 5,
+        "platforms": {
+          "instagram": 66,
+          "tiktok": 71
+        }
+      },
+      "used_in": "Offline retrieval, benchmark, evaluation, model prior",
+      "credits": "No account credits",
+      "limitations": "Editorial selection and variable definitions.",
+      "verified": true
+    },
+    {
+      "capability": "Beverage duration bands",
+      "endpoint": "https://www.oriane.xyz/reports/energy-drink-video-intelligence",
+      "fields": "Brand-specific engagement by video length",
+      "availability": "public",
+      "observed": [
+        {
+          "band": "<30s",
+          "red_bull": 0.047,
+          "monster": 0.077
+        },
+        {
+          "band": "30–60s",
+          "red_bull": 0.07,
+          "monster": 0.114
+        },
+        {
+          "band": "60–90s",
+          "red_bull": 0.086,
+          "monster": 0.086
+        },
+        {
+          "band": ">90s",
+          "red_bull": 0.089,
+          "monster": 0.089
+        }
+      ],
+      "used_in": "Context prior for energy drinks",
+      "credits": "No account credits",
+      "limitations": "Associations from two brands without stratum sizes.",
+      "verified": true
+    },
+    {
+      "capability": "Thumbnail appearance",
+      "endpoint": "Public thumbnails cited in data/oriane.json",
+      "fields": "Local 32-bin marginal histograms",
+      "availability": "public",
+      "observed": {
+        "usable": 33,
+        "skipped": 1,
+        "linked": 55,
+        "unrequested": 21,
+        "http_403": 1
+      },
+      "used_in": "Scene-level palette ranking",
+      "credits": "No account credits",
+      "limitations": "Color similarity does not establish semantic equivalence.",
+      "verified": true
+    }
+  ],
+  "unauthenticated_http": {
+    "MCP initialize": {
+      "http": 200,
+      "server": "oriane_integration_connect",
+      "protocol": "2025-03-26"
+    },
+    "MCP tools/list": {
+      "http": 200,
+      "tools": []
+    },
+    "GET /rest/workspace": {
+      "http": 401,
+      "error": "UNAUTHORIZED",
+      "at": "2026-12-12T08:48:24.422000+00:00"
+    },
+    "GET /rest/wallet": {
+      "http": 401,
+      "error": "UNAUTHORIZED",
+      "at": "2026-12-12T08:48:24.032000+00:00"
+    },
+    "GET /rest/wallet/pricing": {
+      "http": 401,
+      "error": "UNAUTHORIZED",
+      "at": "2026-12-12T08:48:47.764000+00:00"
+    },
+    "POST /rest/contents/search": {
+      "http": 401,
+      "error": "UNAUTHORIZED",
+      "at": "2026-12-12T08:52:03.599000+00:00"
+    },
+    "POST /rest/profiles/search": {
+      "http": 401,
+      "error": "UNAUTHORIZED",
+      "at": "2026-12-12T08:52:04.067000+00:00"
+    },
+    "POST /rest/assets": {
+      "http": 401,
+      "error": "UNAUTHORIZED",
+      "at": "2026-12-12T08:52:04.343000+00:00"
+    },
+    "MCP notifications/initialized": {
+      "http": 202
+    }
+  },
+  "observed_http": {
+    "GET /rest/workspace": {
+      "http": 200,
+      "valid": true
+    },
+    "GET /rest/wallet": {
+      "http": 200,
+      "matching_workspace": true,
+      "allowance": 100000,
+      "capacity": 100000
+    },
+    "GET /rest/wallet/pricing": {
+      "http": 200,
+      "rates": {
+        "search_contents_basic": 2,
+        "search_contents_default": 24,
+        "search_contents_full": 48,
+        "search_profiles_basic": 2,
+        "search_profiles_default": 24,
+        "search_profiles_full": 48,
+        "create_asset": 2
+      }
+    },
+    "MCP initialize": {
+      "http": 200
+    },
+    "MCP notifications/initialized": {
+      "http": 202
+    },
+    "MCP tools/list": {
+      "http": 200,
+      "tools": [
+        "search_profiles",
+        "get_acquired_profiles",
+        "acquire_profiles",
+        "acquire_profiles_task",
+        "search_contents",
+        "get_acquired_contents",
+        "acquire_contents",
+        "acquire_contents_task",
+        "create_asset",
+        "get_workspace",
+        "get_wallet_pricing",
+        "get_wallet",
+        "get_tasks",
+        "get_task"
+      ]
+    },
+    "MCP get_wallet_pricing": {
+      "search_contents_arguments": [
+        "projection",
+        "offset",
+        "limit",
+        "sort",
+        "name",
+        "operator",
+        "filters",
+        "queries",
+        "aiSearchAnchor"
+      ],
+      "available_filter_count": 0,
+      "operation": "get_wallet_pricing",
+      "http": 200,
+      "error": false,
+      "verified_basic_price": 2,
+      "at": "2026-12-12T09:10:08.492221+00:00"
+    },
+    "POST /rest/contents/search": {
+      "status": "Authenticated REST returned social results",
+      "unique": 18,
+      "ranked": 16
+    },
+    "POST /rest/profiles/search": {
+      "rows": 1,
+      "usable": 1,
+      "credits": 2,
+      "at": "2026-12-12T09:10:30.495008+00:00",
+      "partial": false,
+      "same_handle": true
+    },
+    "POST /rest/assets": {
+      "type": "text",
+      "credits": 2,
+      "asset_id_returned": true
+    }
+  },
+  "credit_audit": {
+    "before": 100000,
+    "after": 98294,
+    "demo_and_verification": 106,
+    "study": 1600,
+    "total": 1706,
+    "app_breakdown": {
+      "initial_basic_queries": 36,
+      "category_asset": 2,
+      "first_visual_timeout_reserved": 10,
+      "profile": 2,
+      "full_projection": 48,
+      "separate_visual": 8
+    },
+    "note": "The initial visual call exceeded its deadline. The wallet reduction equals the retained reservation and all confirmed charges. No automatic POST replay."
+  },
+  "datasets": {
+    "published": "research/manifest.json",
+    "saved_search": {
+      "file": "data/oriane_live.json",
+      "sha256": "714c8e4e37712edcaa3e5d8fb8e1b3ac0e65316f9494713e643278f0ab38b98d",
+      "rows": 16,
+      "unique_before_ranking": 18,
+      "coverage": "Recent Food & Drink TikToks and reach bands"
+    },
+    "chronological": {
+      "file": "data/oriane_study.json",
+      "manifest": "data/oriane_study_manifest.json",
+      "sha256": "39995c2a9b525da0a748e60faf270a2f702f302675963e73499fb4f227065875",
+      "rows": 794,
+      "handles": 738,
+      "views_under_1000": 254
+    }
+  }
+}

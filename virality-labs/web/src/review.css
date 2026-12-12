@@ -1,0 +1,26 @@
+.return-notes{margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.return-notes .eyebrow,.out-trigger.link,.out-body>button.link{color:var(--accent)}
+.return-notes button{display:flex;align-items:flex-start;width:100%;padding:12px 0;border-top:1px solid var(--line);text-align:left;font-size:13px;line-height:1.5}
+.return-notes .time{white-space:nowrap;flex-shrink:0;padding:2px 0}
+.return-notes button>span:last-child{white-space:pre-wrap}
+.return-notes button:hover span:last-child{color:var(--accent)}
+.return-notes .note{margin-top:10px}
+.out-trigger.link{margin:0 0 18px;gap:7px}
+.out-body form{margin-bottom:19px}
+.out-body form label{display:grid;grid-template-columns:45px minmax(0,1fr);gap:10px;align-items:center;font-size:13px;margin:15px 0}
+.out-body fieldset>.line{margin-top:18px}
+.out-body .primary{white-space:nowrap}
+.out-body .observed{border-top:1px solid var(--line);padding-top:18px;margin-top:22px}
+.out-body .observed p{margin:10px 0}
+.out-body .observed table{table-layout:fixed}
+.out-body td,.out-body th{white-space:normal;overflow-wrap:anywhere}
+.out-body .observed a{display:inline;overflow-wrap:anywhere}
+.out-body .observed a svg{vertical-align:middle}
+.out-body .observed th:first-child{width:33%}
+.out-body [role=alert]{color:#dcb1f4}
+@media(max-width:500px){
+  .out-body .observed th,.out-body .observed td,.out-body .observed a{font-size:11px}
+  .out-body .observed th,.out-body .observed td{padding:9px 2px}
+  .out-body fieldset>.line{flex-wrap:wrap}
+  .out-body fieldset .primary{width:100%}
+}

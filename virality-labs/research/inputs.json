@@ -1,0 +1,507 @@
+[
+  {
+    "id": "source",
+    "sha256": "28e9f56280afb1ee828e849c49d3efada68fd2b12ce10b95e5d1ceda9a5054ea",
+    "context": {
+      "platform": "tiktok",
+      "language": "en",
+      "category": "Food & Drink",
+      "region": "",
+      "objective": "engagement",
+      "creator": ""
+    },
+    "features": {
+      "duration": 12.0,
+      "width": 720,
+      "height": 1280,
+      "fps": 24.0,
+      "has_audio": true,
+      "codec": "h264",
+      "transcript": "",
+      "ocr": "CITRUS CLUB · SOL · BLOOD ORANGE · SPARKLING · *. 330 ML · 01 / BLOOD ORANGE · ČITRUS ÉLUB · SH · ISOL · BLOOD · *ORANGE · FRL · PARKLINO · VG · 330 ML · SOLPI' · BLOOD'OR'ANGE · 10S · GLOOD ORANGE · IOS · ITRUS CLỤB",
+      "extractors": {
+        "ocr": "Apple Vision",
+        "speech": "Whisper tiny"
+      },
+      "hook": 0.3768,
+      "motion": 0.3271,
+      "brightness": 0.593,
+      "audio_energy": 0.5804,
+      "cut_rate": 0.25,
+      "scenes": [
+        0.0,
+        4.5,
+        6.0,
+        8.0
+      ],
+      "color_signature": [
+        0.8682,
+        0.6416,
+        0.4107,
+        0.8961,
+        0.5463,
+        0.3303,
+        0.886,
+        0.5444,
+        0.3413,
+        0.8507,
+        0.5632,
+        0.3464,
+        0.9023,
+        0.6061,
+        0.3783,
+        0.9245,
+        0.4637,
+        0.2539,
+        0.8937,
+        0.4363,
+        0.2432,
+        0.8729,
+        0.5666,
+        0.3601,
+        0.8949,
+        0.5785,
+        0.3565,
+        0.9085,
+        0.4337,
+        0.2256,
+        0.8773,
+        0.4262,
+        0.222,
+        0.8708,
+        0.5707,
+        0.3293,
+        0.8621,
+        0.5898,
+        0.348,
+        0.8836,
+        0.5202,
+        0.2929,
+        0.8606,
+        0.5048,
+        0.2741,
+        0.8326,
+        0.577,
+        0.3328
+      ]
+    },
+    "evidence": {
+      "status": "reports",
+      "duration_reference": {
+        "source": "https://www.oriane.xyz/reports/energy-drink-video-intelligence",
+        "bands": [
+          {
+            "band": "<30s",
+            "red_bull": 0.047,
+            "monster": 0.077
+          },
+          {
+            "band": "30–60s",
+            "red_bull": 0.07,
+            "monster": 0.114
+          },
+          {
+            "band": "60–90s",
+            "red_bull": 0.086,
+            "monster": 0.086
+          },
+          {
+            "band": ">90s",
+            "red_bull": 0.089,
+            "monster": 0.089
+          }
+        ],
+        "basis": "interactions_per_view",
+        "scope": "May–August 2026, TikTok + Instagram. Stratum sizes unavailable.",
+        "band": "<30s",
+        "red_bull": 0.047,
+        "monster": 0.077
+      },
+      "records": [
+        {
+          "id": "tiktok_7638132119553854741",
+          "creator": "zendeeofficial",
+          "platform": "tiktok",
+          "views": 15300000,
+          "likes": null,
+          "engagement_rate": 0.139,
+          "engagement_basis": "interactions_per_view",
+          "matched_topic": true
+        },
+        {
+          "id": "tiktok_7646771110343609630",
+          "creator": "serenaneel",
+          "platform": "tiktok",
+          "views": 24700000,
+          "likes": null,
+          "engagement_rate": 0.148,
+          "engagement_basis": "interactions_per_view",
+          "matched_topic": true
+        },
+        {
+          "id": "tiktok_7647604352038784286",
+          "creator": "johnnyhamcheck",
+          "platform": "tiktok",
+          "views": 14900000,
+          "likes": null,
+          "engagement_rate": 0.105,
+          "engagement_basis": "interactions_per_view",
+          "matched_topic": true
+        },
+        {
+          "id": "tiktok_7647822153273920790",
+          "creator": "redbull",
+          "platform": "tiktok",
+          "views": 14600000,
+          "likes": null,
+          "engagement_rate": 0.023,
+          "engagement_basis": "interactions_per_view",
+          "matched_topic": true
+        },
+        {
+          "id": "tiktok_7649829655603727638",
+          "creator": "itsgiudici",
+          "platform": "tiktok",
+          "views": 605000,
+          "likes": null,
+          "engagement_rate": 0.209,
+          "engagement_basis": "interactions_per_view",
+          "matched_topic": true
+        },
+        {
+          "id": "tiktok_7652350479250230546",
+          "creator": "kaandww",
+          "platform": "tiktok",
+          "views": 415000,
+          "likes": null,
+          "engagement_rate": 0.114,
+          "engagement_basis": "interactions_per_view",
+          "matched_topic": true
+        },
+        {
+          "id": "tiktok_7653505213885648150",
+          "creator": "mackisaac",
+          "platform": "tiktok",
+          "views": 1200000,
+          "likes": null,
+          "engagement_rate": 0.133,
+          "engagement_basis": "interactions_per_view",
+          "matched_topic": true
+        },
+        {
+          "id": "tiktok_7653520568020405517",
+          "creator": "jerseyjenbb",
+          "platform": "tiktok",
+          "views": 461000,
+          "likes": null,
+          "engagement_rate": 0.113,
+          "engagement_basis": "interactions_per_view",
+          "matched_topic": true
+        },
+        {
+          "id": "tiktok_7656107931729022222",
+          "creator": "createdtocoffee",
+          "platform": "tiktok",
+          "views": 1600000,
+          "likes": null,
+          "engagement_rate": 0.075,
+          "engagement_basis": "interactions_per_view",
+          "matched_topic": true
+        },
+        {
+          "id": "tiktok_7657953993095695646",
+          "creator": "sammiereadsmotorsports",
+          "platform": "tiktok",
+          "views": 103000,
+          "likes": null,
+          "engagement_rate": 0.233,
+          "engagement_basis": "interactions_per_view",
+          "matched_topic": true
+        },
+        {
+          "id": "tiktok_7659182360528866568",
+          "creator": "reginaontrack",
+          "platform": "tiktok",
+          "views": 172000,
+          "likes": null,
+          "engagement_rate": 0.22,
+          "engagement_basis": "interactions_per_view",
+          "matched_topic": true
+        },
+        {
+          "id": "tiktok_7665530605114821906",
+          "creator": "amanda.oestreich",
+          "platform": "tiktok",
+          "views": 101000,
+          "likes": null,
+          "engagement_rate": 0.26,
+          "engagement_basis": "interactions_per_view",
+          "matched_topic": true
+        },
+        {
+          "id": "tiktok_7665775183856143623",
+          "creator": "grenyerber",
+          "platform": "tiktok",
+          "views": 703000,
+          "likes": null,
+          "engagement_rate": 0.305,
+          "engagement_basis": "interactions_per_view",
+          "matched_topic": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "output",
+    "sha256": "92ca66d2733b7fc5d827aaf42f249ce24b4d2cd288ce71fb6514cc7a74df0bec",
+    "context": {
+      "platform": "tiktok",
+      "language": "en",
+      "category": "Food & Drink",
+      "region": "",
+      "objective": "engagement",
+      "creator": ""
+    },
+    "features": {
+      "duration": 10.292,
+      "width": 720,
+      "height": 1280,
+      "fps": 24.0,
+      "has_audio": true,
+      "codec": "h264",
+      "transcript": "",
+      "ocr": "CITRUS CLUB · SOL · BJOOD•ORANGE · SPARKLING · 330 ~L · VG · 330 ML · BLOOD ORANGE · SOLPL' · İKLING · SÇI · CITRUS CLỤB · BLOOD'ORANGE · Thz DAY. · TRUS CLUB · OL · LOOD'ORANGE",
+      "extractors": {
+        "ocr": "Apple Vision",
+        "speech": "Whisper tiny"
+      },
+      "hook": 0.4908,
+      "motion": 0.3562,
+      "brightness": 0.5699,
+      "audio_energy": 0.6033,
+      "cut_rate": 0.3887,
+      "scenes": [
+        0.0,
+        2.833,
+        4.333,
+        6.333,
+        8.333
+      ],
+      "color_signature": [
+        0.8515,
+        0.6125,
+        0.377,
+        0.8859,
+        0.5234,
+        0.3034,
+        0.8741,
+        0.5145,
+        0.3096,
+        0.8295,
+        0.5106,
+        0.2934,
+        0.8948,
+        0.5871,
+        0.3538,
+        0.9272,
+        0.4766,
+        0.268,
+        0.8935,
+        0.4383,
+        0.2436,
+        0.8555,
+        0.5166,
+        0.3101,
+        0.8809,
+        0.5301,
+        0.3061,
+        0.908,
+        0.4317,
+        0.2237,
+        0.8765,
+        0.4266,
+        0.2237,
+        0.8588,
+        0.5451,
+        0.2961,
+        0.8427,
+        0.5382,
+        0.292,
+        0.8728,
+        0.4847,
+        0.2535,
+        0.8493,
+        0.4827,
+        0.2462,
+        0.8118,
+        0.5331,
+        0.2824
+      ]
+    },
+    "evidence": {
+      "status": "reports",
+      "duration_reference": {
+        "source": "https://www.oriane.xyz/reports/energy-drink-video-intelligence",
+        "bands": [
+          {
+            "band": "<30s",
+            "red_bull": 0.047,
+            "monster": 0.077
+          },
+          {
+            "band": "30–60s",
+            "red_bull": 0.07,
+            "monster": 0.114
+          },
+          {
+            "band": "60–90s",
+            "red_bull": 0.086,
+            "monster": 0.086
+          },
+          {
+            "band": ">90s",
+            "red_bull": 0.089,
+            "monster": 0.089
+          }
+        ],
+        "basis": "interactions_per_view",
+        "scope": "May–August 2026, TikTok + Instagram. Stratum sizes unavailable.",
+        "band": "<30s",
+        "red_bull": 0.047,
+        "monster": 0.077
+      },
+      "records": [
+        {
+          "id": "tiktok_7638132119553854741",
+          "creator": "zendeeofficial",
+          "platform": "tiktok",
+          "views": 15300000,
+          "likes": null,
+          "engagement_rate": 0.139,
+          "engagement_basis": "interactions_per_view",
+          "matched_topic": true
+        },
+        {
+          "id": "tiktok_7646771110343609630",
+          "creator": "serenaneel",
+          "platform": "tiktok",
+          "views": 24700000,
+          "likes": null,
+          "engagement_rate": 0.148,
+          "engagement_basis": "interactions_per_view",
+          "matched_topic": true
+        },
+        {
+          "id": "tiktok_7647604352038784286",
+          "creator": "johnnyhamcheck",
+          "platform": "tiktok",
+          "views": 14900000,
+          "likes": null,
+          "engagement_rate": 0.105,
+          "engagement_basis": "interactions_per_view",
+          "matched_topic": true
+        },
+        {
+          "id": "tiktok_7647822153273920790",
+          "creator": "redbull",
+          "platform": "tiktok",
+          "views": 14600000,
+          "likes": null,
+          "engagement_rate": 0.023,
+          "engagement_basis": "interactions_per_view",
+          "matched_topic": true
+        },
+        {
+          "id": "tiktok_7649829655603727638",
+          "creator": "itsgiudici",
+          "platform": "tiktok",
+          "views": 605000,
+          "likes": null,
+          "engagement_rate": 0.209,
+          "engagement_basis": "interactions_per_view",
+          "matched_topic": true
+        },
+        {
+          "id": "tiktok_7652350479250230546",
+          "creator": "kaandww",
+          "platform": "tiktok",
+          "views": 415000,
+          "likes": null,
+          "engagement_rate": 0.114,
+          "engagement_basis": "interactions_per_view",
+          "matched_topic": true
+        },
+        {
+          "id": "tiktok_7653505213885648150",
+          "creator": "mackisaac",
+          "platform": "tiktok",
+          "views": 1200000,
+          "likes": null,
+          "engagement_rate": 0.133,
+          "engagement_basis": "interactions_per_view",
+          "matched_topic": true
+        },
+        {
+          "id": "tiktok_7653520568020405517",
+          "creator": "jerseyjenbb",
+          "platform": "tiktok",
+          "views": 461000,
+          "likes": null,
+          "engagement_rate": 0.113,
+          "engagement_basis": "interactions_per_view",
+          "matched_topic": true
+        },
+        {
+          "id": "tiktok_7656107931729022222",
+          "creator": "createdtocoffee",
+          "platform": "tiktok",
+          "views": 1600000,
+          "likes": null,
+          "engagement_rate": 0.075,
+          "engagement_basis": "interactions_per_view",
+          "matched_topic": true
+        },
+        {
+          "id": "tiktok_7657953993095695646",
+          "creator": "sammiereadsmotorsports",
+          "platform": "tiktok",
+          "views": 103000,
+          "likes": null,
+          "engagement_rate": 0.233,
+          "engagement_basis": "interactions_per_view",
+          "matched_topic": true
+        },
+        {
+          "id": "tiktok_7659182360528866568",
+          "creator": "reginaontrack",
+          "platform": "tiktok",
+          "views": 172000,
+          "likes": null,
+          "engagement_rate": 0.22,
+          "engagement_basis": "interactions_per_view",
+          "matched_topic": true
+        },
+        {
+          "id": "tiktok_7665530605114821906",
+          "creator": "amanda.oestreich",
+          "platform": "tiktok",
+          "views": 101000,
+          "likes": null,
+          "engagement_rate": 0.26,
+          "engagement_basis": "interactions_per_view",
+          "matched_topic": true
+        },
+        {
+          "id": "tiktok_7665775183856143623",
+          "creator": "grenyerber",
+          "platform": "tiktok",
+          "views": 703000,
+          "likes": null,
+          "engagement_rate": 0.305,
+          "engagement_basis": "interactions_per_view",
+          "matched_topic": true
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,48 @@
+body:has(dialog.vl-menu[open]){overflow:hidden}
+dialog.vl-menu[data-testid="site-menu"][open]{
+  position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;
+  overscroll-behavior:contain;margin:0;border:0;border-radius:0;padding:0;
+  background:#050505;color:#fafafa;box-shadow:none;backdrop-filter:none;
+  scrollbar-color:#343434 transparent;scroll-padding-top:80px
+}
+dialog.vl-menu::backdrop{background:black}
+.vm-shell{min-height:100%;display:flex;flex-direction:column}
+.vm-top{
+  display:flex;align-items:center;justify-content:space-between;position:sticky;z-index:1;top:0;
+  padding:calc(10px + env(safe-area-inset-top)) var(--gut) 10px;background:#050505
+}
+.vm-top .identity img{width:28px}
+.vm-close{margin-right:-8px;justify-content:center;width:48px;height:48px;border-radius:50%}
+.vm-close svg,.vm-inner button svg{stroke-width:1.45}
+.vm-close:hover{background:#1b1b1b}
+.vm-inner,.vm-end{width:min(1120px,85vw);align-self:center}
+.vm-inner{margin:auto 0;padding:clamp(24px,5dvh,76px) 0}
+.vm-inner section{border-bottom:1px solid #303030}
+.vm-inner h2{margin:0}
+.vm-inner h2 button{
+  display:flex;width:100%;padding:clamp(16px,2.2dvh,32px) 0;justify-content:space-between;text-align:left;
+  line-height:1.1;font-size:clamp(35px,min(5.6vw,7.4dvh),90px);font-weight:450;letter-spacing:-.064em
+}
+.vm-inner h2 svg{width:.61em;height:.61em}
+.vm-inner h2 button:hover,.vm-inner h2 button[aria-expanded=true] svg,.vm-links :is(a,button):hover,.vm-end a:hover{color:var(--accent)}
+.vm-links:not([hidden]){display:flex;flex-wrap:wrap;gap:4px 34px;padding-bottom:18px}
+.vm-links :is(a,button),.vm-end a{font-size:clamp(15px,1.35vw,19px);min-height:44px;letter-spacing:-.025em;color:#b9b9b9}
+.vm-links svg{width:16px;height:16px}
+.vm-end{display:flex;align-items:center;gap:26px;padding-bottom:calc(clamp(28px,6dvh,72px) + env(safe-area-inset-bottom))}
+.vm-end a span{font:12px var(--mono);color:var(--accent)}
+.vm-start{
+  border-radius:32px;background:#f5f5f5;color:#080808;font-size:16px;font-weight:530;letter-spacing:-.035em;
+  min-height:52px;padding:0 24px;justify-content:center;gap:25px;margin-right:auto
+}
+.vm-start:hover{background:var(--accent)}
+@media(max-width:680px){
+  .vm-inner,.vm-end{width:calc(100% - 42px)}
+  .vm-top{padding-inline:21px}
+  .vm-inner{padding-block:24px}
+  .vm-inner h2 button{font-size:clamp(29px,8vw,46px);padding:21px 0}
+  .vm-inner h2 svg{width:24px;height:24px}
+  .vm-links:not([hidden]){flex-direction:column;gap:0}
+  .vm-links :is(a,button){justify-content:space-between}
+  .vm-end{flex-wrap:wrap;gap:12px 26px}
+  .vm-start{width:100%}
+}

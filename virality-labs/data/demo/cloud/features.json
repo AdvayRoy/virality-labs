@@ -1,0 +1,504 @@
+{
+  "sha256": "493ae6993585c4581d5822059b209e0ef9049ccf21ed5997db2ec80aac8c34c0",
+  "features": {
+    "duration": 10.333,
+    "width": 720,
+    "height": 1280,
+    "fps": 24.0,
+    "has_audio": true,
+    "codec": "h264",
+    "transcript": "",
+    "ocr": "CITRUS CLUB \u00b7 SOL \u00b7 BJOOD\u2022ORANGE \u00b7 SPARKLING \u00b7 330 ML \u00b7 BLOOD ORANGE \u00b7 BLOOD'ORANGE \u00b7 RKLING \u00b7 SQI \u00b7 \u010cITRUS \u00c9L\u1ee4B \u00b7 BLOOD'ORANGE\u00d9 \u00b7 Tnz DAY. \u00b7 TRUS CLUB \u00b7 OL \u00b7 LOOD'ORANGE \u00b7 CITRUS CL\u1ee4B",
+    "extractors": {
+      "ocr": "Apple Vision",
+      "speech": "Whisper tiny"
+    },
+    "hook": 0.4905,
+    "motion": 0.3562,
+    "brightness": 0.5699,
+    "audio_energy": 0.6025,
+    "cut_rate": 0.3871,
+    "scenes": [
+      0.0,
+      2.833,
+      4.333,
+      6.333,
+      8.333
+    ],
+    "keyframes": [
+      {
+        "time": 0.0,
+        "brightness": 0.5922,
+        "audio": 0.7607,
+        "motion": 0.0,
+        "url": "/api/assets/cloud/frame-0.jpg"
+      },
+      {
+        "time": 2.833,
+        "brightness": 0.7157,
+        "audio": 1.0,
+        "motion": 1.0,
+        "url": "/api/assets/cloud/frame-1.jpg"
+      },
+      {
+        "time": 3.333,
+        "brightness": 0.5869,
+        "audio": 1.0,
+        "motion": 0.8103,
+        "url": "/api/assets/cloud/frame-2.jpg"
+      },
+      {
+        "time": 4.333,
+        "brightness": 0.3397,
+        "audio": 1.0,
+        "motion": 1.0,
+        "url": "/api/assets/cloud/frame-3.jpg"
+      },
+      {
+        "time": 6.667,
+        "brightness": 0.6121,
+        "audio": 0.6692,
+        "motion": 0.2177,
+        "url": "/api/assets/cloud/frame-4.jpg"
+      },
+      {
+        "time": 8.333,
+        "brightness": 0.6056,
+        "audio": 1.0,
+        "motion": 0.8895,
+        "url": "/api/assets/cloud/frame-5.jpg"
+      },
+      {
+        "time": 10.167,
+        "brightness": 0.779,
+        "audio": 0.0115,
+        "motion": 0.0001,
+        "url": "/api/assets/cloud/frame-6.jpg"
+      }
+    ],
+    "timeline": [
+      {
+        "time": 0.0,
+        "brightness": 0.5922,
+        "audio": 0.7607,
+        "motion": 0.0
+      },
+      {
+        "time": 0.167,
+        "brightness": 0.4834,
+        "audio": 0.4747,
+        "motion": 0.5637
+      },
+      {
+        "time": 0.333,
+        "brightness": 0.5146,
+        "audio": 1.0,
+        "motion": 0.4837
+      },
+      {
+        "time": 0.5,
+        "brightness": 0.5521,
+        "audio": 0.6194,
+        "motion": 0.5402
+      },
+      {
+        "time": 0.667,
+        "brightness": 0.5481,
+        "audio": 0.3287,
+        "motion": 0.5752
+      },
+      {
+        "time": 0.833,
+        "brightness": 0.5449,
+        "audio": 1.0,
+        "motion": 0.4366
+      },
+      {
+        "time": 1.0,
+        "brightness": 0.5432,
+        "audio": 0.5852,
+        "motion": 0.298
+      },
+      {
+        "time": 1.167,
+        "brightness": 0.5433,
+        "audio": 0.3392,
+        "motion": 0.0602
+      },
+      {
+        "time": 1.333,
+        "brightness": 0.5028,
+        "audio": 1.0,
+        "motion": 0.6634
+      },
+      {
+        "time": 1.5,
+        "brightness": 0.5001,
+        "audio": 0.7385,
+        "motion": 0.2125
+      },
+      {
+        "time": 1.667,
+        "brightness": 0.4959,
+        "audio": 0.4566,
+        "motion": 0.2351
+      },
+      {
+        "time": 1.833,
+        "brightness": 0.4934,
+        "audio": 0.6649,
+        "motion": 0.2523
+      },
+      {
+        "time": 2.0,
+        "brightness": 0.4876,
+        "audio": 0.5434,
+        "motion": 0.2706
+      },
+      {
+        "time": 2.167,
+        "brightness": 0.4823,
+        "audio": 0.2939,
+        "motion": 0.278
+      },
+      {
+        "time": 2.333,
+        "brightness": 0.4771,
+        "audio": 1.0,
+        "motion": 0.2841
+      },
+      {
+        "time": 2.5,
+        "brightness": 0.4718,
+        "audio": 0.6808,
+        "motion": 0.2956
+      },
+      {
+        "time": 2.667,
+        "brightness": 0.4667,
+        "audio": 0.5232,
+        "motion": 0.3043
+      },
+      {
+        "time": 2.833,
+        "brightness": 0.7157,
+        "audio": 1.0,
+        "motion": 1.0
+      },
+      {
+        "time": 3.0,
+        "brightness": 0.6582,
+        "audio": 0.8314,
+        "motion": 0.6459
+      },
+      {
+        "time": 3.167,
+        "brightness": 0.5871,
+        "audio": 0.5793,
+        "motion": 0.8174
+      },
+      {
+        "time": 3.333,
+        "brightness": 0.5869,
+        "audio": 1.0,
+        "motion": 0.8103
+      },
+      {
+        "time": 3.5,
+        "brightness": 0.6013,
+        "audio": 0.6639,
+        "motion": 0.7833
+      },
+      {
+        "time": 3.667,
+        "brightness": 0.6342,
+        "audio": 0.4112,
+        "motion": 0.7389
+      },
+      {
+        "time": 3.833,
+        "brightness": 0.6895,
+        "audio": 0.6851,
+        "motion": 0.6256
+      },
+      {
+        "time": 4.0,
+        "brightness": 0.7558,
+        "audio": 0.5689,
+        "motion": 0.4946
+      },
+      {
+        "time": 4.167,
+        "brightness": 0.8073,
+        "audio": 0.3632,
+        "motion": 0.3501
+      },
+      {
+        "time": 4.333,
+        "brightness": 0.3397,
+        "audio": 1.0,
+        "motion": 1.0
+      },
+      {
+        "time": 4.5,
+        "brightness": 0.3697,
+        "audio": 0.7736,
+        "motion": 0.5847
+      },
+      {
+        "time": 4.667,
+        "brightness": 0.3527,
+        "audio": 0.4816,
+        "motion": 0.5847
+      },
+      {
+        "time": 4.833,
+        "brightness": 0.3163,
+        "audio": 1.0,
+        "motion": 0.3753
+      },
+      {
+        "time": 5.0,
+        "brightness": 0.3363,
+        "audio": 0.5942,
+        "motion": 0.3215
+      },
+      {
+        "time": 5.167,
+        "brightness": 0.3425,
+        "audio": 0.3295,
+        "motion": 0.3605
+      },
+      {
+        "time": 5.333,
+        "brightness": 0.3422,
+        "audio": 1.0,
+        "motion": 0.3648
+      },
+      {
+        "time": 5.5,
+        "brightness": 0.35,
+        "audio": 0.5615,
+        "motion": 0.3258
+      },
+      {
+        "time": 5.667,
+        "brightness": 0.3575,
+        "audio": 0.3026,
+        "motion": 0.2554
+      },
+      {
+        "time": 5.833,
+        "brightness": 0.3554,
+        "audio": 0.6563,
+        "motion": 0.1826
+      },
+      {
+        "time": 6.0,
+        "brightness": 0.3608,
+        "audio": 0.5415,
+        "motion": 0.1385
+      },
+      {
+        "time": 6.167,
+        "brightness": 0.3562,
+        "audio": 0.3202,
+        "motion": 0.2124
+      },
+      {
+        "time": 6.333,
+        "brightness": 0.6187,
+        "audio": 1.0,
+        "motion": 1.0
+      },
+      {
+        "time": 6.5,
+        "brightness": 0.6154,
+        "audio": 0.9248,
+        "motion": 0.2088
+      },
+      {
+        "time": 6.667,
+        "brightness": 0.6121,
+        "audio": 0.6692,
+        "motion": 0.2177
+      },
+      {
+        "time": 6.833,
+        "brightness": 0.6103,
+        "audio": 1.0,
+        "motion": 0.2105
+      },
+      {
+        "time": 7.0,
+        "brightness": 0.6098,
+        "audio": 0.7234,
+        "motion": 0.2134
+      },
+      {
+        "time": 7.167,
+        "brightness": 0.6094,
+        "audio": 0.4423,
+        "motion": 0.2108
+      },
+      {
+        "time": 7.333,
+        "brightness": 0.6112,
+        "audio": 1.0,
+        "motion": 0.2068
+      },
+      {
+        "time": 7.5,
+        "brightness": 0.6115,
+        "audio": 0.642,
+        "motion": 0.1964
+      },
+      {
+        "time": 7.667,
+        "brightness": 0.6152,
+        "audio": 0.3849,
+        "motion": 0.1848
+      },
+      {
+        "time": 7.833,
+        "brightness": 0.6194,
+        "audio": 0.6904,
+        "motion": 0.1776
+      },
+      {
+        "time": 8.0,
+        "brightness": 0.6264,
+        "audio": 0.5918,
+        "motion": 0.1754
+      },
+      {
+        "time": 8.167,
+        "brightness": 0.6337,
+        "audio": 0.3664,
+        "motion": 0.176
+      },
+      {
+        "time": 8.333,
+        "brightness": 0.6056,
+        "audio": 1.0,
+        "motion": 0.8895
+      },
+      {
+        "time": 8.5,
+        "brightness": 0.7095,
+        "audio": 0.9139,
+        "motion": 0.5716
+      },
+      {
+        "time": 8.667,
+        "brightness": 0.7338,
+        "audio": 0.6465,
+        "motion": 0.2921
+      },
+      {
+        "time": 8.833,
+        "brightness": 0.7575,
+        "audio": 0.4533,
+        "motion": 0.1425
+      },
+      {
+        "time": 9.0,
+        "brightness": 0.7716,
+        "audio": 0.3637,
+        "motion": 0.1029
+      },
+      {
+        "time": 9.167,
+        "brightness": 0.7769,
+        "audio": 0.2835,
+        "motion": 0.0868
+      },
+      {
+        "time": 9.333,
+        "brightness": 0.7788,
+        "audio": 0.2186,
+        "motion": 0.062
+      },
+      {
+        "time": 9.5,
+        "brightness": 0.7791,
+        "audio": 0.1554,
+        "motion": 0.0289
+      },
+      {
+        "time": 9.667,
+        "brightness": 0.779,
+        "audio": 0.1026,
+        "motion": 0.0037
+      },
+      {
+        "time": 9.833,
+        "brightness": 0.779,
+        "audio": 0.0633,
+        "motion": 0.0006
+      },
+      {
+        "time": 10.0,
+        "brightness": 0.779,
+        "audio": 0.0338,
+        "motion": 0.0001
+      },
+      {
+        "time": 10.167,
+        "brightness": 0.779,
+        "audio": 0.0115,
+        "motion": 0.0001
+      }
+    ],
+    "color_signature": [
+      0.8515,
+      0.6125,
+      0.377,
+      0.8859,
+      0.5234,
+      0.3033,
+      0.874,
+      0.5146,
+      0.3096,
+      0.8295,
+      0.5106,
+      0.2934,
+      0.8947,
+      0.5871,
+      0.3537,
+      0.9272,
+      0.4766,
+      0.268,
+      0.8934,
+      0.4383,
+      0.2435,
+      0.8555,
+      0.5166,
+      0.3101,
+      0.8808,
+      0.5302,
+      0.3061,
+      0.908,
+      0.4318,
+      0.2236,
+      0.8764,
+      0.4266,
+      0.2235,
+      0.8587,
+      0.5451,
+      0.2961,
+      0.8427,
+      0.5382,
+      0.292,
+      0.8728,
+      0.4847,
+      0.2535,
+      0.8493,
+      0.4828,
+      0.2462,
+      0.8118,
+      0.5332,
+      0.2824
+    ]
+  }
+}

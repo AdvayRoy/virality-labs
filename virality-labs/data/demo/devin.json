@@ -1,0 +1,24 @@
+{
+  "session_id": "coal-clove",
+  "transport": "cli",
+  "manifest": {
+    "summary": "Trimmed the first 1.667s of the source per decision.json, keeping source 1.667-12.0s at original speed; full frame and orientation preserved, audio retained, re-encoded H.264/yuv420p + AAC with faststart.",
+    "changes": [
+      "Removed the first 1.67s (motion 0.24 vs 0.35 later, skip rate 46%)"
+    ],
+    "segments": [
+      {
+        "start": 1.667,
+        "end": 12.0
+      }
+    ],
+    "duration": 10.333334,
+    "validated": true
+  },
+  "source_sha256": "28e9f56280afb1ee828e849c49d3efada68fd2b12ce10b95e5d1ceda9a5054ea",
+  "output_sha256": "92ca66d2733b7fc5d827aaf42f249ce24b4d2cd288ce71fb6514cc7a74df0bec",
+  "seed": 42,
+  "population": 10000,
+  "origin": "Devin CLI in isolated local workspace, original sample analysis before OCR upgrade. First 1.667 seconds removed by Devin.",
+  "builder": "rotated-nylon"
+}
