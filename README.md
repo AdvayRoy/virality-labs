@@ -6,7 +6,7 @@ Which opening should an editor test first? Virality Labs finds comparable posts 
 
 [![Watch the 50-second product film](Launch-Poster.jpg)](https://raw.githubusercontent.com/AdvayRoy/virality-labs/main/Virality-Labs-Launch.mp4)
 
-[Film source and rendering instructions](launch/) · [Earlier showcase](Showcase.mp4)
+[Small 720p download](https://raw.githubusercontent.com/AdvayRoy/virality-labs/main/Virality-Labs-Share.mp4) · [Film source and rendering instructions](launch/) · [Earlier showcase](Showcase.mp4)
 
 ## Try it
 

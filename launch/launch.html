@@ -19,7 +19,7 @@ async function still(name){
  if(!cache.has(name)){
   const img=await createImageBitmap(await (await fetch('capture/'+name+'.jpg')).blob())
   cache.set(name,img)
-  if(cache.size>5){const first=cache.keys().next().value;cache.get(first).close();cache.delete(first)}
+  if(cache.size>17){const first=cache.keys().next().value;cache.get(first).close();cache.delete(first)}
  }
  const current=cache.get(name)
  cache.delete(name);cache.set(name,current)
@@ -77,30 +77,135 @@ function leader(label,t,color=o,x=112,y=221){
 }
 const cortex=document.createElement('canvas')
 cortex.width=1300;cortex.height=1160
-let turn,trial,library,edit
+let turn,trial,library,edit,qr
 function brain(t,x,y,size){
- turn(-.56+t*.45,.36+.24*Math.sin(t*.96))
+ turn(-.56+t*.45,.36+.22*Math.sin(t*.96))
  c.drawImage(cortex,x-size/2,y-size*.446,size,size*.892)
 }
 function title(s,y,size,col,t,delay=0){line(s,960,y,size,col,t,delay,1710,'center')}
-function middle(label,first,second,u,col=o){
- cap(label,960,252,col,26,'center')
- title(first,535,205,w,u+.045)
- title(second,745,205,col,u,.085)
+function slab(x,y,width,height,r,color){
+ c.beginPath();c.roundRect(x,y,width,height,r);c.fillStyle=color;c.fill()
+}
+function rules(x,y,width,n,head,col){
+ for(let j=0;j<=n;j++){
+  let h=j%10===0?28:j%5===0?18:9
+  fill(j/n<head?col:'#55535f',x+j*width/n,y,2,h)
+ }
+ fill(col,x+width*head-2,y-16,4,56)
+}
+function spark(x,y,r,col){
+ c.save();c.shadowColor=col;c.shadowBlur=21
+ c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=col;c.fill();c.restore()
+}
+async function intro(t){
+ const exit=glide((t-1.53)/.6)
+ const k=glide(t/1.85),shift=.2+3.8*k
+ const imgs=await Promise.all(['science','tick-23','scrub-06','reference','home','tick-24','scrub-23','propose','compare'].map(still))
+ c.save();c.translate(960,529);c.rotate(-.117+.1*k)
+ for(let j=0;j<imgs.length;j++){
+  let d=j-shift-2
+  let a=Math.abs(d),scale=1/(1+.115*a)
+  const x=d*794/(1+.079*a)
+  const y=62*a-49-1080*exit+exit*d*60
+  if(Math.abs(x)>1550)continue
+  c.save();c.translate(x,y);c.rotate(d*.078)
+  c.scale(scale,scale)
+  c.globalAlpha=.88-.115*a
+  card(imgs[j],0,0,742,0,0,31)
+  c.restore()
+ }
+ c.restore()
+ fill(ramp(0,0,0,1080,'#00000026','#0000006e','#000000f9'))
+ alpha(1-exit,()=>{
+  title('Every video',744,178,w,t+.18)
+  title('is a bet.',930,190,o,t,.43)
+  rules(121,121,1678,90,clamp(t/1.8),o)
+ })
+ if(t>=1.6){
+  const u=t-1.6
+  alpha(ez(u/.33),()=>{
+   mark(960,287,121+374*(1-ez(u/.55)),3.4*(1-ez(u/.58)))
+   title('What if you could',577,146,w,u+.02)
+   title('test it first?',783,202,p,u,.095)
+  })
+ }
+}
+function flow(u,tag){
+ const val=tag.attention_draw,chance=tag.p_watch
+ const x=110,y=883,width=765
+ const q=ez((u-.25)/.65)
+ slab(x,y,width,10,5,'#635d6d');slab(x,y,width*chance,10,5,o)
+ spark(x+width*q*val,y+5,11,w)
+ cap('WATCH '+(100*chance).toFixed(1)+'%',x,y+66,o,23)
+ cap('DRAW '+(100*val).toFixed(1)+'%',x+width,y+66,w,23,'right')
+}
+function networkStats(i){
+ const v=trial.steps[i],cols=[[v.reached,'REACHED',o],[v.watches,'WATCHES',w],[v.shares,'SHARES',p]]
+ fill(ramp(0,748,0,1080,'#00000000','#000000eb','#000'))
+ for(const [j,[val,k,col]] of cols.entries()){
+  const x=88+j*319
+  txt(num(val),x,953,76,col,580,284)
+  cap(k,x+4,1002,sub,23)
+ }
+ const curve=trial.steps.slice(0,i+1).map((a,k)=>[1110+k*30,968-103*a.reached/trial.result.reached])
+ c.beginPath();c.moveTo(1080,968)
+ for(const pt of curve)c.lineTo(...pt)
+ c.strokeStyle=o;c.lineWidth=4;c.stroke()
+ spark(...curve.at(-1),7,o)
+ cap('SIMULATED REACH    /    '+pad(i+1)+' OF 24',1804,1012,sub,22,'right')
+}
+function splice(u){
+ const y=808,st=edit.edit.segments[0].start,k=glide((u-.55)/.9)
+ const x=102,scale=173
+ rules(x,696,692,40,Math.min(u/4,1),w)
+ const tape=(start,len,col,s,y)=>{
+  slab(x+start*scale,y,len*scale-5,70,12,col)
+  txt(s,x+start*scale+len*scale/2-2,y+46,30,b,620,len*scale-20,'center')
+ }
+ tape(2*k,st,'#dad9e1','0.83s',y)
+ tape(2+st,2-st,'#7b7987','…',y)
+ tape(st*(1-k),2,o,'2.00s',y-88*Math.sin(k*Math.PI))
+ cap(k<.5?'A    /    ORIGINAL':'B    /    DEVIN EDIT',x,938,k<.5?w:o,23)
+}
+function finish(t){
+ const u=t-44.5,k=glide((u-1.32)/.58)
+ fill('#000')
+ light(420,410,993,'#191327')
+ if(k<1){
+  alpha(1-k,()=>{
+   title('Which cut wins?',502,177,w,u+.08)
+   title('Ask real viewers.',705,184,o,u,.09)
+  })
+ }
+ if(k>0){
+  alpha(k,()=>{
+   const x=126+52*(1-k)
+   mark(x+75,295,160,2.1*(1-k))
+   txt('Virality Labs',x-9,536,168,w,680,1090)
+   txt('Test your opening before you post.',x,655,60,p,510,1115)
+   cap('ORIANE    ×    NEURASCOPE    ×    DEVIN',x+3,825,sub,25)
+   const side=qr.length*11
+   const left=1540-side/2-0.5,top=482-side/2-0.5
+   slab(left-12,top-12,side+24,side+24,26,'white')
+   qr.forEach((row,i)=>{for(let j=0;j<row.length;j++)if(row[j]==='1')fill('#000',left+j*11,top+i*11,11,11)})
+   txt('Try the demo',1540,815,50,o,580,540,'center')
+  })
+ }
 }
 function slate(u,posterMode=false){
  fill('#030303')
  const k=posterMode?1:ez(u/1.3)
  light(1430,495,800,'#1b1027')
- brain(posterMode?.5:(u-1.3)*1.8-4*(1-k),1450-74*k,546,1100+1260*(1-k))
+ brain(posterMode?.5:(u-1.3)*1.8-4*(1-k),1450-74*k,546,1068+1260*(1-k))
  fill(ramp(0,0,1110,0,'#020202','#020202ed','#02020200'))
  brand(110,153,69)
+ rules(111,294,652,60,posterMode?1:clamp(u/2.7),o)
  line('Test your',98,501,174,w,u,.04,915)
  line('opening.',98,678,178,o,u,.135,904)
  alpha(ez((u-.28)/.65),()=>{txt('Before you post.',112,798,74,w,480);cap('ORIANE    ×    NEURASCOPE    ×    DEVIN',114,946,p,23)})
 }
 function shell(u){
- fill('#040405');light(1450,550,1110,'#281b38')
+ fill('#020203');light(1470+Math.sin(u)*96,510,1080,'#1c1527')
  light(183,934,580,'#110f1b')
 }
 function label(s,x,y,col=o){fill(col,x,y-10,46,3);cap(s,x+69,y,col,24)}
@@ -124,38 +229,29 @@ function pill(s,x,y,col){
  txt(s,x,y+9,25,b,560,width-36,'center',true);c.restore()
 }
 function decision(u,reverse){
- const q=edit.results.cases.find(z=>z.id===(reverse?'reverse_opening':'baseline')).target
+ const cases=edit.results.cases.filter(z=>['baseline','reverse_opening'].includes(z.id))
+ const q=cases[Number(reverse)].target
  const col=reverse?p:o
  label('FAST SCROLLERS   /   SIMULATED WATCH RATE',109,133,col)
  line(reverse?'Reverse the opening preference.':'Does the edit help?',99,321,121,w,u+.05,0,1740)
  line((q.delta_pp>0?'+':'−')+Math.abs(q.delta_pp).toFixed(2)+' pp',92,689,277,col,u,.06,1120)
  const bars=q.pairs.map(([seed,a,z])=>100*(z-a))
- let max=Math.max(...bars.map(Math.abs),.01)
+ let max=Math.max(...cases.flatMap(v=>v.target.pairs.map(([seed,a,b])=>100*Math.abs(b-a))))
  fill('#55515b',1240,571,556,2)
- bars.forEach((v,i)=>{const h=v/max*169*ez((u-i*.019)/.39);fill(col,1240+i*22.4,570-h,14,h)})
+ bars.forEach((v,i)=>{const h=v/max*169*ez((u-i*.019)/.39);slab(1240+i*22.4,570-Math.max(h,0),14,Math.abs(h),5,col)})
  cap('25 HELD-OUT PAIRS',1519,832,sub,23,'center')
- txt(reverse?'The original now leads.':'The edited opening leads in all 25 pairs.',107,839,52,w,495,1085)
+ txt(reverse?'The original leads in all 25 pairs.':'The edit leads in all 25 pairs.',107,839,52,w,495,1085)
  txt('Original '+(q.original*100).toFixed(2)+'%     /     Devin '+(q.revised*100).toFixed(2)+'%',110,921,38,sub,455)
 }
 async function film(t){
  shell(t)
- if(t<1.5){
-  const second=t>=.75,u=t%.75
-  if(second)fill(o)
-  title(second?'is a bet.':'Every video',654,second?361:288,second?b:w,u+.095)
-  return
- }
- if(t<3){
-  const u=t-1.5
-  mark(960,318,147+(1-ez(u/.72))*550,(1-ez(u/.85))*4.5)
-  title('What if you could',603,150,w,u+.05)
-  title('test it first?',791,186,p,u,.09)
-  return
- }
+ if(t<3){await intro(t);return}
  if(t<6){slate(t-3);return}
  if(t<8){
   const u=t-6
-  screen(await still('home'),u,2,1830)
+  const k=glide((u-1.12)/.89)
+  const im=await still('home')
+  card(im,960+460*k,540-220*k,1800+1230*k+389*(1-ez(u/.55)),.016*(1-k),0,27)
   return
  }
  if(t<10.5){
@@ -166,13 +262,19 @@ async function film(t){
   line(num(library.points),91,573,292,w,u+.04,0,831)
   line('data points.',103,717,129,p,u,.08,837)
   txt('Across '+num(library.posts)+' indexed posts.',111,837,51,w,500,818)
+  let next=108
+  Object.entries(library.fields).forEach(([k,v],i)=>{
+   const width=789*v/library.points
+   slab(next,902,(width-5)*ez((u-.2-i*.085)/.42),14,5,[o,p,w,'#affad6','#d6bcff','#73737e'][i])
+   next+=width
+  })
   return
  }
  if(t<12.5){
   const u=t-10.5,k=ez(u/.56)
   card(await still('reference'),974+571*k,547,1730+350*k,-.015+.005*u)
   fill(ramp(0,0,1125,0,'#040405','#040405fb','#04040500'))
-  copy(u,'ORIANE   /   @GEENAHUNT','One video.','28 matches.',['The comparison uses earlier posts','of similar length in skincare.'],p)
+  copy(u,'ORIANE   /   @GEENAHUNT','One video.','28 matches.',['Earlier skincare posts within','three seconds of this length.'],p)
   return
  }
  if(t<14){
@@ -187,9 +289,7 @@ async function film(t){
   const shot=await still('tick-'+pad(i+1))
   fill('#060708')
   card(shot,962,520+82*(1-k),3640-1710*k,-.064*(1-k),.027*(1-k),0)
-  fill(ramp(0,837,0,1080,'#00000000','#000000dd','#000000'))
-  cap('SIMULATION    /    STEP '+pad(i+1)+' OF 24',90,1011,w,26)
-  cap(num(trial.steps[i].reached)+' REACHED',1830,1011,o,26,'right')
+  networkStats(i)
   return
  }
  if(t<24.5){
@@ -198,7 +298,8 @@ async function film(t){
   alpha(.38,()=>card(shot,960,550,2350+u*37,.01))
   fill(ramp(0,0,1520,0,'#040405','#040405ec','#04040500'))
   panel(await still(key+'-detail'),u,1430,540,share?565:644)
-  copy(u,'SIMULATED VIEWER   /   #'+v.id,share?'Trace':'Explain',share?'a share.':'a skip.',[v.segment+'   ·   Step '+v.tick,'Watch probability   '+(100*v.p_watch).toFixed(1)+'%'],share?o:p)
+  copy(u,'SIMULATED VIEWER   /   #'+v.id,share?'Trace':'Explain',share?'a share.':'a skip.',[v.segment+'   ·   Step '+v.tick],share?o:p)
+  flow(u,v)
   return
  }
  if(t<26){
@@ -207,25 +308,30 @@ async function film(t){
  if(t<29.5){
   const u=t-26
   const im=await still('scrub-'+pad(Math.min(31,Math.floor(u*10))))
-  const k=glide((u-1.86)/1.4),q=1-ez(u/.85)
-  card(im,960-571*k,540+345*k+127*q,1810+829*q+1570*k,.021*q,-.02*q,24)
+  const k=glide((u-1.76)/1.23),q=1-ez(u/.8)
+  card(im,960-935*k,540+430*k+127*q,1810+829*q+1540*k,.021*q,-.02*q,24)
+  if(u>2.83){
+   const f=glide((u-2.83)/.46)
+   const x=960-935*k+(1810+1540*k)*.381,y=540+430*k+(1810+1540*k)*.5625*(-.351)
+   alpha(f,()=>{spark(x,y,13,'#18171e');c.beginPath();c.arc(x,y,15+47*(1-f),0,Math.PI*2);c.strokeStyle=w;c.lineWidth=3;c.stroke()})
+  }
   return
  }
  if(t<32.5){
   const u=t-29.5,im=await still('propose')
   const crop=await createImageBitmap(im,660,24,1080,1302)
   panel(crop,u,1424,542,790);crop.close()
-  copy(u,'DEVIN CLOUD   /   APPROVAL','Choose an','audience.',['Test two-second openings.','Approve the one Devin will edit.'],p)
+  copy(u,'DEVIN CLOUD   /   APPROVAL','Choose an','audience.',['Test openings for fast scrollers.','Approve the cut you want.'],p)
   return
  }
  if(t<36.5){
   const u=t-32.5,j=Math.min(119,Math.floor(u*30))
   const [a,z]=await Promise.all([still('left-'+pad(j)),still('right-'+pad(j))])
-  label('DEVIN CLOUD   /   RETURNED MP4',93,240)
-  line('Devin recuts',86,457,120,w,u+.05,0,747)
-  line('the film.',86,591,132,o,u,.07,749)
-  txt('0.83–2.83s moves to the front.',94,724,40,w,480,718)
-  txt('Same footage. Different order.',94,790,40,sub,445,718)
+  label('DEVIN CLOUD   /   14-SECOND FILM',101,163)
+  line('Devin recuts',86,352,120,w,u+.05,0,747)
+  line('the film.',86,484,132,o,u,.07,749)
+  txt('Move 0.83–2.83s to the front.',100,590,44,w,480,719)
+  splice(u)
   for(const [im,x,txt,col] of [[a,1095,'ORIGINAL',w],[z,1573,'DEVIN EDIT',o]]){
    card(im,x,555,438,0,0,28);pill(txt,x,97,col)
   }
@@ -233,38 +339,36 @@ async function film(t){
  }
  if(t<40.5){const rev=t>=38.5;decision(t-(rev?38.5:36.5),rev);return}
  if(t<44.5){
-  const u=t-40.5,k=glide((u-1.3)/.89)
-  const im=await still('science')
-  card(im,960-98*k,544+5*k,1880+460*k,.008*(1-k))
-  if(k){
-   fill(ramp(0,0,1100,0,'#020202','#020202fc','#02020200'))
-   alpha(k,()=>{
-    label('PUBLISHED fMRI DATA   /   32 VIDEOS',105,245,p)
-    txt('What predicted',99,437,112,w,630,923)
-    txt('watch time?',99,560,122,p,630,920)
-    txt('Lab viewing behaviour beat fMRI.',107,713,47,w,490,882)
-    txt('Watch fraction RMSE   9.73 vs 12.02 pp',107,795,38,sub,460,879)
-    cap('TONG ET AL.   /   PNAS   /   REANALYSIS',108,931,sub,21)
-   })
-  }
+  const u=t-40.5
+  label('TONG ET AL.   /   32 VIDEOS   /   REANALYSIS',104,166,p)
+  line('What predicted',94,386,113,w,u+.03,0,952)
+  line('watch time?',94,514,127,p,u,.09,922)
+  const values=[[9.73,'Lab viewing',o],[12.02,'Onset fMRI',p]]
+  values.forEach(([v,name,col],j)=>{
+   const y=665+j*111
+   txt(name,106,y,42,w,500)
+   txt(v.toFixed(2)+' pp',928,y,41,col,540,242,'right')
+   slab(107,y+24,815,13,6,'#312d37');slab(107,y+24,814*(v/13)*ez((u-.27-j*.15)/.76),13,6,col)
+  })
+  txt('Watch fraction error (RMSE) · Lower is better',108,927,35,sub,470,872)
+  brain(1.65*u-1,1468,523,856+430*(1-ez(u/.91)))
   return
  }
- if(t<47){
-  fill(o)
-  title('Test both cuts',504,205,b,t-44.45)
-  title('with real people.',727,206,b,t-44.5,.075)
-  cap('SIMULATION IS A HYPOTHESIS',960,892,b,27,'center')
-  return
- }
- const u=t-47,k=ez(u/.9)
- fill('#000')
- mark(960,321,155+355*(1-k),5*(1-k))
- title('Virality Labs',636,197,w,u,.19)
- alpha(ez((u-.46)/.5),()=>txt('Test your opening before you post.',960,779,60,p,510,1590,'center'))
+ finish(t)
 }
 ;(async()=>{
  const [d,a,e,mesh]=await Promise.all([json('trial'),json('library'),json('edit'),fetch('cortex.bin').then(r=>r.arrayBuffer()),document.fonts.load('610 170px Inter'),document.fonts.load('500 24px Mono')])
- trial=d;library=a;edit=e;turn=renderer(cortex,mesh)
- window.draw=async t=>{c.imageSmoothingQuality='medium';if(poster)slate(1.6,true);else await film(t);return C}
+ qr=await json('qr');trial=d;library=a;edit=e;turn=renderer(cortex,mesh)
+ window.draw=async t=>{c.imageSmoothingQuality='medium';if(poster)slate(1.6,true);else {
+   await film(t)
+   for(const [cue,col] of [[3,p],[8,p],[14,o],[26,p],[32.5,o],[40.5,p]]){
+    const q=(t-cue+.145)/.29
+    if(q>=0&&q<=1){
+     const a=glide(q*1.7),z=glide((q-.41)*1.7)
+     c.save();c.transform(1,0,-.13,1,0,0)
+     fill(col,-170+2340*z,0,2340*(a-z),H);c.restore()
+    }
+   }
+  }return C}
 })()
 </script>
